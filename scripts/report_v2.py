@@ -133,12 +133,13 @@ EVN = {s['event_id']: s['event'] for s in S}
 
 # ---------- сильний фініш і швидкий старт ----------
 comeback = {}       # a -> (gain, mid_place, mid_leg, final, eid, day, group)
-fast_start = Counter(); fs_races = Counter()
+fast_start = Counter(); fs_races = Counter(); fast_finish = Counter()   # fast_finish — найшвидший відрізок «останній КП → фініш»
 for (a, eid, day, g, f), ls in races.items():
     n = finishers_in.get((f, g), 0)
     if n >= 2:
         fs_races[a] += 1
         if ls[0]['leg_no'] == 1 and ls[0]['leg_place'] == 1: fast_start[a] += 1
+        if re.match(r'(?i)финиш|фініш|finish', ls[-1]['control']) and ls[-1]['leg_place'] == 1: fast_finish[a] += 1
     if n >= 3 and len(ls) >= 6:
         mid = ls[len(ls) // 2 - 1]; fin_ = ls[-1]
         if mid['cum_place'] and fin_['cum_place']:
@@ -244,6 +245,8 @@ nom('Перегони (спліти)', '🧠', 'Найточніший(а)', 'Н
     rank(lambda a: round(M[a]['loss'], 1) if M[a]['loss'] is not None else None, rev=False, show=lambda a, v: f'{v:.0f}% часу'), 'Від 6 дистанцій зі сплітами, групи від 2 людей.')
 nom('Перегони (спліти)', '🚦', 'Швидкий старт', 'Скільки разів відрізок від старту до першого КП пройдено найшвидше в групі.',
     rank(lambda a: fast_start[a] or None, note=lambda a: f"з {fs_races[a]} дистанцій"), 'Групи від 2 людей на фініші.')
+nom('Перегони (спліти)', '🕹️', 'Турбокнопка', 'Скільки разів відрізок від останнього КП до фінішу пройдено найшвидше в групі — фінішний спурт.',
+    rank(lambda a: fast_finish[a] or None, note=lambda a: f"з {fs_races[a]} дистанцій"), 'Групи від 2 людей на фініші.')
 nom('Перегони (спліти)', '🏎️', 'Сильний фініш', 'Найбільше місць, відіграних у другій половині дистанції.',
     rank(lambda a: comeback[a][0] if a in comeback else None, show=lambda a, v: f'+{v} {plural(v, "місце", "місця", "місць")}',
          note=lambda a: (lambda c: f"{c[2]}-й КП: {c[1]}-й → фініш: {c[3]}-й · {dmy(c[5])} {c[6]} · {short_ev(EVN[c[4]])}")(comeback[a])),
