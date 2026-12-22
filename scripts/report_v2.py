@@ -210,8 +210,6 @@ nom('Результати', '💨', 'Перемога з найбільшим в
     'Групи від 3 людей на фініші.')
 nom('Результати', '🪵', '«Дерев\'яні медалі»', 'Найбільше четвертих місць — до медалі забракло зовсім трохи.',
     rank(lambda a: M[a]['fourth'], note=lambda a: f"медалей: {M[a]['medals']}"))
-nom('Результати', '📈', 'Прогрес року', 'На скільки більше суперників вдалося випередити в другій половині сезону, ніж у першій.',
-    rank(lambda a: round(M[a]['prog'], 1) if M[a]['prog'] and M[a]['prog'] > 0 else None, show=lambda a, v: f'+{v:.0f} п.п.'), condf + ' Лише ті, хто покращився.')
 
 nom('Активність і витривалість', '🏃', 'Найактивніший(а)', 'Найбільше стартів за рік.', rank(lambda a: M[a]['starts']))
 nom('Активність і витривалість', '🧭', 'Мандрівник(ця)', 'Найбільше різних змагань.', rank(lambda a: M[a]['events']))
@@ -857,7 +855,6 @@ for a in sorted(M, key=lambda a: (-M[a]['starts'], a)):
                  + td(round(m['grp'], 1), num(m['grp'], 1))
                  + pctbar(m['beaten'])
                  + td(None if m['behind'] is None else round(m['behind'], 1), '—' if m['behind'] is None else f'+{m["behind"]:.0f}%')
-                 + td(None if m['prog'] is None else round(m['prog'], 1), '—' if m['prog'] is None else f'<span class="{"up" if m["prog"] > 0 else "dn"}">{"▲" if m["prog"] > 0 else "▼"} {abs(m["prog"]):.0f}</span>')
                  + td(m['legs'] or None, m['legs'] or '—') + td(m['legs_won'] or None, m['legs_won'] or '—')
                  + pctbar(m['legs_top3_share'])
                  + td(None if m['loss'] is None else round(m['loss'], 1), '—' if m['loss'] is None else f'{m["loss"]:.0f}%')
@@ -868,11 +865,10 @@ ATH_HEAD = [('Спортсмен(ка)', 'Ім\'я та вік'), ('Старті
             ('Медалі', '1–3 місця'), ('ЧУ/КУ', 'Медалі на Чемпіонатах і Кубках України'),
             ('Сер. група', 'Скільки в середньому людей у групі'),
             ('Випереджає', 'Яку частку суперників випереджає в середньому'), ('До переможця', 'Відставання від переможця в середньому'),
-            ('Прогрес', 'Друга половина сезону проти першої: на скільки більше суперників випереджено'),
             ('Перегонів', 'Скільки перегонів зі сплітами'), ('Виграно', 'Перегони, пройдені найшвидше в групі'),
             ('У трійці', 'Частка перегонів у трійці найшвидших (від 60 перегонів)'), ('Втрати', 'Час, втрачений на помилках. Менше — краще')]
 ath_head = ''.join(f'<th title="{e(t)}">{e(h)}</th>' for h, t in ATH_HEAD)
-ath_groups = '<tr class="grh"><th></th><th colspan="7">Участь</th><th colspan="2">Медалі</th><th colspan="4">Відносно суперників</th><th colspan="4">Перегони</th></tr>'
+ath_groups = '<tr class="grh"><th></th><th colspan="7">Участь</th><th colspan="2">Медалі</th><th colspan="3">Відносно суперників</th><th colspan="4">Перегони</th></tr>'
 ath_filters = ''.join(f'<button class="fb{" on" if k == "all" else ""}" data-f="{k}">{l}</button>' for k, l in
                       [('all', 'Усі'), ('до 14', 'До 14'), ('15–20', '15–20'), ('21+', '21+'), ('?', 'Вік невідомий')])
 
