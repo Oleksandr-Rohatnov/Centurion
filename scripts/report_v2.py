@@ -532,10 +532,13 @@ def rating_html(key, title, who_txt, cands):
                      f'<span class="pbv">{score}</span></div>'
                      f'<div class="pbt" role="img" aria-label="{e(MVP_L[k])}: {"немає даних" if v is None else f"{v:.0f} зі 100"}"><i style="width:{100 - w_:.0f}%"></i>{"" if v is None else f'<b style="left:{w_:.0f}%"></b>'}</div>'
                      f'<div class="pbf"><span>{e(txt[k])}</span></div></div>')
-        return (f'<template id="p-{key}-{i}"><div class="poph"><div><div class="sub">{e(title)} · місце {i} з {len(order)}</div>'
-                f'<div class="popn">{e(a)}{agespan(a)}</div></div>'
-                f'<div class="pops"><b>{num(sc[a], 1)}</b><small>бал з 100</small></div></div>'
-                f'{bars}</template>')
+        cat = 'Загальний рейтинг' if key == 'mvp-all' else 'Рейтинг до 20 років'
+        place = f'{i} місце'
+        return (f'<template id="p-{key}-{i}"><div class="poph"><div class="phl">'
+                f'<div class="pmeta"><span class="pplc{f" m{i}" if i <= 3 else ""}">{place} <small>з {len(order)}</small></span><span class="pcat">{cat}</span></div>'
+                f'<div class="popn">{e(a)}</div>' + (f'<div class="pagec">{agetxt(a)}</div>' if agetxt(a) else '') + '</div>'
+                f'<div class="pring" style="--v:{sc[a]:.1f}" role="img" aria-label="Загальний бал {num(sc[a], 1)} з 100"><div><b>{num(sc[a], 1)}</b><small>бал з 100</small></div></div></div>'
+                f'<div class="pdiv">Бали за пунктами</div>{bars}</template>')
     W_ = lambda k: f'{MVP_W[k] * 100:.0f}%'
     how = (
         f'<p class="sub"><b>Хто в рейтингу:</b> {who_txt.lower()}, які мають щонайменше {MIN_FIN} фінішів за рік ({len(cands)} спортсменів). '
@@ -692,8 +695,16 @@ details.catsec>summary .chev{color:var(--accent)} details.catsec:not([open]){pad
 dialog.pop{border:1px solid var(--border);border-radius:16px;background:var(--surface-1);color:var(--text-primary);padding:20px 22px;width:min(560px,94vw);max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 html.lock,html.lock body{overflow:hidden} body.lock{position:fixed;left:0;right:0;width:100%}
 dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10px;right:12px;border:0;background:none;color:var(--text-secondary);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px} .popx:hover{color:var(--text-primary)}
-.poph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 28px 8px 0} .popn{font-size:22px;font-weight:700;margin:2px 0}
-.pops{text-align:center;border:1px solid var(--border);border-radius:12px;padding:6px 12px;min-width:74px} .pops b{display:block;font-size:24px;color:var(--accent)} .pops small{color:var(--text-secondary);font-size:11px}
+.poph{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:4px 30px 0 0}
+.phl{min-width:0} .pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:8px}
+.pplc{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--text-secondary) 14%,transparent)} .pplc small{font-weight:400;opacity:.8;font-size:12.5px}
+.pplc.m1{background:linear-gradient(180deg,#f2c84b,#c99a12);color:#fff} .pplc.m2{background:linear-gradient(180deg,#c9ced6,#8f97a3);color:#fff} .pplc.m3{background:linear-gradient(180deg,#dba06d,#a8693a);color:#fff}
+.pcat{font-size:13px;color:var(--text-secondary)}
+.popn{font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.01em} .pagec{color:var(--text-secondary);font-size:15px;margin-top:3px}
+.pring{--v:0;flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--v) * 1%),color-mix(in srgb,var(--text-secondary) 18%,transparent) 0)}
+.pring>div{width:84px;height:84px;border-radius:50%;background:var(--surface-1);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pring b{font-size:28px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums} .pring small{font-size:11.5px;color:var(--text-secondary);margin-top:3px}
+.pdiv{margin:16px 0 2px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);font-weight:600}
 .pb{--c:#2e9e5b;margin:14px 0} .pb.y{--c:#d9a300} .pb.r{--c:#d6453d} .pb.na{--c:var(--text-secondary)}
 .pbh{display:flex;align-items:baseline;gap:8px;font-size:14px} .pbh .mut{font-size:12px} .pbv{margin-left:auto;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums} .pbv small{color:var(--text-secondary);font-weight:400}
 @media (max-width:520px){.age{font-size:.9em} table.dt th{font-size:13px}}
@@ -701,7 +712,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10p
 .pb.na .pbt i{display:none} .pb.na .pbt{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--text-secondary) 22%,transparent) 6px 12px)}
 .pbf{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-secondary)} .pbl{white-space:nowrap;color:var(--c);font-weight:600}
 .lg{white-space:nowrap;font-weight:600} .lg::before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:var(--c)} .lg.g{--c:#2e9e5b} .lg.y{--c:#d9a300} .lg.r{--c:#d6453d}
-@media (max-width:520px){.pbf{flex-direction:column;gap:2px} .popn{font-size:19px}}
+@media (max-width:520px){.pbf{flex-direction:column;gap:2px} .popn{font-size:23px} .pring{width:84px;height:84px} .pring>div{width:68px;height:68px} .pring b{font-size:22px} .pring small{font-size:10.5px} .poph{gap:12px}}
 .pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px auto 16px;max-width:600px}
 .pods+.lead{text-align:center}
 .pod{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;cursor:pointer;min-width:0;border-radius:14px;padding:0}
