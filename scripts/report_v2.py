@@ -406,7 +406,8 @@ agey = lambda a: YEAR - M[a]['year']
 ACT_CAP = 30
 MVP_W = dict(beaten_w=.25, pace_adj=.25, close=.15, act=.15, comp=.10, medal=.05, legs=.05)   # порядок — за вагою (так і в картках, і в методиці)   # ваги погоджені з користувачем 22.12.2026
 BEST_N = 10          # темп — по 10 кращих дистанціях (відносно еталону)
-ACT_SHARE = .75      # повна шкала активності — від 75% днів змагань клубу
+ACT_SHARE = .90      # повний бал активності — від 90% днів змагань клубу (рішення користувача 22.12.2026)
+NAT_SHARE = .75      # повний бал «Рівня змагань» — від 75% днів ЧУ/КУ клубу
 MVP_L = dict(beaten_w='Обганяв суперників', pace_adj='Швидкість', comp='Рівень змагань',
              medal='Медалі', close='Відставання від переможця', legs='Перегони', act='Активність')
 NCG = re.compile(r'OPEN|ПК', re.I)          # відкриті групи — у рейтингу не рахуються взагалі
@@ -553,7 +554,7 @@ def rating_html(key, title, who_txt, cands):
         '100% — бігає на рівні призерів ЧУ.</li>'
         f'<li><b>Відставання від переможця — {W_("close")}.</b> Яку частку вашого часу в середньому витрачав переможець групи: 100% — перемога, 50% — удвічі повільніше.</li>'
         f'<li><b>Активність — {W_("act")}.</b> У скількох днях змагань клубу брав участь. Повний бал — від {ACT_DAYS} з {CLUB_DAYS} днів ({ACT_SHARE * 100:.0f}%).</li>'
-        f'<li><b>Рівень змагань — {W_("comp")}.</b> У скількох днях Чемпіонатів і Кубків України виступав. Повний бал — від {NAT_FULL} з {NAT_DAYS} днів ({ACT_SHARE * 100:.0f}%).</li>'
+        f'<li><b>Рівень змагань — {W_("comp")}.</b> У скількох днях Чемпіонатів і Кубків України виступав. Повний бал — від {NAT_FULL} з {NAT_DAYS} днів ({NAT_SHARE * 100:.0f}%).</li>'
         f'<li><b>Медалі — {W_("medal")}.</b> Золото — 3 очки, срібло — 2, бронза — 1; у великій групі більше, на ЧУ/КУ — удвічі. Повний бал — від {MED_FULL} очок.</li>'
         f'<li><b>Перегони — {W_("legs")}.</b> Яку частку суперників спортсмен у середньому випереджає на окремих відрізках між контрольними пунктами.</li></ol>'
         '<p class="sub"><b>Як рахується бал.</b> Кожен пункт має власну шкалу від 0 до 100 і не залежить від інших спортсменів — тому бал однаковий у будь-якому рейтингу. '
@@ -567,7 +568,7 @@ def rating_html(key, title, who_txt, cands):
     return f'<details class="catsec" open id="{key}"><summary><div class="cathead"><h3>{e(title)}</h3><div class="catstats"><span><b>{len(cands)}</b> кандидатів</span></div></div><span class="chev" aria-hidden="true"></span></summary>{body}</details>'
 
 CLUB_DAYS = len({(x['event'], x['day']) for a in by for x in _st(a)}); ACT_DAYS = math.ceil(ACT_SHARE * CLUB_DAYS)
-NAT_DAYS = len({(x['event'], x['day']) for a in by for x in _st(a) if is_nat(x)}); NAT_FULL = math.ceil(ACT_SHARE * NAT_DAYS)
+NAT_DAYS = len({(x['event'], x['day']) for a in by for x in _st(a) if is_nat(x)}); NAT_FULL = math.ceil(NAT_SHARE * NAT_DAYS)
 pool_all = [a for a in M if M[a]['year'] and len(_pk(a)) >= 3]
 pool_u20 = [a for a in pool_all if agey(a) <= 20]
 cand_all = [a for a in pool_all if len(_fa(a)) >= MIN_FIN]
