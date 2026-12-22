@@ -516,7 +516,7 @@ def rating_html(key, title, who_txt, cands):
                    pace_adj=f'{len(best_pk(a))} найкращих дистанцій: {pace(r_pace_best(a))} хв/км · {100 / r_ref(a):.0f}% від рівня призерів ЧУ',
                    comp=f'{_natd(a)} з {NAT_DAYS} днів ЧУ/КУ · повний бал від {NAT_FULL}',
                    medal=f'1-ше/2-ге/3-тє місця: {md(a)} · {_med(a):.0f} очок · повний бал від {MED_FULL}',
-                   close='немає даних' if raw[a]['close'] is None else f'переможець у середньому витрачав {raw[a]["close"]:.0f}% вашого часу (+{_close(a):.0f}%)',
+                   close='немає даних' if raw[a]['close'] is None else f'переможець у середньому витрачав {raw[a]["close"]:.0f}% вашого часу',
                    legs=f'мало перегонів зі сплітами ({ln} з {MIN_LEGS} потрібних)' if lv is None else f'на перегонах випереджає {lv:.0f}% суперників · {ln} перегонів',
                    act=f'{_days(a)} з {_elig(a)} доступних днів змагань ({100 * _days(a) / _elig(a):.0f}%) · повний бал від {_actfull(a)}')
         bars = ''
