@@ -280,47 +280,35 @@ def vbars(vals, labels, unit, aria):
     return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(aria)}"><line x1="{pl}" x2="{W}" y1="{H-pb}" y2="{H-pb}" class="base"/>{"".join(g)}</svg>'
 
 def lbl(lab):
-    t = agetxt(lab); mxl = 19 if t else 24
-    s_ = e(lab if len(lab) <= mxl else lab[:mxl - 1] + '…')
-    return s_ + (f'<tspan class="agel"> {t}</tspan>' if t else '')
+    t = agetxt(lab)
+    return f'<span class="hn">{e(lab)}</span>' + (f'<span class="agel">{t}</span>' if t else '')
 
-def hbars(items, aria, stacked=False, fmtv=str, mx=None, link=None):
-    """items: [(label, value)] або [(label, [g,s,b])]"""
-    rowh, lw, W = 28, 192, 520; H = rowh * len(items) + 8
-    tot = [sum(v) if stacked else v for _, v in items]; mx = mx or max(tot) or 1; pw = W - lw - 60; g = []
+def hbars(items, aria, stacked=False, fmtv=str, mx=None, link=None, rank=None):
+    """Горизонтальні смуги HTML-розміткою (текст не зменшується на телефоні).
+    items: [(label, value)] або [(label, [g,s,b])]; rank — номер першого рядка (показати місця)."""
+    tot = [sum(v) if stacked else v for _, v in items]; mx = mx or max(tot) or 1; rows = []
     for i, (lab, v) in enumerate(items):
-        y = 4 + i * rowh; bh = 18; x = lw
-        segs = list(zip(v, ['gold', 'silver', 'bronze'], ['перших', 'других', 'третіх'])) if stacked else [(v, 's1', '')]
-        parts = []; n = len([s for s in segs if s[0]])
-        k = 0
-        for val, cls, nm in segs:
-            if not val: continue
-            w = pw * val / mx; k += 1
-            gap = 2 if k < n else 0
-            r = 4 if k == n else 0
-            ww = max(1, w - gap)
-            if r:
-                rr = min(r, ww / 2, bh / 2)
-                d = f'M{x:.1f},{y} H{x+ww-rr:.1f} Q{x+ww:.1f},{y} {x+ww:.1f},{y+rr:.1f} V{y+bh-rr:.1f} Q{x+ww:.1f},{y+bh} {x+ww-rr:.1f},{y+bh} H{x:.1f}Z'
-                parts.append(f'<path d="{d}" class="{cls}"/>')
-            else:
-                parts.append(f'<rect x="{x:.1f}" y="{y}" width="{ww:.1f}" height="{bh}" class="{cls}"/>')
-            x += w
+        segs = list(zip(v, ['gold', 'silver', 'bronze'])) if stacked else [(v, 's1')]
+        segs = ''.join(f'<i class="{c}" style="flex:{val}"></i>' for val, c in segs if val)
         tip = f'{lab}: ' + (f'🥇{v[0]} 🥈{v[1]} 🥉{v[2]}' if stacked else fmtv(v))
         lk = f' data-p="{link[lab]}" tabindex="0" role="button"' if link and lab in link else ''
-        g.append(f'<g class="hit{" pr" if lk else ""}"{lk} data-tip="{e(tip)}"><rect x="0" y="{y-5}" width="{W}" height="{rowh}" fill="transparent"/>'
-                 f'<text x="{lw-10}" y="{y+13}" text-anchor="end" class="lb{" lk" if lk else ""}">{lbl(lab)}</text>{"".join(parts)}'
-                 f'<text x="{x+6:.1f}" y="{y+13}" class="vl">{fmtv(tot[i]) if not stacked else tot[i]}{"<tspan class=ic> ⓘ</tspan>" if lk else ""}</text></g>')
-    return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{e(aria)}">{"".join(g)}</svg>'
+        pl = rank + i if rank else 0
+        top = f' top t{pl}' if 1 <= pl <= 3 else ''
+        rk = f'<span class="rk">{pl}</span>' if rank else ''
+        rows.append(f'<div class="hr hit{" pr" if lk else ""}{top}"{lk} data-tip="{e(tip)}" role="listitem">{rk}'
+                    f'<span class="hl{" lk" if lk else ""}">{lbl(lab)}</span>'
+                    f'<span class="ht"><span class="hf" style="--f:{tot[i] / mx:.4f}">{segs}</span>'
+                    f'<span class="hv">{fmtv(tot[i]) if not stacked else tot[i]}{"<span class=ic> ⓘ</span>" if lk else ""}</span></span></div>')
+    return f'<div class="hb{" rank" if rank else ""}" role="list" aria-label="{e(aria)}">{"".join(rows)}</div>'
 
-def chart_all(items, aria, top=15, stacked=False, fmtv=str, link=None):
+def chart_all(items, aria, top=15, stacked=False, fmtv=str, link=None, rank=False):
     """Топ-N графіком + «Показати всіх» — продовження того ж графіка в тому ж масштабі."""
     if not items: return '<p class="sub">Немає даних</p>'
     mx = max(sum(v) if stacked else v for _, v in items) or 1
-    out = hbars(items[:top], aria, stacked, fmtv, mx, link)
+    out = hbars(items[:top], aria, stacked, fmtv, mx, link, 1 if rank else None)
     if len(items) > top:
         out += (f'<details class="more"><summary>Показати всіх ({len(items)})</summary>'
-                + hbars(items[top:], aria + ' (решта)', stacked, fmtv, mx, link) + '</details>')
+                + hbars(items[top:], aria + ' (решта)', stacked, fmtv, mx, link, top + 1 if rank else None) + '</details>')
     return out
 
 def table(head, rows):
@@ -503,15 +491,20 @@ def rating_html(key, title, who_txt, cands):
     if not cands: return ''
     raw, sc, order, st1, st2, pc = rating(cands)
     w1 = order[0]; girls = [a for a in order if is_girl(a)]
-    hero = (f'<div class="mvp-hero"><div class="mvp-star">⭐</div><div><div class="sub">{e(title)}</div>'
-            f'<div class="mvp-name">{e(w1)}{agespan(w1)}</div><div class="sub">Бал {sc[w1]:.1f} з 100</div></div></div>')
+    def pod(i):
+        a = order[i - 1]; sn, _, fn = a.partition(' ')
+        return (f'<div class="pod p{i} pr" data-p="p-{key}-{i}" tabindex="0" role="button" aria-label="{i} місце: {e(a)}, бал {num(sc[a], 1)}">'
+                f'<span class="pmd">{"🥇🥈🥉"[i - 1]}</span><span class="pnm">{e(sn)}<br>{e(fn)}</span>'
+                f'<span class="pag">{agetxt(a)}</span><span class="psc"><b>{num(sc[a], 1)}</b> бала</span>'
+                f'<span class="pst">{i}</span></div>')
+    hero = '<div class="pods">' + ''.join(pod(i) for i in (2, 1, 3) if i <= len(order)) + '</div>'
     if girls and girls[0] != w1:
-        g = girls[0]; hero += f'<p class="lead">Найкраща серед дівчат і жінок: <b>{e(g)}</b>{agespan(g)} — {sc[g]:.1f} бала (місце {order.index(g) + 1}).</p>'
+        g = girls[0]; hero += f'<p class="lead">Найкраща серед дівчат і жінок: <b>{e(g)}</b>{agespan(g)} — {num(sc[g], 1)} бала (місце {order.index(g) + 1}).</p>'
     else:
         boys = [a for a in order if not is_girl(a)]
-        if boys: hero += f'<p class="lead">Найкращий серед хлопців і чоловіків: <b>{e(boys[0])}</b>{agespan(boys[0])} — {sc[boys[0]]:.1f} бала (місце {order.index(boys[0]) + 1}).</p>'
+        if boys: hero += f'<p class="lead">Найкращий серед хлопців і чоловіків: <b>{e(boys[0])}</b>{agespan(boys[0])} — {num(sc[boys[0]], 1)} бала (місце {order.index(boys[0]) + 1}).</p>'
     ch = chart_all([(a, round(sc[a], 1)) for a in order], title, top=10, fmtv=lambda v: num(v, 1),
-                   link={a: f'p-{key}-{i}' for i, a in enumerate(order, 1)})
+                   link={a: f'p-{key}-{i}' for i, a in enumerate(order, 1)}, rank=True)
     def md(a):
         m_ = _medals(a); return '/'.join(str(sum(x['place'] == p_ for x in m_)) for p_ in (1, 2, 3))
     def lg(a):
@@ -560,11 +553,12 @@ def rating_html(key, title, who_txt, cands):
         '<p class="sub"><b>Як рахується бал.</b> Кожен пункт має власну шкалу від 0 до 100 і не залежить від інших спортсменів — тому бал однаковий у будь-якому рейтингу. '
         'За пункт можна набрати стільки балів, скільки його вага (за обгін суперників — до 25). Бали додаються — виходить загальний бал зі 100. '
         'Якщо для пункту немає даних, його вага переходить до інших.</p>'
-        '<p class="sub"><b>Натисніть на спортсмена в графіку</b> — побачите його бали за кожним пунктом.</p>'
         f'<p class="sub"><b>Чи стійкий результат.</b> Ми перерахували рейтинг з {len(ALT_W)} іншими наборами ваг: перше місце не змінилося в {st1} з {len(ALT_W)} випадків.</p>')
     pops = ''.join(pop_html(i, a) for i, a in enumerate(order, 1))
-    body = (hero + '<div class="two">' + panel('Комбінований бал', 'ⓘ Натисніть на ім\'я або смугу — відкриються шкали по кожному показнику · кнопка розгортає всіх кандидатів', ch)
-            + panel('Як формується рейтинг', 'Усі умови й ваги', how) + '</div>' + pops)
+    howb = f'<button type="button" class="howb pr" data-p="p-{key}-how">ⓘ Як формується рейтинг</button>'
+    body = (hero + '<div class="panel"><div class="ph"><h4>Комбінований бал</h4>' + howb + '</div>'
+            + '<p class="sub">Натисніть на ім\'я — побачите бали за кожним пунктом</p>' + ch + '</div>'
+            + f'<template id="p-{key}-how"><h3 class="poph3">Як формується рейтинг</h3>{how}</template>' + pops)
     return f'<details class="catsec" open id="{key}"><summary><div class="cathead"><h3>{e(title)}</h3><div class="catstats"><span><b>{len(cands)}</b> кандидатів</span></div></div><span class="chev" aria-hidden="true"></span></summary>{body}</details>'
 
 CLUB_DAYS = len({(x['event'], x['day']) for a in by for x in _st(a)}); ACT_DAYS = math.ceil(ACT_SHARE * CLUB_DAYS)
@@ -601,10 +595,17 @@ h3.grp{font-size:19px;margin:32px 0 12px;padding-bottom:6px;border-bottom:2px so
 .panel{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:12px}
 .panel h4{margin:0 0 2px;font-size:16px} .panel .sub{color:var(--text-secondary);font-size:14px;margin:0 0 10px}
 .two{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:12px}
+.two>*{min-width:0}
 @media (max-width:520px){.two{grid-template-columns:1fr}}
 svg{width:100%;height:auto;display:block} .s1{fill:var(--series-1)} .gold{fill:var(--gold)} .silver{fill:var(--silver)} .bronze{fill:var(--bronze)}
-.ax{font-size:12px;fill:var(--text-secondary)} .vl{font-size:12px;fill:var(--text-primary);font-variant-numeric:tabular-nums} .lb{font-size:13px;fill:var(--text-primary)} .agel{fill:var(--text-secondary);font-size:11.5px} .age{color:var(--text-secondary);font-size:.85em;font-weight:400;white-space:nowrap}
-.base{stroke:var(--text-secondary);stroke-width:1} .hit:hover path,.hit:hover rect[class]{opacity:.82}
+.hb{display:flex;flex-direction:column;gap:2px}
+.hr{display:grid;grid-template-columns:minmax(0,190px) 1fr;align-items:center;gap:10px;padding:4px 6px;margin:0 -6px;border-radius:8px;font-size:14px}
+.hl{display:flex;justify-content:flex-end;gap:5px;min-width:0;white-space:nowrap} .hn{overflow:hidden;text-overflow:ellipsis} .agel{flex:none;color:var(--text-secondary);font-size:.86em;align-self:center}
+.ht{display:flex;align-items:center;gap:6px;min-width:0} .hf{display:flex;gap:2px;flex:none;height:16px;width:max(3px,calc((100% - 4.6em) * var(--f)))}
+.hf i{display:block;min-width:2px} .hf i:last-child{border-radius:0 4px 4px 0} .hf i.s1{background:var(--series-1)} .hf i.gold{background:var(--gold)} .hf i.silver{background:var(--silver)} .hf i.bronze{background:var(--bronze)}
+.hv{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13.5px}
+.hr:hover{background:color-mix(in srgb,var(--text-secondary) 9%,transparent)}
+@media (max-width:520px){.hr{grid-template-columns:1fr;gap:3px;padding:5px 6px} .hl{justify-content:flex-start} .hr{font-size:15px}} .age{color:var(--text-secondary);font-size:.85em;font-weight:400;white-space:nowrap}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--text-secondary);margin:0 0 8px} .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .medals{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .medal{display:flex;align-items:center;gap:10px;background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:12px 18px;font-size:15px}
@@ -644,7 +645,7 @@ details.more summary{margin:6px 0 4px}
 #ath th:first-child,#ath td.nmcell{position:sticky;left:0;background:var(--surface-1);z-index:1} #ath thead th:first-child{z-index:3}
 #ath tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 55%,var(--surface-1))} #ath tbody tr:hover td{background:color-mix(in srgb,var(--series-1) 10%,var(--surface-1))}
 #ath th[data-a="1"]::after{content:" ▲";font-size:10px} #ath th[data-a="0"]::after{content:" ▼";font-size:10px}
-.nmcell b{display:block;font-weight:650} .chip{display:inline-block;font-size:11.5px;color:var(--text-secondary);margin-top:1px} .chip.mute{opacity:.7}
+.nmcell b{display:block;font-weight:650} .chip{display:inline-block;font-size:12.5px;color:var(--text-secondary);margin-top:1px} .chip.mute{opacity:.7}
 .mut{color:var(--text-secondary)} .md{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-weight:650} .md i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .cb{display:flex;align-items:center;justify-content:flex-end;gap:7px} .mbar{width:54px;height:6px;border-radius:3px;background:var(--border);overflow:hidden} .mbar i{display:block;height:100%;background:var(--series-1);border-radius:3px}
 .cb span{min-width:34px} .up{color:#2f8a4a;font-weight:650} .dn{color:var(--text-secondary)}
@@ -676,20 +677,35 @@ details.catsec>summary::-webkit-details-marker{display:none} details.catsec .cat
 details.catsec>summary .chev{color:var(--accent)} details.catsec:not([open]){padding-bottom:0}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 @media (max-width:600px){.tb{display:none} .st b{font-size:18px} .st small{font-size:13px} .sech{padding:14px 14px;gap:10px} .si{width:38px;height:38px;font-size:22px}}
-.pr{cursor:pointer} .lk{fill:var(--accent);text-decoration:underline dotted;text-underline-offset:2px} .ic{fill:var(--accent);font-weight:700} g.pr:hover .lb,g.pr:focus .lb{text-decoration:underline solid} g.pr:hover .s1,g.pr:focus .s1{filter:brightness(1.12)} g.pr:focus{outline:none} .lnk{color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px}
+.pr{cursor:pointer} .lk .hn{color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px} .ic{color:var(--accent);font-weight:700} .pr:hover .hn,.pr:focus-visible .hn{text-decoration:underline solid} .pr:focus-visible{outline:2px solid var(--accent);outline-offset:1px} .lnk{color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px}
 dialog.pop{border:1px solid var(--border);border-radius:16px;background:var(--surface-1);color:var(--text-primary);padding:20px 22px;width:min(560px,94vw);max-height:90vh;box-shadow:0 18px 50px rgba(0,0,0,.35)}
 dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10px;right:12px;border:0;background:none;color:var(--text-secondary);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px} .popx:hover{color:var(--text-primary)}
 .poph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 28px 8px 0} .popn{font-size:22px;font-weight:700;margin:2px 0}
 .pops{text-align:center;border:1px solid var(--border);border-radius:12px;padding:6px 12px;min-width:74px} .pops b{display:block;font-size:24px;color:var(--accent)} .pops small{color:var(--text-secondary);font-size:11px}
 .pb{--c:#2e9e5b;margin:14px 0} .pb.y{--c:#d9a300} .pb.r{--c:#d6453d} .pb.na{--c:var(--text-secondary)}
 .pbh{display:flex;align-items:baseline;gap:8px;font-size:14px} .pbh .mut{font-size:12px} .pbv{margin-left:auto;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums} .pbv small{color:var(--text-secondary);font-weight:400}
+@media (max-width:520px){.age{font-size:.9em} table.dt th{font-size:13px}}
 .pbt{position:relative;height:12px;border-radius:7px;background:linear-gradient(90deg,#d6453d 0%,#e07b2c 22%,#d9a300 45%,#9bb83a 68%,#2e9e5b 100%);margin:5px 0 4px} .pbt i{position:absolute;top:0;right:0;bottom:0;border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--surface-1) 78%,transparent)} .pbt b{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--text-primary);box-shadow:0 0 0 2px var(--surface-1)}
 .pb.na .pbt i{display:none} .pb.na .pbt{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--text-secondary) 22%,transparent) 6px 12px)}
 .pbf{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-secondary)} .pbl{white-space:nowrap;color:var(--c);font-weight:600}
 .lg{white-space:nowrap;font-weight:600} .lg::before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:var(--c)} .lg.g{--c:#2e9e5b} .lg.y{--c:#d9a300} .lg.r{--c:#d6453d}
 @media (max-width:520px){.pbf{flex-direction:column;gap:2px} .popn{font-size:19px}}
-.mvp-hero{display:flex;align-items:center;gap:16px;background:var(--surface-1);border:1px solid var(--border);border-left:5px solid var(--gold);border-radius:14px;padding:16px 20px;margin-bottom:12px}
-.mvp-star{font-size:40px} .mvp-name{font-size:26px;font-weight:750;line-height:1.2}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px 0 14px;max-width:640px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;cursor:pointer;min-width:0;border-radius:14px;padding:0}
+.pmd{font-size:34px;line-height:1.1} .p1 .pmd{font-size:46px}
+.pnm{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere} .p1 .pnm{font-size:17px}
+.pag{color:var(--text-secondary);font-size:13px} .psc{font-size:13px;color:var(--text-secondary)} .psc b{font-size:20px;color:var(--text-primary)} .p1 .psc b{font-size:24px}
+.pst{align-self:stretch;margin-top:8px;border-radius:12px 12px 4px 4px;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:26px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.p1 .pst{height:92px;background:linear-gradient(180deg,#f2c84b,#c99a12)} .p2 .pst{height:66px;background:linear-gradient(180deg,#c9ced6,#8f97a3)} .p3 .pst{height:48px;background:linear-gradient(180deg,#dba06d,#a8693a)}
+.pod:hover .pnm,.pod:focus-visible .pnm{color:var(--accent)} .pod:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px} .ph h4{margin:0}
+.howb{font:inherit;font-size:14px;color:var(--accent);background:transparent;border:1px solid var(--border);border-radius:999px;padding:5px 12px;cursor:pointer} .howb:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.poph3{margin:0 0 10px;font-size:19px}
+.rank .hr{grid-template-columns:26px minmax(0,170px) 1fr}
+.rk{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--text-secondary);background:color-mix(in srgb,var(--text-secondary) 12%,transparent)}
+.hr.top{font-weight:650} .hr.t1{background:color-mix(in srgb,#e0b020 16%,transparent)} .hr.t2{background:color-mix(in srgb,#9aa3ae 16%,transparent)} .hr.t3{background:color-mix(in srgb,#c07a45 16%,transparent)}
+.t1 .rk{background:linear-gradient(180deg,#f2c84b,#c99a12);color:#fff} .t2 .rk{background:linear-gradient(180deg,#c9ced6,#8f97a3);color:#fff} .t3 .rk{background:linear-gradient(180deg,#dba06d,#a8693a);color:#fff}
+@media (max-width:520px){.rank .hr{grid-template-columns:26px 1fr;column-gap:8px} .rank .ht{grid-column:2} .pmd{font-size:28px} .p1 .pmd{font-size:38px} .pnm{font-size:14px} .p1 .pnm{font-size:15px}}
 #tip{position:fixed;pointer-events:none;background:var(--text-primary);color:var(--surface-1);padding:5px 9px;border-radius:7px;font-size:13px;display:none;z-index:9;max-width:320px}
 '''
 
