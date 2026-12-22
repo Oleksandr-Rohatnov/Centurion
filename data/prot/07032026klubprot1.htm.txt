@@ -1,0 +1,268 @@
+ 
+  
+ 
+ KOMPROT 
+ 
+A:hover {color:#FF0000;}
+ 
+ 
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"Обычная таблица";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Arial";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+   table.MsoTableGrid
+	{mso-style-name:"Сетка таблицы";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:10.0pt;
+	font-family:"Arial";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+ 
+ 
+ 
+  
+ Департамент освіти і науки Полтавської ОВА 
+ ВП ФСОУ у Полтавській області 
+ Відкритий Шкільний кубок Полтавщини 2026 зі спортивного орієнтування (1-ий етап) 
+  
+ с. Копили 
+ 7 березня 2026 р. 
+ 
+<TABLE   class=MsoTableGrid border=1 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt;
+ mso-yfti-tbllook:480;mso-padding-alt:0cm 5.4pt 0cm 5.4pt;mso-border-insideh:
+ .5pt solid windowtext;mso-border-insidev:.5pt solid windowtext' WIDTH=350>
+ Командний протокол результатів змагань  
+ 
+ &nbsp 
+  Команда/Дата  
+  07.03.26  
+  очки  
+  місце   
+ 
+          1 
+  Центуріон_1                
+         305  
+         305  
+           1   
+ 
+          2 
+  O-Resh_1                   
+         298  
+         298  
+           2   
+ 
+          3 
+  Валтекс_1                  
+         292  
+         292  
+           3   
+ 
+          4 
+  O-Resh_2                   
+         268  
+         268  
+           4   
+ 
+          5 
+  Maximus_1                  
+         263  
+         263  
+           5   
+ 
+          6 
+  Захисник_1                 
+         252  
+         252  
+           6   
+ 
+          7 
+  Валтекс_2                  
+         226  
+         226  
+           7   
+ 
+          8 
+  Центуріон_2                
+         226  
+         226  
+           8   
+ 
+          9 
+  Кременчук                  
+         221  
+         221  
+           9   
+ 
+         10 
+  Maximus_2                  
+         218  
+         218  
+          10   
+ 
+         11 
+  ВелРублівка_1              
+         206  
+         206  
+          11   
+ 
+         12 
+  Захисник_2                 
+         199  
+         199  
+          12   
+ 
+         13 
+  Полузір'я                  
+         195  
+         195  
+          13   
+ 
+         14 
+  Градизьк_1                 
+         192  
+         192  
+          14   
+ 
+         15 
+  Хорол_1                    
+         187  
+         187  
+          15   
+ 
+         16 
+  ВишнівськаЗОШ              
+         170  
+         170  
+          16   
+ 
+         17 
+  Сенча_2                    
+         163  
+         163  
+          17   
+ 
+         18 
+  Сенча_1                    
+         160  
+         160  
+          18   
+ 
+         19 
+  О_Панда                    
+         154  
+         154  
+          19   
+ 
+         20 
+  Терешки                    
+         153  
+         153  
+          20   
+ 
+         21 
+  Хорол_2                    
+         153  
+         153  
+          21   
+ 
+         22 
+  СенчаБДЮТ                  
+         152  
+         152  
+          22   
+ 
+         23 
+  Градизьк_2                 
+         148  
+         148  
+          23   
+ 
+         24 
+  Центуріон_3                
+         125  
+         125  
+          24   
+ 
+         25 
+  Центуріон_4                
+         112  
+         112  
+          25   
+ 
+         26 
+  ВишнівськаЗОШ_2            
+         109  
+         109  
+          26   
+ 
+         27 
+  O-Resh_3                   
+         100  
+         100  
+          27   
+ 
+         28 
+  Милорадове                 
+          96  
+          96  
+          28   
+ 
+         29 
+  Валтекс_3                  
+          77  
+          77  
+          29   
+ 
+         30 
+  ВелРублівка_2              
+          58  
+          58  
+          30   
+ 
+         31 
+  O-Resh                     
+          54  
+          54  
+          31   
+ 
+         32 
+  Хорол_3                    
+          51  
+          51  
+          32   
+ 
+         33 
+  Інваспорт                  
+          45  
+          45  
+          33   
+ 
+         34 
+  Хорол                      
+  &nbsp  
+  &nbsp  
+  &nbsp   
+    

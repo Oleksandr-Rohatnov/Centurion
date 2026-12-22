@@ -23,8 +23,22 @@
 
 Якщо після оновлення сайту розділ не змінився — оновіть сторінку (браузер може до 10 хв показувати версію з кешу).
 
+## Що в репозиторії
+
+- `index.html` — сама сторінка (стилі, графіки й логотип вбудовані).
+- `scripts/` — увесь код: збір подій і протоколів, розбір PDF/HTML, спліти, еталон темпу ЧУ, генерація сторінки.
+- `data/` — сирі протоколи (`prot/`, `prot2025/`), календарі, розібрані дані (`all_rows.json`, `all_splits.json` …) і результати (`out/`).
+- `logo/` — логотипи клубу.
+
 ## Як оновити
 
-Сторінка — один файл `index.html` (стилі, графіки й логотип вбудовані).
-Щоб оновити сайт, замініть `index.html` новою версією і зробіть commit у гілку `main` —
-GitHub Pages опублікує зміни за хвилину-дві.
+Усі команди — з кореня репозиторію (Python 3.12, `pdftotext` з poppler):
+
+```
+python -X utf8 scripts/chu2025_rows.py      # протоколи ЧУ 2025 → data/chu2025_rows.json
+python -X utf8 scripts/chu_top5_pace.py     # еталон темпу → data/out/chu_top3_pace.json
+python -X utf8 scripts/report_v2.py         # сторінка → data/out/Centurion_2026_pidsumky.html
+```
+
+Потім скопіюйте `data/out/Centurion_2026_pidsumky.html` у `index.html` і зробіть commit у гілку `main` —
+GitHub Pages опублікує зміни за хвилину-дві. Файл `.nojekyll` не видаляйте: він вимикає обробку Jekyll.

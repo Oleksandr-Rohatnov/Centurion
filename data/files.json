@@ -1,0 +1,1994 @@
+[
+ {
+  "event": "3997",
+  "file": "split_7_03_01_2026.htm",
+  "label": "СПЛІТИ ЗА ВИБОРОМ!",
+  "kind": "split"
+ },
+ {
+  "event": "3997",
+  "file": "split_7_04_01_2026.htm",
+  "label": "СПЛІТИ ДОВГОЇ ДИСТАНЦІЇ!",
+  "kind": "split"
+ },
+ {
+  "event": "3997",
+  "file": "PROT_7_03_01_2026_pech.pdf",
+  "label": "ПРОТОКОЛИ РЕЗУЛЬТАТІВ ЧУ (дорослі, юніори, юнаки ) з печаткою дистанція за вибором 03.01.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "3997",
+  "file": "PROT_7_03_01_2026_pech_veteran.pdf",
+  "label": "ПРОТОКОЛИ РЕЗУЛЬТАТІВ ЧУ (ВЕТЕРАНИ) з печаткою дистанція за вибором 03.01.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "3997",
+  "file": "PROT_7_03_01_2026_RIzdv.pdf",
+  "label": "ПРОТОКОЛИ РЕЗУЛЬТАТІВ (різдвяні старти) з печаткою дистанція за вибором 03.01.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "3997",
+  "file": "PROT_7_04_01_2026_pech.pdf",
+  "label": "ПРОТОКОЛИ РЕЗУЛЬТАТІВ ЧУ (дорослі, юніори, юнаки ) з печаткою довга дистанція (масовий старт) 04.01.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "3997",
+  "file": "PROT_7_04_01_2026_vetr.pdf",
+  "label": "ПРОТОКОЛИ РЕЗУЛЬТАТІВ ЧУ (ВЕТЕРАНИ) з печаткою довга дистанція (масовий старт) 04.01.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "3997",
+  "file": "PROT_7_04_01_2026_RTT.pdf",
+  "label": "ПРОТОКОЛИ РЕЗУЛЬТАТІВ Різдвяні старти з печаткою довга дистанція (масовий старт) 04.01.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "3998",
+  "file": "athlon090126-stamp.pdf",
+  "label": "Протокол з пречаткою Ski-O Athlon",
+  "kind": "indiv"
+ },
+ {
+  "event": "3998",
+  "file": "sprynt100126-stamp.pdf",
+  "label": "Протокол з печаткою спринт",
+  "kind": "indiv"
+ },
+ {
+  "event": "3998",
+  "file": "Athlon-splity.pdf",
+  "label": "Ski-O Athlon, спліти",
+  "kind": "split"
+ },
+ {
+  "event": "3998",
+  "file": "estaf110126-stamp.pdf",
+  "label": "Протоколи з печаткою, естафети",
+  "kind": "relay"
+ },
+ {
+  "event": "3999",
+  "file": "PROT_CU_1_21_02_2026.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ ЧУ 21.02.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "3999",
+  "file": "UNIVER_O_1_21_02_2026.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ УНІВЕР О 21.02.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "3999",
+  "file": "split5.htm",
+  "label": "СПЛІТИ 21.02.2026",
+  "kind": "split"
+ },
+ {
+  "event": "3999",
+  "file": "PROT_CU_2_22_02_2026.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ ЧУ 22.02.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "3999",
+  "file": "UNIVER_O_2_22_02_2026.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ УНІВЕР О 22.02.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "3999",
+  "file": "split22.htm",
+  "label": "СПЛІТИ 22.02.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4000",
+  "file": "Chemp_21_02_2026.pdf",
+  "label": "Протокол результатів ЧУ 21.02.2026, з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4000",
+  "file": "2Chemp_22_02_2026.pdf",
+  "label": "Протокол результатів ЧУ 22.02.2026, з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4000",
+  "file": "Vet_PROT_26_21_02_2026.pdf",
+  "label": "Протокол результатів ЧУ ветерани 21.02.2026, з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4000",
+  "file": "2Vet_PROT_26_22_02_2026.pdf",
+  "label": "Протокол результатів ЧУ ветерани 22.02.2026, з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4000",
+  "file": "3Protokol_21_02_2026.pdf",
+  "label": "Протокол результатів 21.02.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4000",
+  "file": "s21_02_split1.htm",
+  "label": "Спліти 21.02.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4000",
+  "file": "2Protokol_22_02_2026.pdf",
+  "label": "Протокол результатів 22.02.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4000",
+  "file": "Split_22.02.pdf",
+  "label": "Спліти 22.02.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4001",
+  "file": "s_plit1.htm",
+  "label": "Спліт 20.03.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4001",
+  "file": "s_plit2.htm",
+  "label": "Спліт 21.03.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4001",
+  "file": "s_plit3.htm",
+  "label": "Спліт 22.03.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_20.03.2026.r_e_d.pdf",
+  "label": "ПРОТОКОЛИ(ДОРОСЛІ,ЮНІРОРИ,ЮНАКИ) З ПЕЧАТКОЮ 20.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_21.03.2026.red.pdf",
+  "label": "ПРОТОКОЛИ(ДОРОСЛІ,ЮНІРОРИ,ЮНАКИ) З ПЕЧАТКОЮ 21.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT.22.03.2026.red.pdf",
+  "label": "ПРОТОКОЛИ(ДОРОСЛІ,ЮНІРОРИ,ЮНАКИ) З ПЕЧАТКОЮ 22.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_20.03.2026.veterany.pdf",
+  "label": "ПРОТОКОЛИ (ВЕТЕРАНИ) З ПЕЧАТКОЮ 20.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_21.03.2026.veterany.pdf",
+  "label": "ПРОТОКОЛИ (ВЕТЕРАНИ) З ПЕЧАТКОЮ 21.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_22.03.2026veterany.pdf",
+  "label": "ПРОТОКОЛИ (ВЕТЕРАНИ) З ПЕЧАТКОЮ 22.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_20.03.2026.open.pdf",
+  "label": "ПРОТОКЛИ (Uzhgorod open–2026) З ПЕЧАТКОЮ 20.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_21.03.2026.open.pdf",
+  "label": "ПРОТОКЛИ (Uzhgorod open–2026) З ПЕЧАТКОЮ 21.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4001",
+  "file": "PROT_22.03.2026.open.pdf",
+  "label": "ПРОТОКЛИ (Uzhgorod open–2026) З ПЕЧАТКОЮ 22.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Tempo_Okl_16042026.pdf",
+  "label": "Результати Темпо О кл 16.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Tempo_Bkl_16042026.pdf",
+  "label": "Результати Темпо В кл 16.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Okl_17042026.pdf",
+  "label": "Результати Прео О кл 17.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Bkl_17042026.pdf",
+  "label": "Результати Прео В кл 17.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Okl_18042026.pdf",
+  "label": "Результати Прео О кл 18.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Bkl_18042026.pdf",
+  "label": "Результати Прео В кл 18.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Relayy_Okl_19042026.pdf",
+  "label": "Результати Естафета О кл 19.04.2026",
+  "kind": "relay"
+ },
+ {
+  "event": "4002",
+  "file": "Relayi_Bkl_19042026.pdf",
+  "label": "Результати Естафета В кл 19.04.2026",
+  "kind": "relay"
+ },
+ {
+  "event": "4002",
+  "file": "Teame_20042026.pdf",
+  "label": "Результати Командні",
+  "kind": "team"
+ },
+ {
+  "event": "4002",
+  "file": "Tempo_Okl_16042026_sig.PDF",
+  "label": "Темпо О клас 16.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Tempo_OGr_16042026_sig.PDF",
+  "label": "Темпо О групи 16.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Tempo_Bkl_16042026_sig.PDF",
+  "label": "Темпо В клас 16.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Tempo_BGr_16042026_sig.PDF",
+  "label": "Темпо В групи 16.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Okl_17042026_sig.PDF",
+  "label": "Прео О клас 17.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_OGr_17042026_sig.PDF",
+  "label": "Прео О групи 17.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Bkl_17042026_sig.PDF",
+  "label": "Прео В клас 17.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_BGr_17042026_sig.PDF",
+  "label": "Прео В групи 17.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Okl_18042026_sig.PDF",
+  "label": "Прео О клас 18.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_OGr_18042026_sig.PDF",
+  "label": "Прео О групи 18.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_Bkl_18042026_sig.PDF",
+  "label": "Прео В клас 18.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Preo_BGr_18042026_sig.PDF",
+  "label": "Прео В групи 18.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4002",
+  "file": "Relay_Okl_19042026_sig.PDF",
+  "label": "Естафета О клас 19.04.2026 з печаткою",
+  "kind": "relay"
+ },
+ {
+  "event": "4002",
+  "file": "Relay_OGr_19042026_sig.PDF",
+  "label": "Естафета О групи 19.04.2026 з печаткою",
+  "kind": "relay"
+ },
+ {
+  "event": "4002",
+  "file": "Relay_Bkl_19042026_sig.PDF",
+  "label": "Естафета В клас 19.04.2026 з печаткою",
+  "kind": "relay"
+ },
+ {
+  "event": "4002",
+  "file": "Relay_BGr_19042026_sig.PDF",
+  "label": "Естафета В групи 19.04.2026 з печаткою",
+  "kind": "relay"
+ },
+ {
+  "event": "4002",
+  "file": "Team_sig.PDF",
+  "label": "Командні з печаткою",
+  "kind": "team"
+ },
+ {
+  "event": "4004",
+  "file": "splity0805.htm",
+  "label": "Спліти 08.05.26",
+  "kind": "split"
+ },
+ {
+  "event": "4004",
+  "file": "splity0905.htm",
+  "label": "Спліти 09.05",
+  "kind": "split"
+ },
+ {
+  "event": "4005",
+  "file": "rez_ro_2026_splits.pdf",
+  "label": "Командні спліти",
+  "kind": "team"
+ },
+ {
+  "event": "4006",
+  "file": "2Prot_17.04_chemp.pdf",
+  "label": "Протокол результатів ЧУ 17.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "Prot_18.04_chemp.pdf",
+  "label": "Протокол результатів ЧУ 18.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "Prot_19.04_chemp.docx.pdf",
+  "label": "Протокол результатів ЧУ 19.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "Vet_Prot_17.04_chemp.pdf",
+  "label": "Протокол результатів ЧУ ветерани, 17.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "Vet_Prot_18.04_chemp.pdf",
+  "label": "Протокол результатів ЧУ ветерани, 18.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "Vet_Prot_19.04_chemp.pdf",
+  "label": "Протокол результатів ЧУ ветерани, 19.04.2026 з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "18.04_2.30.00.pdf",
+  "label": "Протокол результатів 18.04.2026 (естафета)",
+  "kind": "relay"
+ },
+ {
+  "event": "4006",
+  "file": "11rez_masstart.pdf",
+  "label": "Протокол результатів 18.04.2026 (масстарт, open)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "17_rez_1_3.pdf",
+  "label": "Протокол результатів 17.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "19_rez_3.pdf",
+  "label": "Протокол результатів 19.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4006",
+  "file": "17_split.html",
+  "label": "Спліти 17.04.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4006",
+  "file": "19_split.html",
+  "label": "Спліти 19.04.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4007",
+  "file": "10.06.26_TempO.pdf",
+  "label": "Результати ТемпО 10.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "10.06.26_TempO_open.pdf",
+  "label": "Результати ТемпО Опен 10.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "11.06.26_PreO_1N.pdf",
+  "label": "Результати ПреО 1 11.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "PreO1_open_110626n.pdf",
+  "label": "Результати ПреО 1 опен 11.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "130626PreO2.pdf",
+  "label": "Результати ПреО 2 13.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "vidpovidSprint.pdf",
+  "label": "Відповіді спрінту",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "14.06.2026_Sprint_2.pdf",
+  "label": "Результати спрінту 14.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "14.06.2026_Sprint_open2.pdf",
+  "label": "Результати спрінту опен 14.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "TempO_Sol_Print.pdf",
+  "label": "ТемпО солюшин",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "PreO_Sprint_A4_SOL_.pdf",
+  "label": "ПреО спринт солюшин",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "PreO2_SOL.pdf",
+  "label": "ПреО 2 солюшин",
+  "kind": "indiv"
+ },
+ {
+  "event": "4007",
+  "file": "12.06.26_Estafet.pdf",
+  "label": "Результати естафета 12.06.26",
+  "kind": "relay"
+ },
+ {
+  "event": "4007",
+  "file": "12.06.26_Estafet_open.pdf",
+  "label": "Результати естафета опен 12.06.26",
+  "kind": "relay"
+ },
+ {
+  "event": "4007",
+  "file": "13.06.26_PreO_2_open.pdf",
+  "label": "Результати ПреО 2 опен 13.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4008",
+  "file": "spli_06_07.htm",
+  "label": "СПЛІТИ СКОРОЧЕНОЇ ДИСТАНЦІЇ 06.07.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4008",
+  "file": "split_05_07.htm",
+  "label": "СПЛІТИ ДОВГОЇ ДИСТАНЦІЇ 05.07.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4008",
+  "file": "split103_07.htm",
+  "label": "СПЛІТИ СЕРЕДНЬОЇ ДИСТАНЦІЇ 03.07.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4008",
+  "file": "kros2.pdf",
+  "label": "РЕЗУЛЬТАТИ КРОСУ 02.07.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4008",
+  "file": "serednazpech_compressed.pdf",
+  "label": "ПРОТОКОЛИ СЕРЕДНЬОЇ З ПЕЧАТКОЮ",
+  "kind": "indiv"
+ },
+ {
+  "event": "4008",
+  "file": "dovhazpech_compressed.pdf",
+  "label": "ПРОТОКОЛИ ДОВГОЇ З ПЕЧАТКОЮ",
+  "kind": "indiv"
+ },
+ {
+  "event": "4008",
+  "file": "scorochenazpech_compressed.pdf",
+  "label": "ПРОТОКОЛИ СКОРОЧЕНОЇ З ПЕЧАТКОЮ",
+  "kind": "indiv"
+ },
+ {
+  "event": "4008",
+  "file": "KOMPROT_3334.pdf",
+  "label": "ПРОТОКОЛ ЗАГАЛЬНОКОМАНДНИХ РЕЗУЛЬТАТІВ З ПЕЧАТКОЮ",
+  "kind": "team"
+ },
+ {
+  "event": "4008",
+  "file": "KOMPROT_11111.pdf",
+  "label": "КОМАНДНИЙ СПИСОЧНИЙ З ПЕЧАТКОЮ",
+  "kind": "team"
+ },
+ {
+  "event": "4011",
+  "file": "040526.pdf",
+  "label": "Протокол спринту 04.09.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4011",
+  "file": "050926.pdf",
+  "label": "Протокол масстарту 05.09.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4011",
+  "file": "060926.pdf",
+  "label": "Протокол подовженої 06.09.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4011",
+  "file": "bahatob2026.pdf",
+  "label": "Протокол багатоборства",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "O,P,B_SOL_model_01.10.2026.pdf",
+  "label": "Карта рішень Модель 01.10.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "O,P_SOL_02.10.2026.pdf",
+  "label": "Карта рішень Пре-О 1 02.10.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "O,P_SOL_PreO2_03.10.2026.pdf",
+  "label": "Карта рішень Пре-О 2 03.10.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "TempO_SOL_Relay_04.10.2026.pdf",
+  "label": "Карта рішень Естафета (ТемпО) 04.10.2026",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "1_SOL_Relay_04.10.2026.pdf",
+  "label": "Карта рішень Естафета (Етап-1) 04.10.2026",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "2_SOL_Relay_04.10.2026.pdf",
+  "label": "Карта рішень Естафета (Етап-2) 04.10.2026",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "3_SOL_Relay_04.10.2026.pdf",
+  "label": "Карта рішень Естафета (Етап-3) 04.10.2026",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "Prelim_02.10.2026_TempO1.pdf",
+  "label": "Попередні протоколи ТемпО 02.10.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "Prelim_02.10.2026_PreO1_1.pdf",
+  "label": "Попередні протоколи ПреО-1 02.10.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "PreO_2_Preliminary_1.pdf",
+  "label": "Попередні протоколи ПреО-2 03.10.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "Prelim_Relay_04.10.2026.pdf",
+  "label": "Попередні протоколи Естафета 04.10.2026",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "Answers_Stage_1_04.10.2026.pdf",
+  "label": "Статистика Естафета (Етап 1)",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "Answers_Stage_2_04.10.2026.pdf",
+  "label": "Статистика Естафета (Етап 2)",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "Answers_Stage_3_04.10.2026.pdf",
+  "label": "Статистика Естафета (Етап 3)",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "signed_PreO1_final_26.pdf",
+  "label": "Протоколи ПреО-1 у відкритому класі (з печаткою)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "signed_PreO1_groups_final_26.pdf",
+  "label": "Протоколи ПреО-1 по групам (з печаткою)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "signed_TempO_final_O_26.pdf",
+  "label": "Протоколи ТемпО у відкритому класі (з печаткою)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "signed_TempO_groups_final_26.pdf",
+  "label": "Протоколи ТемпО по групам (з печаткою)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "signed_PreO2_final_O_26.pdf",
+  "label": "Протоколи ПреО-2 у відкритому класі (з печаткою)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "signed_PreO2_groups_final_26.pdf",
+  "label": "Протоколи ПреО-2 по групам (з печаткою)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "signed_Relay_final_O_26_2.pdf",
+  "label": "Протоколи Естафети у відкритому класі (з печаткою)",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "signed_Relay_groups_final_26.pdf",
+  "label": "Протоколи Естафети по групам (з печаткою)",
+  "kind": "relay"
+ },
+ {
+  "event": "4013",
+  "file": "CUP2026PreoOpen.pdf",
+  "label": "Результати Кубку України ПреО у відкритому класі",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "CUP2026PreoMen.pdf",
+  "label": "Результати Кубку України ПреО серед чоловіків",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "CUP2026PreoWomen.pdf",
+  "label": "Результати Кубку України ПреО серед жінок",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "CUP_2026_TempO_Open.pdf",
+  "label": "Результати Кубку України ТемпО у відкритому класі",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "CUP_2026_TempO_MEN.pdf",
+  "label": "Результати Кубку України ТемпО серед чоловіків",
+  "kind": "indiv"
+ },
+ {
+  "event": "4013",
+  "file": "CUP_2026_TempO_WOMEN.pdf",
+  "label": "Результати Кубку України ТемпО серед жінок",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "PROT_11_11_09_2026.pdf",
+  "label": "Протокол результатів 11.09 (загальний)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "222PROT_11_12_09_2026.pdf",
+  "label": "Протокол результатів 12.09 (загальний)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "3PROT_11_13_09_2026.pdf",
+  "label": "Протокол результатів 13.09 (загальний)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "1day_pech_2026vet.pdf",
+  "label": "Протокол результатів 11.09 (з печ.ветерани)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "2day_pech_2026vet.pdf",
+  "label": "Протокол результатів 12.09 (з печ.ветерани)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "3day_pech_2026vet.pdf",
+  "label": "Протокол результатів 13.09 (з печ.ветерани)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "1day_pech_2026.pdf",
+  "label": "Протокол результатів 11.09 (багатоборство, з печ.)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "2day_pech_2026.pdf",
+  "label": "Протокол результатів 12.09 (багатоборство, з печ.)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "3day_pech_2026.pdf",
+  "label": "Протокол результатів 13.09 (багатоборство, з печ.)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "110926split1.htm",
+  "label": "Спліти 11.09",
+  "kind": "split"
+ },
+ {
+  "event": "4016",
+  "file": "120926split2.htm",
+  "label": "Спліти 12.09",
+  "kind": "split"
+ },
+ {
+  "event": "4016",
+  "file": "130926split3.htm",
+  "label": "Спліти 13.09",
+  "kind": "split"
+ },
+ {
+  "event": "4016",
+  "file": "_33_M20262.pdf",
+  "label": "Протокол загальний (багатоборство)",
+  "kind": "sum"
+ },
+ {
+  "event": "4016",
+  "file": "_1_3day_pech_2026.pdf",
+  "label": "Протокол загальний (багатоборство з печ.)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "_1_3day_pech_2026_vet.pdf",
+  "label": "Протокол загальний (багатоборство, ветерани, з печ.)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4016",
+  "file": "_dus_2026.pdf",
+  "label": "Протокол командний (ДЮСШ, з печ.)",
+  "kind": "team"
+ },
+ {
+  "event": "4016",
+  "file": "_dusp_2026.pdf",
+  "label": "Протокол командний (позашкілля, з печ.)",
+  "kind": "team"
+ },
+ {
+  "event": "4025",
+  "file": "Rez1_kup26.pdf",
+  "label": "Результати 10.06",
+  "kind": "indiv"
+ },
+ {
+  "event": "4025",
+  "file": "Rez2_kup26.pdf",
+  "label": "Результати 11.06",
+  "kind": "indiv"
+ },
+ {
+  "event": "4025",
+  "file": "rez_k_kup26.pdf",
+  "label": "Результати 12.06 (комишовий спринт)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4025",
+  "file": "nich_kup26.pdf",
+  "label": "Результати 12.06 (нічне вибір)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4025",
+  "file": "Rez3_kup26.pdf",
+  "label": "Результати 13.06",
+  "kind": "indiv"
+ },
+ {
+  "event": "4025",
+  "file": "_Rez4_kup26.pdf",
+  "label": "Результати 14.06",
+  "kind": "indiv"
+ },
+ {
+  "event": "4025",
+  "file": "_kup262MNOGOBOR.pdf",
+  "label": "Сума 4х стартів",
+  "kind": "sum"
+ },
+ {
+  "event": "4025",
+  "file": "kup26split1.htm",
+  "label": "Спліти 10.06",
+  "kind": "split"
+ },
+ {
+  "event": "4025",
+  "file": "kup26split2.htm",
+  "label": "Спліти 11.06",
+  "kind": "split"
+ },
+ {
+  "event": "4025",
+  "file": "komush26s.htm",
+  "label": "Спліти 12.06 (комишовий спринт)",
+  "kind": "split"
+ },
+ {
+  "event": "4025",
+  "file": "kup3split3.htm",
+  "label": "Спліти 13.06",
+  "kind": "split"
+ },
+ {
+  "event": "4025",
+  "file": "rez4kup26split4.htm",
+  "label": "Спліти 14.06",
+  "kind": "split"
+ },
+ {
+  "event": "4027",
+  "file": "rez_vasilko_26.pdf",
+  "label": "результати>>>",
+  "kind": "indiv"
+ },
+ {
+  "event": "4054",
+  "file": "KOSH-2026-11-07.html",
+  "label": "Спліти 1 день",
+  "kind": "split"
+ },
+ {
+  "event": "4054",
+  "file": "KOSH-2026-11-08.html",
+  "label": "Спліти 2 день",
+  "kind": "split"
+ },
+ {
+  "event": "4056",
+  "file": "Rez.01_02_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4058",
+  "file": "1PROT_14_03.pdf",
+  "label": "Протокол результатів 14.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4058",
+  "file": "14_split1.htm",
+  "label": "Спліти 14.03.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4058",
+  "file": "2PROT_15_03.pdf",
+  "label": "Протокол результатів 15.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4058",
+  "file": "15_split2.htm",
+  "label": "Спліти 15.03.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4060",
+  "file": "4_PROT_26_02_05_2026.pdf",
+  "label": "Протокол результатів 02.05.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4060",
+  "file": "4_split_02.05.htm",
+  "label": "Спліти 02.05.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4060",
+  "file": "3PROT_26_03_05_2026.pdf",
+  "label": "Протокол результатів 03.05.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4060",
+  "file": "03.05split2.htm",
+  "label": "Спліти 03.05.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4062",
+  "file": "27_rez_1_4.pdf",
+  "label": "Протокол результатів 27.06.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4062",
+  "file": "27_Split_1.html",
+  "label": "Спліти 27.06.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4062",
+  "file": "28_rez_2_5.pdf",
+  "label": "Протокол результатів 28.06.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4062",
+  "file": "28_split_2.html",
+  "label": "Спліти 28.06.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4062",
+  "file": "27_28.pdf",
+  "label": "Сума",
+  "kind": "sum"
+ },
+ {
+  "event": "4070",
+  "file": "22PROT_26_23_05_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4072",
+  "file": "PROT_7_05_01_2026.pdf",
+  "label": "ПОПЕРЕДНІЙ ПРОТОКОЛ ЗМАГАНЬ КОРОТКОЇ ДИСТАНЦІЇ",
+  "kind": "indiv"
+ },
+ {
+  "event": "4072",
+  "file": "PROT_7_06_10_2026.pdf",
+  "label": "ПОПЕРЕДНІЙ ПРОТОКОЛ ЗМАГАНЬ СЕРЕДНЬОЇ ДИСТАНЦІЇ",
+  "kind": "indiv"
+ },
+ {
+  "event": "4072",
+  "file": "PROT_7_02_2026.pdf",
+  "label": "ПОПЕРЕДНІЙ ПРОТОКОЛ ЗМАГАНЬ ЗА СУМОЮ ЧАСУ ДВОХ ДНІВ ДИСТАНЦІЇ!",
+  "kind": "indiv"
+ },
+ {
+  "event": "4079",
+  "file": "PROT_26_14_02_2026.pdf",
+  "label": "Протокол результатів 14.02",
+  "kind": "indiv"
+ },
+ {
+  "event": "4079",
+  "file": "150226_2day_rez.pdf",
+  "label": "Протокол результатів 15.02",
+  "kind": "indiv"
+ },
+ {
+  "event": "4079",
+  "file": "140226split1.htm",
+  "label": "Спліт 14.02",
+  "kind": "split"
+ },
+ {
+  "event": "4079",
+  "file": "150226split2.htm",
+  "label": "Спліт 15.02",
+  "kind": "split"
+ },
+ {
+  "event": "4079",
+  "file": "Suma2x_14_15022026.pdf",
+  "label": "Протокол результатів по сумі",
+  "kind": "sum"
+ },
+ {
+  "event": "4097",
+  "file": "rez_03_04_26_Lenyuk.pdf",
+  "label": "Результати 03.04.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4097",
+  "file": "split_lenyuk_03_04.htm",
+  "label": "Спліти 03.04.26",
+  "kind": "split"
+ },
+ {
+  "event": "4097",
+  "file": "rez_04_04_26_Lenyuk.pdf",
+  "label": "Результати 04.04.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4097",
+  "file": "split_lenyuk_04_04.htm",
+  "label": "Спліти 04.04.26",
+  "kind": "split"
+ },
+ {
+  "event": "4097",
+  "file": "svod_03_04_04_04_26_Lenyuk.pdf",
+  "label": "Сума 2-х днів",
+  "kind": "sum"
+ },
+ {
+  "event": "4097",
+  "file": "rez_05_04_Lenyuk.pdf",
+  "label": "Результати 05.04.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4100",
+  "file": "Rogein_3h.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4100",
+  "file": "Rogein_3h_grupy_.pdf",
+  "label": "Протокол результатів, групи",
+  "kind": "indiv"
+ },
+ {
+  "event": "4101",
+  "file": "Protokol_MZ_2026_serednya.pdf",
+  "label": "Протокол \"Матчева зустріч серед клубів 2026\", середня",
+  "kind": "indiv"
+ },
+ {
+  "event": "4105",
+  "file": "PROT_16_31_01_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4105",
+  "file": "310126split1.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4107",
+  "file": "128.html",
+  "label": "Спліти 21.11.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4109",
+  "file": "ofRez_07032026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4109",
+  "file": "split_16_07_03_2026.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4109",
+  "file": "07032026klubprot1.htm",
+  "label": "Командні результати",
+  "kind": "team"
+ },
+ {
+  "event": "4110",
+  "file": "PROT_16_16_05_2026.pdf",
+  "label": "Результати 16.05",
+  "kind": "indiv"
+ },
+ {
+  "event": "4110",
+  "file": "160526split1.htm",
+  "label": "Спліти 16.05",
+  "kind": "split"
+ },
+ {
+  "event": "4110",
+  "file": "KOMPROT_16_16_05_2026.pdf",
+  "label": "Командний протокол 16.05",
+  "kind": "team"
+ },
+ {
+  "event": "4110",
+  "file": "kom_16_16_05_2026.htm",
+  "label": "Виписка по очкам командний залік",
+  "kind": "team"
+ },
+ {
+  "event": "4110",
+  "file": "prot_rez_pop4_2026.pdf",
+  "label": "Протокол результатів 4 етап ПоП 20.05",
+  "kind": "indiv"
+ },
+ {
+  "event": "4110",
+  "file": "200526split1.htm",
+  "label": "Спліти ПоП 20.05",
+  "kind": "split"
+ },
+ {
+  "event": "4111",
+  "file": "PROT_16_24_10_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4111",
+  "file": "241026split1.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4111",
+  "file": "kom_16_24_10_2026.htm",
+  "label": "Командний залік",
+  "kind": "team"
+ },
+ {
+  "event": "4111",
+  "file": "KLUBPROT_16_24_10_2026.pdf",
+  "label": "Командний протокол",
+  "kind": "team"
+ },
+ {
+  "event": "4111",
+  "file": "regl_zag_2026.pdf",
+  "label": "Загальний регламент 2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4112",
+  "file": "Rez_1_osobust2.pdf",
+  "label": "Результати 14.11",
+  "kind": "indiv"
+ },
+ {
+  "event": "4112",
+  "file": "15112026mz.pdf",
+  "label": "Результати 15.11",
+  "kind": "indiv"
+ },
+ {
+  "event": "4112",
+  "file": "14112026split1.htm",
+  "label": "Спліти 14.11",
+  "kind": "split"
+ },
+ {
+  "event": "4112",
+  "file": "151126split2.htm",
+  "label": "Спліти 15.11",
+  "kind": "split"
+ },
+ {
+  "event": "4112",
+  "file": "KLUBPROT_16_14_11_2026.pdf",
+  "label": "Командний залік 14.11",
+  "kind": "team"
+ },
+ {
+  "event": "4112",
+  "file": "kom_11_15_11_2026.htm",
+  "label": "Очки команд 14-15.11",
+  "kind": "team"
+ },
+ {
+  "event": "4112",
+  "file": "141526MNOGOBOR.pdf",
+  "label": "Протокол по сумі",
+  "kind": "sum"
+ },
+ {
+  "event": "4112",
+  "file": "KLUBPROT_11_15_11_2026.pdf",
+  "label": "Загальний командний протокол 2 дні",
+  "kind": "team"
+ },
+ {
+  "event": "4113",
+  "file": "Rez_1day_Goduna2026.pdf",
+  "label": "Протокол результатів 28.03",
+  "kind": "indiv"
+ },
+ {
+  "event": "4113",
+  "file": "PROT_16_29_03_2026.pdf",
+  "label": "Протокол результатів 29.03",
+  "kind": "indiv"
+ },
+ {
+  "event": "4113",
+  "file": "280326split1.htm",
+  "label": "Спліти 28.03",
+  "kind": "split"
+ },
+ {
+  "event": "4113",
+  "file": "290326split2.htm",
+  "label": "Спліти 29.03",
+  "kind": "split"
+ },
+ {
+  "event": "4113",
+  "file": "kom_3etap_lubny_2026.pdf",
+  "label": "Протокол 3 етап Пліч_о_Пліч (команди)",
+  "kind": "team"
+ },
+ {
+  "event": "4113",
+  "file": "2Suma_Goduna_2026.pdf",
+  "label": "Сума за 2 дні",
+  "kind": "sum"
+ },
+ {
+  "event": "4113",
+  "file": "33etap_lubny_2026.pdf",
+  "label": "Протокол 3 етап Пліч_о_Пліч (особ)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4114",
+  "file": "Rez_11d_10042026.pdf",
+  "label": "Протокол результатів 10.04",
+  "kind": "indiv"
+ },
+ {
+  "event": "4114",
+  "file": "prot_est_1104.pdf",
+  "label": "Протокол результатів 11.04",
+  "kind": "relay"
+ },
+ {
+  "event": "4114",
+  "file": "100426spl.htm",
+  "label": "Спліти 10.04",
+  "kind": "split"
+ },
+ {
+  "event": "4114",
+  "file": "split_16_11_04_2026.htm",
+  "label": "Спліти 11.04",
+  "kind": "split"
+ },
+ {
+  "event": "4115",
+  "file": "11PROT_16_11_07_2026.pdf",
+  "label": "Протокол результатів 11.07",
+  "kind": "indiv"
+ },
+ {
+  "event": "4115",
+  "file": "22PROT_16_12_07_2026.pdf",
+  "label": "Протокол результатів 12.07",
+  "kind": "indiv"
+ },
+ {
+  "event": "4115",
+  "file": "110726split1.htm",
+  "label": "Спліти 11.07",
+  "kind": "split"
+ },
+ {
+  "event": "4115",
+  "file": "120726split3.htm",
+  "label": "Спліти 12.07",
+  "kind": "split"
+ },
+ {
+  "event": "4115",
+  "file": "MNOGOBOR120726.pdf",
+  "label": "Протокол по сумі 11-12.07",
+  "kind": "sum"
+ },
+ {
+  "event": "4116",
+  "file": "PROT_11_28_08_2026.pdf",
+  "label": "28.08(нічна)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4116",
+  "file": "280826split1.htm",
+  "label": "28.08(спліт)",
+  "kind": "split"
+ },
+ {
+  "event": "4116",
+  "file": "PROT_11_29_08_2026.pdf",
+  "label": "29.08(довга)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4116",
+  "file": "290826split2.htm",
+  "label": "29.08(спліт)",
+  "kind": "split"
+ },
+ {
+  "event": "4116",
+  "file": "PROT_16_30_08_2026.pdf",
+  "label": "30.08(середня)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4116",
+  "file": "300826split3.htm",
+  "label": "30.08(сліт)",
+  "kind": "split"
+ },
+ {
+  "event": "4116",
+  "file": "master26_sum.pdf",
+  "label": "Сума 29 та 30.08",
+  "kind": "sum"
+ },
+ {
+  "event": "4116",
+  "file": "KLUBPROT_16_30_08_2026.pdf",
+  "label": "Командний (область)",
+  "kind": "team"
+ },
+ {
+  "event": "4116",
+  "file": "kom_16_30_08_2026.htm",
+  "label": "Виписка по заліку",
+  "kind": "team"
+ },
+ {
+  "event": "4117",
+  "file": "rez_02_05_26_Rozmai.pdf",
+  "label": "Результати 02.05.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4117",
+  "file": "split_rozmai_1_day.htm",
+  "label": "Спліти 02.05.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4117",
+  "file": "rez_03_05_26_Rozmai.pdf",
+  "label": "Результати 03.05.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4117",
+  "file": "split_rozmai_2_day.htm",
+  "label": "Спліти 03.05.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4119",
+  "file": "Prot_rez_3et_Poltvs_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4119",
+  "file": "Kom_prot_Pltv_2026.pdf",
+  "label": "Протокол командний",
+  "kind": "team"
+ },
+ {
+  "event": "4119",
+  "file": "09042026split1.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4119",
+  "file": "Kom_prot_Pol1504.pdf",
+  "label": "Протокол командний (Полтава)",
+  "kind": "team"
+ },
+ {
+  "event": "4119",
+  "file": "Prot_osob_Pol_1504.pdf",
+  "label": "Протокол результатів (Полтава)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4120",
+  "file": "prot_rez_3etp_Mirg_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4120",
+  "file": "Rez_rom_3etap_Mirg_2026.pdf",
+  "label": "Командний протокол",
+  "kind": "team"
+ },
+ {
+  "event": "4120",
+  "file": "kom_16_08_04_2026.htm",
+  "label": "Залікові очки команд",
+  "kind": "team"
+ },
+ {
+  "event": "4120",
+  "file": "080426split1.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4130",
+  "file": "58PROT_26_01_03_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4133",
+  "file": "chemp_obl_che_prot_15_03_2026.htm",
+  "label": "Попередній протокол результатів 15.03.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4133",
+  "file": "chemp_obl_che_split1_15_03_2026.htm",
+  "label": "Спліти 15.03.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4134",
+  "file": "sprint_06_PROT_06_06_2026.pdf",
+  "label": "Протокол результатів, спринт з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4134",
+  "file": "06_sprint_split1.htm",
+  "label": "Спліти, спринт",
+  "kind": "split"
+ },
+ {
+  "event": "4134",
+  "file": "sered_06_PROT_06_06_2026.pdf",
+  "label": "Протокол результатів, середня дистанція з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4134",
+  "file": "Sprint06_split2.htm",
+  "label": "Спліти, середня дистанція",
+  "kind": "split"
+ },
+ {
+  "event": "4134",
+  "file": "07_PROT_07_06_2026.pdf",
+  "label": "Протокол результатів, подовжена дистанція з печаткою",
+  "kind": "indiv"
+ },
+ {
+  "event": "4134",
+  "file": "07_split3.htm",
+  "label": "Спліти, подовжена дистанція",
+  "kind": "split"
+ },
+ {
+  "event": "4139",
+  "file": "24_PROT_24_05_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4139",
+  "file": "33_split.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4146",
+  "file": "2026-08-01.pdf",
+  "label": "2026-08-01 Попередній протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4146",
+  "file": "20260801-result.html",
+  "label": "2026-08-01 Спліти (Користуйтесь кнопкою SETTINGS)",
+  "kind": "split"
+ },
+ {
+  "event": "4146",
+  "file": "result-2026-08-02.pdf",
+  "label": "2026-08-02 Попередній протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4146",
+  "file": "20260802result.html",
+  "label": "2026-08-02 Спліти (Користуйтесь кнопкою SETTINGS у правому верхньому кутку)",
+  "kind": "split"
+ },
+ {
+  "event": "4146",
+  "file": "2026-08-01-final.pdf",
+  "label": "2026-08-01 Офіційні результати (без печаток)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4146",
+  "file": "2026-08-02-result.pdf",
+  "label": "2026-08-02 Офіційні результати (без печаток)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4149",
+  "file": "PROT_26_26_04_2026.pdf",
+  "label": "Результати",
+  "kind": "indiv"
+ },
+ {
+  "event": "4149",
+  "file": "Gviz.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4153",
+  "file": "PROT_26_20_06_2026.pdf",
+  "label": "Результати 20.06",
+  "kind": "indiv"
+ },
+ {
+  "event": "4153",
+  "file": "26.06.htm",
+  "label": "Спліти 20.06",
+  "kind": "split"
+ },
+ {
+  "event": "4153",
+  "file": "PROT_26_21_06_2026.pdf",
+  "label": "Результати 21.06",
+  "kind": "indiv"
+ },
+ {
+  "event": "4153",
+  "file": "21.06.htm",
+  "label": "Спліти 21.06",
+  "kind": "split"
+ },
+ {
+  "event": "4158",
+  "file": "rezultat_22_04_26.pdf",
+  "label": "Протокол результатів МК 22.04.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4161",
+  "file": "osobyst-zalik-02-05-26.pdf",
+  "label": "Протокол результатів (особистий).",
+  "kind": "indiv"
+ },
+ {
+  "event": "4161",
+  "file": "komand-zalik-02-05-26.pdf",
+  "label": "Командний протокол",
+  "kind": "team"
+ },
+ {
+  "event": "4161",
+  "file": "spl020526.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4162",
+  "file": "chemp_obl_che_prot_03_05_2026.htm",
+  "label": "Попередній протокол результатів 03.05",
+  "kind": "indiv"
+ },
+ {
+  "event": "4162",
+  "file": "chemp_obl_che_split1_03_05_2026.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4164",
+  "file": "Prot_Malov.pdf",
+  "label": "Результати по сумі двох видів",
+  "kind": "sum"
+ },
+ {
+  "event": "4166",
+  "file": "PROT_18_16_05_2026.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ",
+  "kind": "indiv"
+ },
+ {
+  "event": "4166",
+  "file": "split16052026.html",
+  "label": "СПЛІТИ",
+  "kind": "split"
+ },
+ {
+  "event": "4168",
+  "file": "protocol.rules.16.05.pdf",
+  "label": "Протокол результатів 16.05.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4168",
+  "file": "protokol.rules17.05.pdf",
+  "label": "Протокол результатів 17.05.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4168",
+  "file": "Suma16.17.pdf",
+  "label": "Протокол результатів за сумою 2-ох днів 16-17.05.2026",
+  "kind": "sum"
+ },
+ {
+  "event": "4169",
+  "file": "17.05.26.pdf",
+  "label": "Результати",
+  "kind": "indiv"
+ },
+ {
+  "event": "4169",
+  "file": "1705split1.htm",
+  "label": "Спліти",
+  "kind": "split"
+ },
+ {
+  "event": "4174",
+  "file": "protokol_02_06_2026.pdf",
+  "label": "особистий 02.06.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4178",
+  "file": "PROT_26_07_06_2026.pdf",
+  "label": "Результати<<<<<<",
+  "kind": "indiv"
+ },
+ {
+  "event": "4186",
+  "file": "Complecsna.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ - Комплексна (04.07.26)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4186",
+  "file": "Labirunt.Protocol.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ - Спортивний лабіринт (02.07.26)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4186",
+  "file": "Corudor.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ - Коридор (03.07.26)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4186",
+  "file": "Liniya.pdf",
+  "label": "ПРОТОКОЛ РЕЗУЛЬТАТІВ - Лінія (04.07.26)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4282",
+  "file": "PROT_7_19_09_202666.pdf",
+  "label": "ПОПЕРЕДНІЙ ПРОТОКОЛ РЕЗУЛЬТАТІВ СЕРЕДНЬОЇ ДИСТАНЦІЇ 19.09.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4282",
+  "file": "PROT_7_20_09_20266.pdf",
+  "label": "ПОПЕРЕДНІЙ ПРОТОКОЛ РЕЗУЛЬТАТІВ КОРОТКОЇ ДИСТАНЦІЇ 20.09.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4282",
+  "file": "KLUBPROT_7_19_09_20266.pdf",
+  "label": "ПОПЕРЕДНІЙ ЗАГАЛЬНОКОМАНДНИЙ ПРОТОКОЛ ЗА ПЕРШИЙ ДЕНЬ 19.09.2026",
+  "kind": "team"
+ },
+ {
+  "event": "4282",
+  "file": "KLUBPROT_7_20_09_20266.pdf",
+  "label": "ПОПЕРЕДНІЙ ЗАГАЛЬНОКОМАНДНИЙ ПРОТОКОЛ ЗА ДВА ДНІ! 20.09.2026",
+  "kind": "team"
+ },
+ {
+  "event": "4282",
+  "file": "split1ser.htm",
+  "label": "СПЛІТ СЕРЕДНЬОЇ ДИСТАНЦІЇ 19.09.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4282",
+  "file": "split2kor.htm",
+  "label": "СПЛІТ КОРОТКОЇ ДИСТАНЦІЇ 20.09.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4282",
+  "file": "kom_7_20_09_2026.htm",
+  "label": "ЗАГАЛЬНОКОМАНДНИЙ РЕЗУЛЬТАТ ТА КІЛЬКІСТЬ ОЧОК НАБРАНИХ КОЖНИМ УЧАСНИКОМ У КОЖНІЙ КОМАНДІ",
+  "kind": "team"
+ },
+ {
+  "event": "4290",
+  "file": "20261003-result.html",
+  "label": "Попередній протокол результатів 2026-10-03 (коротка дистанція)",
+  "kind": "indiv"
+ },
+ {
+  "event": "4290",
+  "file": "20261004-result.html",
+  "label": "Попередній протокол результатів 2026-10-04 (Довга дистанція) Для перегляду сплітів використовуйте кнопку SETTINGS.",
+  "kind": "split"
+ },
+ {
+  "event": "4290",
+  "file": "command-total.html",
+  "label": "ПОПЕРЕДНІЙ командний підсумковий",
+  "kind": "team"
+ },
+ {
+  "event": "4290",
+  "file": "2026-10-03-result-with-command.htm",
+  "label": "Попередній протокол коротка дистанція 2026-10-03 з командними очками.",
+  "kind": "team"
+ },
+ {
+  "event": "4290",
+  "file": "2026-10-04-result-with-command.htm",
+  "label": "Попередній протокол класична дистанція 2026-10-04 з командними очками",
+  "kind": "team"
+ },
+ {
+  "event": "4290",
+  "file": "2026-10-03_04cr.pdf",
+  "label": "Командний протокол",
+  "kind": "team"
+ },
+ {
+  "event": "4290",
+  "file": "2026-10-03fr.pdf",
+  "label": "Протокол короткої дистанції. 1-й день, 2026-10-03",
+  "kind": "indiv"
+ },
+ {
+  "event": "4290",
+  "file": "2026-10-04_final-result.pdf",
+  "label": "Протокол класичної дистанції. 2-1 день, 2026-10-04",
+  "kind": "indiv"
+ },
+ {
+  "event": "4297",
+  "file": "20260920result.html",
+  "label": "Попередні протоколи",
+  "kind": "indiv"
+ },
+ {
+  "event": "4303",
+  "file": "chemp_obl_che_prot_11_10_2026.htm",
+  "label": "Попередній протокол результатів 11.10.2026",
+  "kind": "indiv"
+ },
+ {
+  "event": "4303",
+  "file": "chemp_obl_che_split1.htm",
+  "label": "Спліти 11.10.2026",
+  "kind": "split"
+ },
+ {
+  "event": "4309",
+  "file": "PROT_25_10_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4310",
+  "file": "PROT_08_11_2026.pdf",
+  "label": "Протокол результатів",
+  "kind": "indiv"
+ },
+ {
+  "event": "4318",
+  "file": "PodCHU-11-12-26a.pdf",
+  "label": "ЧУ Протокол подовженої маркованої дистанції 11.12.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4318",
+  "file": "SkorCHU-12-12-26a.pdf",
+  "label": "ЧУ Протокол скороченої дистанції 12.12.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4318",
+  "file": "PetliCHU-13-12-26.pdf",
+  "label": "ЧУ Протокол естафети одного учасника 13.12.26",
+  "kind": "relay"
+ },
+ {
+  "event": "4318",
+  "file": "Ppod-Vet.pdf",
+  "label": "Ветерани. Протокол подовженої маркованої дистанції 11.12.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4318",
+  "file": "Skoroch-Vet.pdf",
+  "label": "Ветерани. Протокол скороченої дистанції 11.12.26",
+  "kind": "indiv"
+ },
+ {
+  "event": "4318",
+  "file": "Petli-Vet.pdf",
+  "label": "Ветерани. Протокол естафети одного учасника 13.12.26",
+  "kind": "relay"
+ },
+ {
+  "event": "4326",
+  "file": "ResultsSportOrgSvMyk20261205.pdf",
+  "label": "Результати.",
+  "kind": "indiv"
+ },
+ {
+  "event": "4327",
+  "file": "20261213.html",
+  "label": "Спліти",
+  "kind": "split"
+ }
+]

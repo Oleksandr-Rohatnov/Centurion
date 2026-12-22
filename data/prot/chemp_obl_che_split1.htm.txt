@@ -1,0 +1,61 @@
+п»ї 
+  
+ 
+ Split 
+ 
+A:hover {color:#FF0000;}
+ 
+ 
+ /* Style Definitions */
+ table.MsoNormalTable
+	{mso-style-name:"РћР±С‹С‡РЅР°СЏ С‚Р°Р±Р»РёС†Р°";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	mso-style-noshow:yes;
+	mso-style-parent:"";
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:9.0pt;
+	font-family:"Arial";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+   table.MsoTableGrid
+	{mso-style-name:"РЎРµС‚РєР° С‚Р°Р±Р»РёС†С‹";
+	mso-tstyle-rowband-size:0;
+	mso-tstyle-colband-size:0;
+	border:solid windowtext 1.0pt;
+	mso-border-alt:solid windowtext .5pt;
+	mso-padding-alt:0cm 5.4pt 0cm 5.4pt;
+	mso-border-insideh:.5pt solid windowtext;
+	mso-border-insidev:.5pt solid windowtext;
+	mso-para-margin:0cm;
+	mso-para-margin-bottom:.0001pt;
+	mso-pagination:widow-orphan;
+	font-size:9.0pt;
+	font-family:"Arial";
+	mso-ansi-language:#0400;
+	mso-fareast-language:#0400;
+	mso-bidi-language:#0400;}
+ 
+ 
+ 
+  
+ Р’Рџ Р“Рћ вЂќР¤РЎРћРЈвЂќ Сѓ Р§РµСЂРєР°СЃСЊРєС–Р№ РѕР±Р»Р°СЃС‚С– 
+ Р’С–РґРєСЂРёС‚РёР№ Р§РµРјРїС–РѕРЅР°С‚ Р§РµСЂРєР°СЃСЊРєРѕС— РѕР±Р»Р°СЃС‚С– РЅР° РґРѕРІРіС–Р№ РґРёСЃС‚Р°РЅС†С–С— Р·С– СЃРїРѕСЂС‚РёРІРЅРѕРіРѕ РѕСЂС–С”РЅС‚СѓРІР°РЅРЅСЏ 
+  
+ РґРѕРІРіР° РґРёСЃС‚Р°РЅС†С–СЏ Сѓ Р·Р°РґР°РЅРѕРјСѓ РЅР°РїСЂСЏРјРєСѓ 
+ 11.10.2026, c. Р”СѓРјР°РЅС†С– Р§РµСЂРєР°СЃСЊРєРёР№ СЂР°Р№РѕРЅ 
+  
+    OPEN-Р–   OPEN-Р§   Р–10   Р–12   Р–14   Р–16   Р–21   Р–35   Р–50   Р–70   Р§10   Р§12   Р§14   Р§16   Р§21   Р§35   Р§50   Р§70   
+   
+  OPEN-Р–         ,     6 РљРџ,      1.820 РєРј  
+<TABLE   class=MsoTableGrid border=1 cellspacing=0 cellpadding=0
+ style='border-collapse:collapse;border:none;mso-border-alt:solid windowtext .5pt;
+ mso-yfti-tbllook:480;mso-padding-alt:0cm 5.4pt 0cm 5.4pt;mso-border-insideh:
+ .5pt solid windowtext;mso-border-insidev:.5pt solid windowtext' >
+  
+ &nbsp 
+  Р¤Р°РјРёР»РёСЏ, Р

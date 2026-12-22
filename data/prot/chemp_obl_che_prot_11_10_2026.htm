@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Протокол результатів — Чемпіонат Черкаської області</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #ef4444;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            font-size: 1.2rem;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        header h3 {
+            font-size: 0.9rem;
+            margin: 4px 0;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .update-time {
+            font-size: 0.8rem;
+            text-align: right;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        /* Зафіксоване головне меню зверху */
+        .nav-menu {
+            position: sticky;
+            top: 10px;
+            z-index: 9999;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .nav-menu a {
+            background: #eff6ff;
+            color: var(--secondary-color);
+            padding: 4px 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .nav-menu a:hover {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        /* Стилі секцій груп з відступом для меню при скролі */
+        .group-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            scroll-margin-top: 75px; 
+        }
+
+        .group-title {
+            background: #e2e8f0;
+            color: var(--primary-color);
+            margin: 0;
+            padding: 10px 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .group-info {
+            padding: 8px 15px;
+            font-size: 0.85rem;
+            background: #f8fafc;
+            color: #475569;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+        }
+
+        /* Адаптивна таблиця для ПК */
+        .desktop-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        .desktop-table th, .desktop-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .desktop-table th {
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            letter-spacing: 0.05em;
+        }
+
+        .desktop-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .desktop-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .col-num { width: 35px; text-align: center; }
+        .col-name { font-weight: 600; }
+        .col-bib { text-align: center; width: 45px; }
+        .col-place { text-align: center; width: 45px; font-weight: 700; }
+        .col-time { text-align: right; font-weight: 700; color: var(--accent-color); }
+
+        /* Мобільні картки */
+        .mobile-cards {
+            display: none;
+            padding: 10px;
+            background: #f8fafc;
+        }
+
+        .participant-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+
+        .card-name {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .card-time {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 0.95rem;
+        }
+
+        .card-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+
+        .card-body span {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .footer-judges {
+            margin-top: 30px;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-table {
+                display: none;
+            }
+            .mobile-cards {
+                display: block;
+            }
+            body { padding: 8px; }
+            header { padding: 15px; }
+            header h1 { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="update-time">Date, time of updating: 11.10.2026, 14:44:45</div>
+    
+    <header>
+        <h3>ВП ГО ”ФСОУ” у Черкаській області</h3>
+        <h1>Відкритий Чемпіонат Черкаської області на довгій дистанції зі спортивного орієнтування</h1>
+        <h3>довга дистанція у заданому напрямку</h3>
+        <h3>11.10.2026 р. c. Думанці Черкаський район</h3>
+        <h1 style="margin-top: 10px; font-size: 1.1rem; color: #fef08a;">ПРОТОКОЛ РЕЗУЛЬТАТІВ</h1>
+    </header>
+
+    <!-- Навігаційне меню -->
+    <div class="nav-menu">
+        <a href="#A1">OPEN-Ж</a> <a href="#A2">OPEN-Ч</a> <a href="#A3">Ж10</a> <a href="#A4">Ж12</a> 
+        <a href="#A5">Ж14</a> <a href="#A6">Ж16</a> <a href="#A7">Ж21</a> <a href="#A8">Ж35</a> 
+        <a href="#A9">Ж50</a> <a href="#A10">Ж70</a> <a href="#A11">Ч10</a> <a href="#A12">Ч12</a> 
+        <a href="#A13">Ч14</a> <a href="#A14">Ч16</a> <a href="#A15">Ч21</a> <a href="#A16">Ч35</a> 
+        <a href="#A17">Ч50</a> <a href="#A18">Ч70</a>
+    </div>
+
+    <!-- OPEN-Ж -->
+    <div class="group-section" id="A1">
+        <div class="group-title">OPEN-Ж</div>
+        <div class="group-info">6 КП, 1.820 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Белоусова Надія</td><td class="col-bib">3</td><td>Кіровоградська</td><td>СРК ”Пеленг”</td><td>—</td><td class="col-place">1</td><td>б/р</td><td class="col-time">00:22:33</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Татарчук Поліна</td><td class="col-bib">11</td><td>Черкаська</td><td>—</td><td>—</td><td class="col-place">2</td><td>б/р</td><td class="col-time">00:25:48</td><td>—</td><td>85.6</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Лимаренко Оксана</td><td class="col-bib">42</td><td>Кіровоградська</td><td>КСО Купава-О</td><td>Кімбірська Н.</td><td class="col-place">3</td><td>ІІІ</td><td class="col-time">00:27:35</td><td>—</td><td>77.7</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Ковбасенко Єва</td><td class="col-bib">77</td><td>Черкаська</td><td>ОНІКС</td><td>Чорна Ю.М.,,</td><td class="col-place">4</td><td>б/р</td><td class="col-time">00:28:53</td><td>—</td><td>71.9</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Догаєва Мілан</td><td class="col-bib">10</td><td>Черкаська</td><td>—</td><td>—</td><td class="col-place">5</td><td>б/р</td><td class="col-time">00:29:31</td><td>—</td><td>69.1</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Бегарук Валерія</td><td class="col-bib">41</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">6</td><td>б/р</td><td class="col-time">00:31:08</td><td>—</td><td>61.9</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Притула Ірина</td><td class="col-bib">22</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">7</td><td>б/р</td><td class="col-time">00:47:39</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Вінник Марина</td><td class="col-bib">7</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">8</td><td>б/р</td><td class="col-time">00:54:29</td><td>—</td><td>0.00</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Белоусова Надія</span><span class="card-time">00:22:33</span></div><div class="card-body"><div>Клуб: <span>СРК ”Пеленг”</span></div><div>Номер: <span>3</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Татарчук Поліна</span><span class="card-time">00:25:48</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>11</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>85.6</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Лимаренко Оксана</span><span class="card-time">00:27:35</span></div><div class="card-body"><div>Клуб: <span>КСО Купава-О</span></div><div>Номер: <span>42</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>77.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Ковбасенко Єва</span><span class="card-time">00:28:53</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>77</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>71.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Догаєва Мілан</span><span class="card-time">00:29:31</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>10</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>69.1</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Бегарук Валерія</span><span class="card-time">00:31:08</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>41</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>61.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Притула Ірина</span><span class="card-time">00:47:39</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>22</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Вінник Марина</span><span class="card-time">00:54:29</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>7</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>0.00</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- OPEN-Ч -->
+    <div class="group-section" id="A2">
+        <div class="group-title">OPEN-Ч</div>
+        <div class="group-info">6 КП, 1.820 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Король Анатолій</td><td class="col-bib">78</td><td>Черкаська</td><td>ОНІКС</td><td>Чорний Є.С.,,</td><td class="col-place">1</td><td>б/р</td><td class="col-time">00:19:30</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Притула Олександр</td><td class="col-bib">23</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">2</td><td>б/р</td><td class="col-time">00:23:27</td><td>—</td><td>79.7</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Храпський Маким</td><td class="col-bib">84</td><td>Черкаська</td><td>ОНІКС</td><td>Чорна Ю.М.,,</td><td class="col-place">3</td><td>б/р</td><td class="col-time">00:33:21</td><td>—</td><td>29.0</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Лисецький Константин</td><td class="col-bib">80</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">4</td><td>б/р</td><td class="col-time">00:33:51</td><td>—</td><td>26.4</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Хміль Микита</td><td class="col-bib">83</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">5</td><td>б/р</td><td class="col-time">00:37:48</td><td>—</td><td>6.15</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Трохименко Олег</td><td class="col-bib">82</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">6</td><td>б/р</td><td class="col-time">00:40:24</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Опарієнко Тимофій</td><td class="col-bib">81</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">7</td><td>б/р</td><td class="col-time">00:45:03</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Лепський Кіріл</td><td class="col-bib">79</td><td>Черкаська</td><td>ОНІКС</td><td>Чорна Ю.М.,,</td><td class="col-place">8</td><td>б/р</td><td class="col-time">00:52:03</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Усенко Артем</td><td class="col-bib">43</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">9</td><td>б/р</td><td class="col-time">01:24:07</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">10</td><td class="col-name">Вернигор Ярослав</td><td class="col-bib">12</td><td>Черкаська</td><td>—</td><td>—</td><td class="col-place">0</td><td>б/р</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>DNS</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Король Анатолій</span><span class="card-time">00:19:30</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>78</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Притула Олександр</span><span class="card-time">00:23:27</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>23</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>79.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Храпський Маким</span><span class="card-time">00:33:21</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>84</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>29.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Лисецький Константин</span><span class="card-time">00:33:51</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>80</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>26.4</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Хміль Микита</span><span class="card-time">00:37:48</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>83</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>6.15</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Трохименко Олег</span><span class="card-time">00:40:24</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>82</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Опарієнко Тимофій</span><span class="card-time">00:45:03</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>81</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Лепський Кіріл</span><span class="card-time">00:52:03</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>79</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Усенко Артем</span><span class="card-time">01:24:07</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>43</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">10. Вернигор Ярослав</span><span class="card-time">DNS</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>12</span></div><div>Регіон: <span>Черкаська</span></div><div>Статус: <span>DNS</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж10 -->
+    <div class="group-section" id="A3">
+        <div class="group-title">Ж10</div>
+        <div class="group-info">7 КП, 1.880 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Улюліна Анастасія</td><td class="col-bib">85</td><td>Черкаська</td><td>ОНІКС</td><td>Чорна Ю.М.,,</td><td class="col-place">1</td><td>б/р</td><td class="col-time">00:40:43</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Лєбєдєва Анастасія</td><td class="col-bib">44</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">2</td><td>ІІ-ю</td><td class="col-time">00:54:07</td><td>—</td><td>67.1</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Улюліна Анастасія</span><span class="card-time">00:40:43</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>85</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Лєбєдєва Анастасія</span><span class="card-time">00:54:07</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>44</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>67.1</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж12 -->
+    <div class="group-section" id="A4">
+        <div class="group-title">Ж12</div>
+        <div class="group-info">8 КП, 2.180 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Мокряк Софія</td><td class="col-bib">24</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">1</td><td>ІІ-ю</td><td class="col-time">00:32:43</td><td>І-ю</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Бідненко Софія</td><td class="col-bib">86</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">2</td><td>ІІ-ю</td><td class="col-time">00:32:57</td><td>І-ю</td><td>99.3</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Собчук Тетяна</td><td class="col-bib">26</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.</td><td class="col-place">3</td><td>І-ю</td><td class="col-time">00:33:08</td><td>І-ю</td><td>98.7</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Сидоренко Єва</td><td class="col-bib">87</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">4</td><td>ІІІ-ю</td><td class="col-time">00:36:41</td><td>ІІ-ю</td><td>87.9</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Свірепова Єлизавета</td><td class="col-bib">128</td><td>м.Київ</td><td>SEVER</td><td>Котляр П.В.,Доценко О.В.</td><td class="col-place">5</td><td>І-ю</td><td class="col-time">00:36:53</td><td>ІІ-ю</td><td>87.3</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Коральчук Женя</td><td class="col-bib">17</td><td>Черкаська</td><td>—</td><td>Уфімцева Т.С.,,</td><td class="col-place">6</td><td>б/р</td><td class="col-time">00:38:25</td><td>ІІ-ю</td><td>82.6</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Волинська Вероніка</td><td class="col-bib">45</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">7</td><td>б/р</td><td class="col-time">00:40:23</td><td>ІІІ-ю</td><td>76.6</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Звєрєва Кіра</td><td class="col-bib">46</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">8</td><td>ІІІ-ю</td><td class="col-time">00:42:47</td><td>ІІІ-ю</td><td>69.2</td><td>—</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Прудиус Злата</td><td class="col-bib">13</td><td>Черкаська</td><td>—</td><td>Уфімцева Т.С.,,</td><td class="col-place">9</td><td>б/р</td><td class="col-time">00:42:52</td><td>ІІІ-ю</td><td>69.0</td><td>—</td></tr>
+                <tr><td class="col-num">10</td><td class="col-name">Саламаха Ніна</td><td class="col-bib">25</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">10</td><td>І-ю</td><td class="col-time">00:53:31</td><td>—</td><td>36.4</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Мокряк Софія</span><span class="card-time">00:32:43</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>24</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Бідненко Софія</span><span class="card-time">00:32:57</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>86</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>99.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Собчук Тетяна</span><span class="card-time">00:33:08</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>26</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>98.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Сидоренко Єва</span><span class="card-time">00:36:41</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>87</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>87.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Свірепова Єлизавета</span><span class="card-time">00:36:53</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>128</span></div><div>Регіон: <span>м.Київ</span></div><div>Очки: <span>87.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Коральчук Женя</span><span class="card-time">00:38:25</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>17</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>82.6</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Волинська Вероніка</span><span class="card-time">00:40:23</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>45</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>76.6</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Звєрєва Кіра</span><span class="card-time">00:42:47</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>46</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>69.2</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Прудиус Злата</span><span class="card-time">00:42:52</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>13</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>69.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">10. Саламаха Ніна</span><span class="card-time">00:53:31</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>25</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>36.4</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж14 -->
+    <div class="group-section" id="A5">
+        <div class="group-title">Ж14</div>
+        <div class="group-info">10 КП, 3.610 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Бугаївська Валерія</td><td class="col-bib">27</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">1</td><td>ІІ</td><td class="col-time">00:37:25</td><td>ІІ-ю</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Шевкун Марія</td><td class="col-bib">47</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">2</td><td>ІІІ</td><td class="col-time">00:55:30</td><td>—</td><td>51.7</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Нижник Єва</td><td class="col-bib">89</td><td>Черкаська</td><td>—</td><td>—</td><td class="col-place">3</td><td>б/р</td><td class="col-time">01:03:21</td><td>—</td><td>30.7</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Полуянова Марія</td><td class="col-bib">90</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">4</td><td>б/р</td><td class="col-time">01:31:30</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Капелюх Дар’я</td><td class="col-bib">88</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">0</td><td>ІІ-ю</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Бугаївська Валерія</span><span class="card-time">00:37:25</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>27</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Шевкун Марія</span><span class="card-time">00:55:30</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>47</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>51.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Нижник Єва</span><span class="card-time">01:03:21</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>89</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>30.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Полуянова Марія</span><span class="card-time">01:31:30</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>90</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Капелюх Дар’я</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>88</span></div><div>Регіон: <span>Черкаська</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж16 -->
+    <div class="group-section" id="A6">
+        <div class="group-title">Ж16</div>
+        <div class="group-info">17 КП, 5.810 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Бідненко Поліна</td><td class="col-bib">91</td><td>Черкаська</td><td>ОНІКС</td><td>Чорна Ю.М.,,</td><td class="col-place">1</td><td>КМСУ</td><td class="col-time">00:46:16</td><td>І</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Воробйова Поліна</td><td class="col-bib">109</td><td>Дніпропетровська</td><td>SEVER</td><td>Рудакова О.М.,Рудаков В.М.</td><td class="col-place">2</td><td>КМСУ</td><td class="col-time">00:47:38</td><td>І</td><td>97.1</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Пономар Поліна</td><td class="col-bib">92</td><td>Черкаська</td><td>ОНІКС</td><td>Чорна Ю.М.,,</td><td class="col-place">3</td><td>І-ю</td><td class="col-time">00:50:54</td><td>ІІ</td><td>90.0</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Косенко Єлизавета</td><td class="col-bib">14</td><td>Черкаська</td><td>ОНІКС</td><td>Уфімцева Т.С.</td><td class="col-place">4</td><td>ІІІ</td><td class="col-time">00:55:48</td><td>ІІ</td><td>79.4</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Шаповал Владислава</td><td class="col-bib">15</td><td>Черкаська</td><td>ОНІКС</td><td>Уфімцева Т.С.</td><td class="col-place">5</td><td>ІІ</td><td class="col-time">00:57:24</td><td>ІІІ</td><td>75.9</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Безугла Катерина</td><td class="col-bib">49</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">6</td><td>ІІ</td><td class="col-time">01:15:33</td><td>—</td><td>36.7</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Лимаренко Вікторія</td><td class="col-bib">50</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">7</td><td>ІІ</td><td class="col-time">01:22:10</td><td>—</td><td>22.4</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Безугла Анна</td><td class="col-bib">48</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">0</td><td>б/р</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Тимошкова Софія</td><td class="col-bib">93</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">0</td><td>І-ю</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Бідненко Поліна</span><span class="card-time">00:46:16</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>91</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Воробйова Поліна</span><span class="card-time">00:47:38</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>109</span></div><div>Регіон: <span>Дніпропетровська</span></div><div>Очки: <span>97.1</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Пономар Поліна</span><span class="card-time">00:50:54</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>92</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>90.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Косенко Єлизавета</span><span class="card-time">00:55:48</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>14</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>79.4</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Шаповал Владислава</span><span class="card-time">00:57:24</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>15</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>75.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Безугла Катерина</span><span class="card-time">01:15:33</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>49</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>36.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Лимаренко Вікторія</span><span class="card-time">01:22:10</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>50</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>22.4</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Безугла Анна</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>48</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Статус: <span>MP</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Тимошкова Софія</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>93</span></div><div>Регіон: <span>Черкаська</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж21 -->
+    <div class="group-section" id="A7">
+        <div class="group-title">Ж21</div>
+        <div class="group-info">20 КП, 9.280 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Собчук Ольга</td><td class="col-bib">74</td><td>Кіровоградська</td><td>СРК ”Пеленг”</td><td>Щербатюк Н.І.</td><td class="col-place">1</td><td>КМСУ</td><td class="col-time">01:28:52</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Зарудня Дар’я</td><td class="col-bib">121</td><td>Кіровоградська</td><td>Пеленг</td><td>Щербатюк Н.І.</td><td class="col-place">0</td><td>ІІ</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>OVT</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Ширяєвська Марія</td><td class="col-bib">66</td><td>Донецька</td><td>Азимут Краматорськ</td><td>Тур А. Ю.,,</td><td class="col-place">0</td><td>ІІІ</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>OVT</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Собчук Ольга</span><span class="card-time">01:28:52</span></div><div class="card-body"><div>Клуб: <span>СРК ”Пеленг”</span></div><div>Номер: <span>74</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Зарудня Дар’я</span><span class="card-time">OVT</span></div><div class="card-body"><div>Клуб: <span>Пеленг</span></div><div>Номер: <span>121</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Статус: <span>OVT</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Ширяєвська Марія</span><span class="card-time">OVT</span></div><div class="card-body"><div>Клуб: <span>Азимут Краматорськ</span></div><div>Номер: <span>66</span></div><div>Регіон: <span>Донецька</span></div><div>Статус: <span>OVT</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж35 -->
+    <div class="group-section" id="A8">
+        <div class="group-title">Ж35</div>
+        <div class="group-info">17 КП, 5.810 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Уфімцева Тетяна</td><td class="col-bib">202</td><td>Черкаська</td><td>—</td><td>—</td><td class="col-place">1</td><td>МСУ</td><td class="col-time">00:52:18</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Герус Ганна</td><td class="col-bib">110</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">2</td><td>ІІ</td><td class="col-time">01:09:07</td><td>—</td><td>67.9</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Поліщук Галина</td><td class="col-bib">124</td><td>Луганська</td><td>SEVER</td><td>—</td><td class="col-place">3</td><td>ІІІ</td><td class="col-time">01:14:56</td><td>—</td><td>56.7</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Ширяєвська Інга</td><td class="col-bib">69</td><td>Донецька</td><td>Азимут Краматорськ</td><td>Кузьмін І.Є.</td><td class="col-place">4</td><td>ІІІ</td><td class="col-time">01:19:00</td><td>—</td><td>49.0</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Степичева Валерія</td><td class="col-bib">75</td><td>Кіровоградська</td><td>Пеленг</td><td>Ткаченко В.П.,Щербатюк Н.І.</td><td class="col-place">5</td><td>І</td><td class="col-time">01:22:34</td><td>—</td><td>42.1</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Пічугова Тетяна</td><td class="col-bib">67</td><td>Донецька</td><td>Азимут Краматорськ</td><td>Кузьмін І.Є.</td><td class="col-place">6</td><td>ІІІ</td><td class="col-time">01:31:01</td><td>—</td><td>26.0</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Чайковська Марина</td><td class="col-bib">68</td><td>Донецька</td><td>Азимут Краматорськ</td><td>самостiйно,,</td><td class="col-place">0</td><td>ІІІ</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Уфімцева Тетяна</span><span class="card-time">00:52:18</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>202</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Герус Ганна</span><span class="card-time">01:09:07</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>110</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>67.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Поліщук Галина</span><span class="card-time">01:14:56</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>124</span></div><div>Регіон: <span>Луганська</span></div><div>Очки: <span>56.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Ширяєвська Інга</span><span class="card-time">01:19:00</span></div><div class="card-body"><div>Клуб: <span>Азимут Краматорськ</span></div><div>Номер: <span>69</span></div><div>Регіон: <span>Донецька</span></div><div>Очки: <span>49.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Степичева Валерія</span><span class="card-time">01:22:34</span></div><div class="card-body"><div>Клуб: <span>Пеленг</span></div><div>Номер: <span>75</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>42.1</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Пічугова Тетяна</span><span class="card-time">01:31:01</span></div><div class="card-body"><div>Клуб: <span>Азимут Краматорськ</span></div><div>Номер: <span>67</span></div><div>Регіон: <span>Донецька</span></div><div>Очки: <span>26.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Чайковська Марина</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>Азимут Краматорськ</span></div><div>Номер: <span>68</span></div><div>Регіон: <span>Донецька</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж50 -->
+    <div class="group-section" id="A9">
+        <div class="group-title">Ж50</div>
+        <div class="group-info">14 КП, 4.480 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Божко Тетяна</td><td class="col-bib">106</td><td>Чернівецька</td><td>O-club</td><td>Божко М.В.</td><td class="col-place">1</td><td>МСУ</td><td class="col-time">00:46:46</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Рябоконь Ірина</td><td class="col-bib">127</td><td>Кіровоградська</td><td>КСО Купава-О</td><td>—</td><td class="col-place">2</td><td>б/р</td><td class="col-time">00:48:01</td><td>—</td><td>97.3</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Залєсова Наталія</td><td class="col-bib">114</td><td>м.Київ</td><td>O-club</td><td>Залєсов О.</td><td class="col-place">3</td><td>КМСУ</td><td class="col-time">00:50:16</td><td>—</td><td>92.5</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Геращенко Елеонора</td><td class="col-bib">4</td><td>Кіровоградська</td><td>СРК ”Пеленг”</td><td>—</td><td class="col-place">4</td><td>І</td><td class="col-time">00:57:01</td><td>—</td><td>78.1</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Кімбірська Наталія</td><td class="col-bib">51</td><td>Кіровоградська</td><td>КСО Купава-О</td><td>—</td><td class="col-place">5</td><td>ІІ</td><td class="col-time">01:00:50</td><td>—</td><td>69.9</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Гончар Наталія</td><td class="col-bib">8</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">0</td><td>б/р</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>DNS</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Доберчак Галина</td><td class="col-bib">5</td><td>Кіровоградська</td><td>Пеленг</td><td>—</td><td class="col-place">0</td><td>ІІІ</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Божко Тетяна</span><span class="card-time">00:46:46</span></div><div class="card-body"><div>Клуб: <span>O-club</span></div><div>Номер: <span>106</span></div><div>Регіон: <span>Чернівецька</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Рябоконь Ірина</span><span class="card-time">00:48:01</span></div><div class="card-body"><div>Клуб: <span>КСО Купава-О</span></div><div>Номер: <span>127</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>97.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Залєсова Наталія</span><span class="card-time">00:50:16</span></div><div class="card-body"><div>Клуб: <span>O-club</span></div><div>Номер: <span>114</span></div><div>Регіон: <span>м.Київ</span></div><div>Очки: <span>92.5</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Геращенко Елеонора</span><span class="card-time">00:57:01</span></div><div class="card-body"><div>Клуб: <span>СРК ”Пеленг”</span></div><div>Номер: <span>4</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>78.1</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Кімбірська Наталія</span><span class="card-time">01:00:50</span></div><div class="card-body"><div>Клуб: <span>КСО Купава-О</span></div><div>Номер: <span>51</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>69.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Гончар Наталія</span><span class="card-time">DNS</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>8</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Статус: <span>DNS</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Доберчак Галина</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>Пеленг</span></div><div>Номер: <span>5</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ж70 -->
+    <div class="group-section" id="A10">
+        <div class="group-title">Ж70</div>
+        <div class="group-info">10 КП, 2.810 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Коган Олена</td><td class="col-bib">118</td><td>Черкаська</td><td>—</td><td>Божко М.В.,,</td><td class="col-place">1</td><td>І</td><td class="col-time">01:09:23</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Гузь Любов</td><td class="col-bib">113</td><td>Луганська</td><td>SEVER</td><td>самостiйно,,</td><td class="col-place">2</td><td>І</td><td class="col-time">01:17:03</td><td>—</td><td>89.0</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Коган Олена</span><span class="card-time">01:09:23</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>118</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Гузь Любов</span><span class="card-time">01:17:03</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>113</span></div><div>Регіон: <span>Луганська</span></div><div>Очки: <span>89.0</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч10 -->
+    <div class="group-section" id="A11">
+        <div class="group-title">Ч10</div>
+        <div class="group-info">7 КП, 1.880 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Панченко Денис</td><td class="col-bib">52</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">1</td><td>б/р</td><td class="col-time">00:35:03</td><td>ІІІ-ю</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Притула Максим</td><td class="col-bib">28</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">2</td><td>ІІІ-ю</td><td class="col-time">00:37:59</td><td>ІІІ-ю</td><td>91.6</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Яковенко Данііл</td><td class="col-bib">94</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">3</td><td>б/р</td><td class="col-time">00:44:29</td><td>—</td><td>73.1</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Панченко Денис</span><span class="card-time">00:35:03</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>52</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Притула Максим</span><span class="card-time">00:37:59</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>28</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>91.6</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Яковенко Данііл</span><span class="card-time">00:44:29</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>94</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>73.1</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч12 -->
+    <div class="group-section" id="A12">
+        <div class="group-title">Ч12</div>
+        <div class="group-info">9 КП, 2.060 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Герус Артем</td><td class="col-bib">30</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">1</td><td>І-ю</td><td class="col-time">00:19:19</td><td>І-ю</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Щербина Владислав</td><td class="col-bib">97</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">2</td><td>І-ю</td><td class="col-time">00:20:32</td><td>ІІ-ю</td><td>93.7</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Зарубін Артем</td><td class="col-bib">32</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.</td><td class="col-place">3</td><td>І-ю</td><td class="col-time">00:20:47</td><td>ІІ-ю</td><td>92.4</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Оніщенко Ростислав</td><td class="col-bib">55</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">4</td><td>ІІ-ю</td><td class="col-time">00:22:47</td><td>ІІ-ю</td><td>82.1</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Криворучко Богдан</td><td class="col-bib">54</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">5</td><td>б/р</td><td class="col-time">00:23:03</td><td>ІІ-ю</td><td>80.7</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Бондаренко Мирослав</td><td class="col-bib">95</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">6</td><td>б/р</td><td class="col-time">00:23:52</td><td>ІІІ-ю</td><td>76.5</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Норкін Ярослав</td><td class="col-bib">71</td><td>Черкаська</td><td>—</td><td>Миронюк А.Д.</td><td class="col-place">7</td><td>б/р</td><td class="col-time">00:25:44</td><td>ІІІ-ю</td><td>66.8</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Апанасенко Марк</td><td class="col-bib">53</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">8</td><td>б/р</td><td class="col-time">00:34:01</td><td>—</td><td>23.9</td><td>—</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Стрілець Тимофій</td><td class="col-bib">18</td><td>Черкаська</td><td>—</td><td>Уфімцева Т.С.,,</td><td class="col-place">9</td><td>б/р</td><td class="col-time">00:36:07</td><td>—</td><td>13.0</td><td>—</td></tr>
+                <tr><td class="col-num">10</td><td class="col-name">Дулов Нікіта</td><td class="col-bib">31</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">10</td><td>ІІІ-ю</td><td class="col-time">00:36:23</td><td>—</td><td>11.7</td><td>—</td></tr>
+                <tr><td class="col-num">11</td><td class="col-name">Науменко Максим</td><td class="col-bib">203</td><td>Черкаська</td><td>—</td><td>—</td><td class="col-place">11</td><td>б/р</td><td class="col-time">00:36:37</td><td>—</td><td>10.4</td><td>—</td></tr>
+                <tr><td class="col-num">12</td><td class="col-name">Рабаджі Нікіта</td><td class="col-bib">96</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">12</td><td>ІІІ-ю</td><td class="col-time">00:37:36</td><td>—</td><td>5.35</td><td>—</td></tr>
+                <tr><td class="col-num">13</td><td class="col-name">Шкурко Андрій</td><td class="col-bib">72</td><td>Черкаська</td><td>ОНІКС</td><td>Миронюк А.Д.</td><td class="col-place">13</td><td>ІІІ-ю</td><td class="col-time">00:39:40</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">14</td><td class="col-name">Бугня Олександр</td><td class="col-bib">29</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.</td><td class="col-place">14</td><td>ІІІ-ю</td><td class="col-time">00:40:09</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">15</td><td class="col-name">Хрипков Ярослав</td><td class="col-bib">33</td><td>Кіровоградська</td><td>—</td><td>Ткаченко В.П.,,</td><td class="col-place">15</td><td>б/р</td><td class="col-time">01:03:33</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">16</td><td class="col-name">Гончар Артем</td><td class="col-bib">16</td><td>Черкаська</td><td>—</td><td>Уфімцева Т.С.,,</td><td class="col-place">0</td><td>б/р</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+                <tr><td class="col-num">17</td><td class="col-name">Остапенко Кіріл</td><td class="col-bib">201</td><td>м.Київ</td><td>SEVER</td><td>—</td><td class="col-place">0</td><td>б/р</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Герус Артем</span><span class="card-time">00:19:19</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>30</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Щербина Владислав</span><span class="card-time">00:20:32</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>97</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>93.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Зарубін Артем</span><span class="card-time">00:20:47</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>32</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>92.4</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Оніщенко Ростислав</span><span class="card-time">00:22:47</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>55</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>82.1</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Криворучко Богдан</span><span class="card-time">00:23:03</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>54</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>80.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Бондаренко Мирослав</span><span class="card-time">00:23:52</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>95</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>76.5</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Норкін Ярослав</span><span class="card-time">00:25:44</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>71</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>66.8</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Апанасенко Марк</span><span class="card-time">00:34:01</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>53</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>23.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Стрілець Тимофій</span><span class="card-time">00:36:07</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>18</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>13.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">10. Дулов Нікіта</span><span class="card-time">00:36:23</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>31</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>11.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">11. Науменко Максим</span><span class="card-time">00:36:37</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>203</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>10.4</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">12. Рабаджі Нікіта</span><span class="card-time">00:37:36</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>96</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>5.35</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">13. Шкурко Андрій</span><span class="card-time">00:39:40</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>72</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">14. Бугня Олександр</span><span class="card-time">00:40:09</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>29</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">15. Хрипков Ярослав</span><span class="card-time">01:03:33</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>33</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">16. Гончар Артем</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>16</span></div><div>Регіон: <span>Черкаська</span></div><div>Статус: <span>MP</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">17. Остапенко Кіріл</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>201</span></div><div>Регіон: <span>м.Київ</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч14 -->
+    <div class="group-section" id="A13">
+        <div class="group-title">Ч14</div>
+        <div class="group-info">12 КП, 3.910 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Онуфрієнко Артем</td><td class="col-bib">20</td><td>Черкаська</td><td>—</td><td>Уфімцева Т.С.</td><td class="col-place">1</td><td>І-ю</td><td class="col-time">00:26:39</td><td>І-ю</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Слюсар Євген</td><td class="col-bib">99</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">2</td><td>І-ю</td><td class="col-time">00:29:37</td><td>ІІ-ю</td><td>88.9</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Король Святослав</td><td class="col-bib">98</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">3</td><td>І-ю</td><td class="col-time">00:33:06</td><td>ІІІ-ю</td><td>75.8</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Янталець Віктор</td><td class="col-bib">36</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">4</td><td>ІІ</td><td class="col-time">00:34:20</td><td>ІІІ-ю</td><td>71.2</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Миколаєнко Даниїл</td><td class="col-bib">73</td><td>Черкаська</td><td>—</td><td>Миронюк А.Д.</td><td class="col-place">5</td><td>ІІ-ю</td><td class="col-time">00:44:26</td><td>—</td><td>33.3</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Набивач Артем</td><td class="col-bib">57</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">6</td><td>ІІ-ю</td><td class="col-time">00:44:36</td><td>—</td><td>32.7</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Козир Богдан</td><td class="col-bib">35</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.</td><td class="col-place">7</td><td>ІІІ</td><td class="col-time">00:48:22</td><td>—</td><td>18.5</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Голишев іван</td><td class="col-bib">56</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.,,</td><td class="col-place">8</td><td>б/р</td><td class="col-time">01:20:25</td><td>—</td><td>0.00</td><td>—</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Коваленко Олександр</td><td class="col-bib">34</td><td>Кіровоградська</td><td>—</td><td>Ткаченко В.П.,,</td><td class="col-place">0</td><td>б/р</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+                <tr><td class="col-num">10</td><td class="col-name">Кругляк Кирил</td><td class="col-bib">19</td><td>Черкаська</td><td>—</td><td>Уфімцева Т.С.</td><td class="col-place">0</td><td>ІІ-ю</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Онуфрієнко Артем</span><span class="card-time">00:26:39</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>20</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Слюсар Євген</span><span class="card-time">00:29:37</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>99</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>88.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Король Святослав</span><span class="card-time">00:33:06</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>98</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>75.8</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Янталець Віктор</span><span class="card-time">00:34:20</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>36</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>71.2</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Миколаєнко Даниїл</span><span class="card-time">00:44:26</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>73</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>33.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Набивач Артем</span><span class="card-time">00:44:36</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>57</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>32.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Козир Богдан</span><span class="card-time">00:48:22</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>35</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>18.5</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Голишев іван</span><span class="card-time">01:20:25</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>56</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>0.00</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Коваленко Олександр</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>34</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Статус: <span>MP</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">10. Кругляк Кирил</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>19</span></div><div>Регіон: <span>Черкаська</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч16 -->
+    <div class="group-section" id="A14">
+        <div class="group-title">Ч16</div>
+        <div class="group-info">15 КП, 7.070 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Нікітін Артем</td><td class="col-bib">100</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,Чорний Є.С.,</td><td class="col-place">1</td><td>ІІІ-ю</td><td class="col-time">00:58:48</td><td>ІІ</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Місюра Андрій</td><td class="col-bib">60</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">2</td><td>ІІ</td><td class="col-time">01:01:08</td><td>ІІ</td><td>96.0</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Горбатюк Кіріл</td><td class="col-bib">21</td><td>Черкаська</td><td>—</td><td>Уфімцева Т.С.,,</td><td class="col-place">3</td><td>ІІ</td><td class="col-time">01:04:46</td><td>ІІІ</td><td>89.9</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Остапенко Тимофій</td><td class="col-bib">37</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.</td><td class="col-place">4</td><td>ІІ</td><td class="col-time">01:06:43</td><td>ІІІ</td><td>86.5</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Поліщук Євгеній</td><td class="col-bib">61</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">5</td><td>ІІ</td><td class="col-time">01:08:13</td><td>ІІІ</td><td>84.0</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Савенко Ростислав</td><td class="col-bib">101</td><td>Черкаська</td><td>ОНІКС</td><td>Чорна Ю.М.</td><td class="col-place">6</td><td>І-ю</td><td class="col-time">01:12:48</td><td>ІІІ</td><td>76.2</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Барабаш Арсеній</td><td class="col-bib">59</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">7</td><td>ІІІ</td><td class="col-time">01:14:42</td><td>ІІІ</td><td>73.0</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Бабич Захар</td><td class="col-bib">58</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">8</td><td>ІІ</td><td class="col-time">01:16:18</td><td>—</td><td>70.2</td><td>—</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Політун Назар</td><td class="col-bib">38</td><td>Кіровоградська</td><td>—</td><td>Зарубін С.В.,,</td><td class="col-place">9</td><td>ІІ-ю</td><td class="col-time">01:47:20</td><td>—</td><td>17.5</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Нікітін Артем</span><span class="card-time">00:58:48</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>100</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Місюра Андрій</span><span class="card-time">01:01:08</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>60</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>96.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Горбатюк Кіріл</span><span class="card-time">01:04:46</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>21</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>89.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Остапенко Тимофій</span><span class="card-time">01:06:43</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>37</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>86.5</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Поліщук Євгеній</span><span class="card-time">01:08:13</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>61</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>84.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Савенко Ростислав</span><span class="card-time">01:12:48</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>101</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>76.2</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Барабаш Арсеній</span><span class="card-time">01:14:42</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>59</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>73.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Бабич Захар</span><span class="card-time">01:16:18</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>58</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>70.2</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Політун Назар</span><span class="card-time">01:47:20</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>38</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>17.5</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч21 -->
+    <div class="group-section" id="A15">
+        <div class="group-title">Ч21</div>
+        <div class="group-info">24 КП, 12.190 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Миргородський Євгеній</td><td class="col-bib">120</td><td>Івано-Франківська</td><td>Зелеста</td><td>Білошицький В.М.</td><td class="col-place">1</td><td>КМСУ</td><td class="col-time">01:09:28</td><td>І</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Зозуля Єгор</td><td class="col-bib">102</td><td>Черкаська</td><td>ОНІКС</td><td>Чорний Є.С.</td><td class="col-place">2</td><td>КМСУ</td><td class="col-time">01:17:31</td><td>І</td><td>88.4</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Іванько Олексій</td><td class="col-bib">104</td><td>Донецька</td><td>RO team Fox</td><td>Иванько И.В.</td><td class="col-place">3</td><td>МСУ</td><td class="col-time">01:18:18</td><td>І</td><td>87.3</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Раєвський Сергій</td><td class="col-bib">126</td><td>Луганська</td><td>SEVER</td><td>—</td><td class="col-place">4</td><td>КМСУ</td><td class="col-time">01:26:55</td><td>І</td><td>74.9</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Биченко Богдан</td><td class="col-bib">105</td><td>Черкаська</td><td>—</td><td>самостiйно</td><td class="col-place">5</td><td>КМСУ</td><td class="col-time">01:29:17</td><td>ІІ</td><td>71.5</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Ковальчук Олексій</td><td class="col-bib">62</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">6</td><td>ІІ</td><td class="col-time">01:41:53</td><td>ІІІ</td><td>53.3</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Кузьмін Ігор</td><td class="col-bib">70</td><td>Донецька</td><td>SEVER</td><td>Кузьмін І.Є.</td><td class="col-place">7</td><td>б/р</td><td class="col-time">01:43:22</td><td>ІІІ</td><td>51.2</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Сичевський Іван</td><td class="col-bib">63</td><td>Кіровоградська</td><td>—</td><td>Кімбірська Н.</td><td class="col-place">8</td><td>І</td><td class="col-time">01:54:08</td><td>ІІІ</td><td>35.7</td><td>—</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Хільченко Іван</td><td class="col-bib">129</td><td>м.Київ</td><td>Kyiv Region</td><td>Журавель А.М.,Березовський В.А.</td><td class="col-place">9</td><td>МСУ</td><td class="col-time">01:54:41</td><td>ІІІ</td><td>34.9</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Миргородський Євгеній</span><span class="card-time">01:09:28</span></div><div class="card-body"><div>Клуб: <span>Зелеста</span></div><div>Номер: <span>120</span></div><div>Регіон: <span>Івано-Франківська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Зозуля Єгор</span><span class="card-time">01:17:31</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>102</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>88.4</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Іванько Олексій</span><span class="card-time">01:18:18</span></div><div class="card-body"><div>Клуб: <span>RO team Fox</span></div><div>Номер: <span>104</span></div><div>Регіон: <span>Донецька</span></div><div>Очки: <span>87.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Раєвський Сергій</span><span class="card-time">01:26:55</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>126</span></div><div>Регіон: <span>Луганська</span></div><div>Очки: <span>74.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Биченко Богдан</span><span class="card-time">01:29:17</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>105</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>71.5</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Ковальчук Олексій</span><span class="card-time">01:41:53</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>62</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>53.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Кузьмін Ігор</span><span class="card-time">01:43:22</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>70</span></div><div>Регіон: <span>Донецька</span></div><div>Очки: <span>51.2</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Сичевський Іван</span><span class="card-time">01:54:08</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>63</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>35.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Хільченко Іван</span><span class="card-time">01:54:41</span></div><div class="card-body"><div>Клуб: <span>Kyiv Region</span></div><div>Номер: <span>129</span></div><div>Регіон: <span>м.Київ</span></div><div>Очки: <span>34.9</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч35 -->
+    <div class="group-section" id="A16">
+        <div class="group-title">Ч35</div>
+        <div class="group-info">15 КП, 7.070 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Остапенко Сергій</td><td class="col-bib">122</td><td>Кіровоградська</td><td>СРК ”Пеленг”</td><td>—</td><td class="col-place">1</td><td>КМСУ</td><td class="col-time">00:48:09</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Зарубін Сергій</td><td class="col-bib">39</td><td>Кіровоградська</td><td>—</td><td>Ткаченко В.П.,Тращенко А.О.</td><td class="col-place">2</td><td>КМСУ</td><td class="col-time">00:49:11</td><td>—</td><td>97.9</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Зозуля Микола</td><td class="col-bib">103</td><td>Черкаська</td><td>ОНІКС</td><td>—</td><td class="col-place">3</td><td>І</td><td class="col-time">00:49:28</td><td>—</td><td>97.3</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Отрешко Сергій</td><td class="col-bib">123</td><td>Черкаська</td><td>—</td><td>Чорна Ю.М.,,</td><td class="col-place">4</td><td>ІІІ</td><td class="col-time">00:56:56</td><td>—</td><td>81.8</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Поліщук Валерій</td><td class="col-bib">125</td><td>Луганська</td><td>SEVER</td><td>самостоятельно</td><td class="col-place">5</td><td>ІІІ</td><td class="col-time">00:59:48</td><td>—</td><td>75.8</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Берест Олексій</td><td class="col-bib">1</td><td>Кіровоградська</td><td>КСО Купава-О</td><td>—</td><td class="col-place">6</td><td>ІІІ</td><td class="col-time">01:03:17</td><td>—</td><td>68.6</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Бабич Микита</td><td class="col-bib">64</td><td>Кіровоградська</td><td>КСО Купава-О</td><td>Кімбірська Н.</td><td class="col-place">7</td><td>ІІІ</td><td class="col-time">01:06:33</td><td>—</td><td>61.8</td><td>—</td></tr>
+                <tr><td class="col-num">8</td><td class="col-name">Власюк Олександр</td><td class="col-bib">108</td><td>Одеська</td><td>—</td><td>Стоян Л.В.,Биченко Б.О.</td><td class="col-place">8</td><td>ІІ</td><td class="col-time">01:08:01</td><td>—</td><td>58.7</td><td>—</td></tr>
+                <tr><td class="col-num">9</td><td class="col-name">Грицюк Віктор</td><td class="col-bib">112</td><td>Кіровоградська</td><td>СРК ”Пеленг”</td><td>Ткаченко В.П.</td><td class="col-place">0</td><td>І</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Остапенко Сергій</span><span class="card-time">00:48:09</span></div><div class="card-body"><div>Клуб: <span>СРК ”Пеленг”</span></div><div>Номер: <span>122</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Зарубін Сергій</span><span class="card-time">00:49:11</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>39</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>97.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Зозуля Микола</span><span class="card-time">00:49:28</span></div><div class="card-body"><div>Клуб: <span>ОНІКС</span></div><div>Номер: <span>103</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>97.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Отрешко Сергій</span><span class="card-time">00:56:56</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>123</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>81.8</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Поліщук Валерій</span><span class="card-time">00:59:48</span></div><div class="card-body"><div>Клуб: <span>SEVER</span></div><div>Номер: <span>125</span></div><div>Регіон: <span>Луганська</span></div><div>Очки: <span>75.8</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Берест Олексій</span><span class="card-time">01:03:17</span></div><div class="card-body"><div>Клуб: <span>КСО Купава-О</span></div><div>Номер: <span>1</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>68.6</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Бабич Микита</span><span class="card-time">01:06:33</span></div><div class="card-body"><div>Клуб: <span>КСО Купава-О</span></div><div>Номер: <span>64</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>61.8</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">8. Власюк Олександр</span><span class="card-time">01:08:01</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>108</span></div><div>Регіон: <span>Одеська</span></div><div>Очки: <span>58.7</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">9. Грицюк Віктор</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>СРК ”Пеленг”</span></div><div>Номер: <span>112</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч50 -->
+    <div class="group-section" id="A17">
+        <div class="group-title">Ч50</div>
+        <div class="group-info">14 КП, 5.370 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Залєсов Олександр</td><td class="col-bib">115</td><td>м.Київ</td><td>O-club</td><td>Залєсова Н.</td><td class="col-place">1</td><td>ІІ</td><td class="col-time">00:42:38</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Горелий Дмитро</td><td class="col-bib">111</td><td>Черкаська</td><td>—</td><td>Самостійно</td><td class="col-place">2</td><td>КМСУ</td><td class="col-time">00:44:31</td><td>—</td><td>95.6</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Лутфуллін Максим</td><td class="col-bib">119</td><td>Полтавська</td><td>—</td><td>самостiйно</td><td class="col-place">3</td><td>ІІІ</td><td class="col-time">00:49:50</td><td>—</td><td>83.1</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Грицина Ігор</td><td class="col-bib">65</td><td>Кіровоградська</td><td>КСО Купава-О</td><td>—</td><td class="col-place">4</td><td>І</td><td class="col-time">00:51:01</td><td>—</td><td>80.3</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Геращенко Валерій</td><td class="col-bib">6</td><td>Кіровоградська</td><td>СРК ”Пеленг”</td><td>—</td><td class="col-place">5</td><td>І</td><td class="col-time">00:53:46</td><td>—</td><td>73.9</td><td>—</td></tr>
+                <tr><td class="col-num">6</td><td class="col-name">Кондратенко Олег</td><td class="col-bib">9</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">6</td><td>ІІІ</td><td class="col-time">01:13:46</td><td>—</td><td>27.0</td><td>—</td></tr>
+                <tr><td class="col-num">7</td><td class="col-name">Кандибей Володимир</td><td class="col-bib">117</td><td>Черкаська</td><td>—</td><td>—</td><td class="col-place">0</td><td>ІІІ</td><td class="col-time">—</td><td>—</td><td>0.00</td><td>MP</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Залєсов Олександр</span><span class="card-time">00:42:38</span></div><div class="card-body"><div>Клуб: <span>O-club</span></div><div>Номер: <span>115</span></div><div>Регіон: <span>м.Київ</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Горелий Дмитро</span><span class="card-time">00:44:31</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>111</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>95.6</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Лутфуллін Максим</span><span class="card-time">00:49:50</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>119</span></div><div>Регіон: <span>Полтавська</span></div><div>Очки: <span>83.1</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Грицина Ігор</span><span class="card-time">00:51:01</span></div><div class="card-body"><div>Клуб: <span>КСО Купава-О</span></div><div>Номер: <span>65</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>80.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Геращенко Валерій</span><span class="card-time">00:53:46</span></div><div class="card-body"><div>Клуб: <span>СРК ”Пеленг”</span></div><div>Номер: <span>6</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>73.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">6. Кондратенко Олег</span><span class="card-time">01:13:46</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>9</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>27.0</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">7. Кандибей Володимир</span><span class="card-time">MP</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>117</span></div><div>Регіон: <span>Черкаська</span></div><div>Статус: <span>MP</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Ч70 -->
+    <div class="group-section" id="A18">
+        <div class="group-title">Ч70</div>
+        <div class="group-info">11 КП, 3.580 км</div>
+        <table class="desktop-table">
+            <thead>
+                <tr><th class="col-num">№</th><th class="col-name">Прізвище, ім'я</th><th class="col-bib">Номер</th><th>Регіон</th><th>Клуб</th><th>Тренер</th><th class="col-place">Місце</th><th>Квал.</th><th class="col-time">Час</th><th>Викон.</th><th>Очки</th><th>Прім.</th></tr>
+            </thead>
+            <tbody>
+                <tr><td class="col-num">1</td><td class="col-name">Божко Микола</td><td class="col-bib">107</td><td>Чернівецька</td><td>O-club</td><td>Самостійно</td><td class="col-place">1</td><td>МСУ</td><td class="col-time">00:28:03</td><td>—</td><td>100</td><td>—</td></tr>
+                <tr><td class="col-num">2</td><td class="col-name">Зеленський Анатолій</td><td class="col-bib">116</td><td>Черкаська</td><td>O-club</td><td>Самостійно</td><td class="col-place">2</td><td>І</td><td class="col-time">00:36:39</td><td>—</td><td>69.3</td><td>—</td></tr>
+                <tr><td class="col-num">3</td><td class="col-name">Берест Микола</td><td class="col-bib">2</td><td>Кіровоградська</td><td>КСО Купава-О</td><td>—</td><td class="col-place">3</td><td>б/р</td><td class="col-time">00:47:59</td><td>—</td><td>28.9</td><td>—</td></tr>
+                <tr><td class="col-num">4</td><td class="col-name">Циганов Олександр</td><td class="col-bib">76</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">4</td><td>І</td><td class="col-time">00:53:48</td><td>—</td><td>8.20</td><td>—</td></tr>
+                <tr><td class="col-num">5</td><td class="col-name">Ткаченко Віктор</td><td class="col-bib">40</td><td>Кіровоградська</td><td>—</td><td>—</td><td class="col-place">5</td><td>І</td><td class="col-time">00:54:17</td><td>—</td><td>6.48</td><td>—</td></tr>
+            </tbody>
+        </table>
+        <div class="mobile-cards">
+            <div class="participant-card"><div class="card-header"><span class="card-name">1. Божко Микола</span><span class="card-time">00:28:03</span></div><div class="card-body"><div>Клуб: <span>O-club</span></div><div>Номер: <span>107</span></div><div>Регіон: <span>Чернівецька</span></div><div>Очки: <span>100</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">2. Зеленський Анатолій</span><span class="card-time">00:36:39</span></div><div class="card-body"><div>Клуб: <span>O-club</span></div><div>Номер: <span>116</span></div><div>Регіон: <span>Черкаська</span></div><div>Очки: <span>69.3</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">3. Берест Микола</span><span class="card-time">00:47:59</span></div><div class="card-body"><div>Клуб: <span>КСО Купава-О</span></div><div>Номер: <span>2</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>28.9</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">4. Циганов Олександр</span><span class="card-time">00:53:48</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>76</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>8.20</span></div></div></div>
+            <div class="participant-card"><div class="card-header"><span class="card-name">5. Ткаченко Віктор</span><span class="card-time">00:54:17</span></div><div class="card-body"><div>Клуб: <span>—</span></div><div>Номер: <span>40</span></div><div>Регіон: <span>Кіровоградська</span></div><div>Очки: <span>6.48</span></div></div></div>
+        </div>
+    </div>
+
+    <!-- Суддівство -->
+    <div class="footer-judges">
+        Головний суддя &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Чорний Є.С. (І кат.)
+    </div>
+
+</div>
+
+</body>
+</html>

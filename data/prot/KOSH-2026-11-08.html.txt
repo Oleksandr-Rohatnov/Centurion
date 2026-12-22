@@ -1,0 +1,1156 @@
+ 
+ 
+ 
+ 
+ 
+ Кубок Олександра Шеремета 
+ 
+ 
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --ink: #1d2433;
+  --muted: #6b7280;
+  --line: #e2e5ea;
+  --accent: #1f6feb;
+  /* Podium tints for the top-3 split times: gold / silver / bronze, each with a slightly darker border. */
+  --p1: #fff4d6; --p1-border: #f2c14e;
+  --p2: #eef0f3; --p2-border: #c2c8d2;
+  --p3: #fbe7d6; --p3-border: #e0a878;
+  --dnf: #b42318;
+}
+* { box-sizing: border-box; }
+/* No overflow clipping on the root, and no user-scalable=no in the viewport meta: pinch-zoom must keep
+   working, since zooming out is how you take in a wide split table on a phone. Nothing is allowed to make
+   the document wider than the screen in the first place — the one wide element is the split table, and it
+   scrolls inside its own .table-wrap. */
+/* The root font-size is the page's single zoom lever: every font-size below is in rem, so setting this
+   one property scales all the text at once. The pinch handler (see the script) writes it directly, which
+   is why the page does not need — and does not use — the browser's own zoom. */
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+  /* Every length that should scale with the pinch is in em/rem off this one value — padding included,
+     since px padding would keep the cells big while the text shrank, which both looks wrong and stops
+     the table from actually getting narrower. */
+}
+/* The page owns the pinch (it resizes the text), so the browser must not claim a two-finger
+   gesture as its own zoom. One-finger panning stays with the browser. */
+body { touch-action: pan-x pan-y; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+.doc-header { text-align: center; padding: 24px 16px 12px; border-bottom: 1px solid var(--line); background: var(--card); }
+.doc-header .org { margin: 0 0 4px; color: var(--muted); font-size: 0.8125rem; }
+.doc-header h1 { margin: 4px 0; font-size: 1.1875rem; font-weight: 700; }
+.doc-header .type { margin: 4px auto; max-width: 880px; font-size: 0.8125rem; }
+.doc-header .meta { margin: 6px 0 0; color: var(--muted); font-size: 0.8125rem; }
+.groups-nav {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  padding: 10px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.groups-nav a {
+  text-decoration: none; color: var(--accent);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 10px; font-size: 0.75rem; background: var(--card);
+}
+.groups-nav a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.group { padding: 18px 16px 4px; }
+.group-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.group-header h2 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--accent); }
+.group-meta { color: var(--muted); font-size: 0.75rem; }
+/* The scroller. width: fit-content keeps the card hugging a narrow table (a group with few controls
+   should not stretch a card across a wide monitor), capped at the available width so a wide one scrolls. */
+.table-wrap {
+  overflow-x: auto; width: fit-content; max-width: 100%;
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+}
+/* Content-sized, never container-sized: the table is as wide as its columns need and the wrapper scrolls.
+   A percentage width here would stretch the columns to fill whatever box the table sits in — which is
+   exactly what made the phone layout balloon when the group section went full-bleed. */
+table.splits { border-collapse: collapse; width: auto; font-variant-numeric: tabular-nums; }
+table.splits th, table.splits td { padding: 0.3em 0.6em; text-align: center; white-space: nowrap; }
+table.splits thead th {
+  position: sticky; top: 0; background: #eef1f6; color: var(--ink);
+  font-weight: 600; font-size: 0.6875rem; border-bottom: 2px solid var(--line);
+}
+/* Skip layout and paint for the group sections that are far off-screen — the single biggest win on a
+   competition with dozens of groups. contain-intrinsic-size keeps the scrollbar stable by remembering
+   each section's last measured height, so scrolling does not jump. */
+.group { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+/* Shared structure for both the ordered (set-course) and scored (rogaine) split tables. */
+table.splits .col-name, table.splits td.name { text-align: left; }
+table.splits td.name { font-weight: 600; }
+table.splits tbody tr.runner > td { border-top: 1px solid var(--line); }
+table.splits tbody tr.leg-row > td { border-top: 0; }
+table.splits td.place { font-weight: 700; color: var(--accent); }
+table.splits td.result { font-weight: 600; }
+/* The penalty/bonus detail under a scored result total (e.g. "−3 +2"), in a smaller muted line. */
+table.splits td.result .result-detail { display: block; font-weight: 400; color: var(--muted); font-size: 0.78em; }
+table.splits tr.dnf td.name { color: var(--dnf); }
+table.splits td.name .sub-team { display: block; font-weight: 400; color: var(--muted); font-size: 0.78em; }
+/* Ordered (set course): cumulative + per-control rank, top-3 (gold/silver/bronze) highlights. */
+table.ordered .cp-code { display: block; font-weight: 400; color: var(--muted); font-size: 0.8em; }
+table.ordered td.cp-cell .cum { font-weight: 600; }
+/* The place badge next to a time — the same treatment on both rows (overall on top, leg below), so the
+   leg place never reads as digits glued onto its time. */
+table.ordered td .rank { display: inline-block; margin-left: 0.3em; color: var(--muted); font-size: 0.78em; font-weight: 400; vertical-align: baseline; }
+table.ordered td.cp-cell.missing { color: var(--muted); }
+table.ordered td.leg-cell { color: var(--muted); font-size: 0.85em; padding-top: 0; }
+/* Top-3 podium tint on the cumulative cell (1st = gold, 2nd = silver, 3rd = bronze); the matching leg
+   cell tints a touch lighter so the two rows of a fast control read as one block. */
+table.ordered td.cp-cell.p1 { background: var(--p1); box-shadow: inset 0 0 0 1px var(--p1-border); }
+table.ordered td.cp-cell.p2 { background: var(--p2); box-shadow: inset 0 0 0 1px var(--p2-border); }
+table.ordered td.cp-cell.p3 { background: var(--p3); box-shadow: inset 0 0 0 1px var(--p3-border); }
+table.ordered td.cp-cell.p1 .rank { color: #7a5b00; }
+table.ordered td.leg-cell.p1 { background: var(--p1); color: #6b4f00; font-weight: 600; }
+table.ordered td.leg-cell.p2 { background: var(--p2); color: #4a4f57; font-weight: 600; }
+table.ordered td.leg-cell.p3 { background: var(--p3); color: #6b3f1a; font-weight: 600; }
+/* Scored (rogaine): the control code lives in the cell (own order per runner), code over cumulative, leg
+   + points below. A control that scores nothing for this runner (a repeat / off-course punch) is greyed
+   out, as if it isn't part of the course; scoring punches read in normal ink. */
+table.scored td.dist { font-weight: 600; color: var(--ink); }
+table.scored td.cp-cell .code { display: block; font-weight: 700; }
+table.scored td.cp-cell .cum { display: block; color: var(--muted); font-size: 0.8em; }
+/* A scoring (counted) control is highlighted blue across both its rows (code+cumulative over the leg);
+   the finish keeps its neutral tint. */
+table.scored td.scoring { background: #e3edff; }
+table.scored td.cp-cell.scoring { box-shadow: inset 1px 0 0 #bcd4ff, inset -1px 0 0 #bcd4ff, inset 0 1px 0 #bcd4ff; }
+table.scored td.leg-cell.scoring { box-shadow: inset 1px 0 0 #bcd4ff, inset -1px 0 0 #bcd4ff, inset 0 -1px 0 #bcd4ff; }
+table.scored td.cp-cell.fin { background: #f3f5f8; }
+table.scored td.leg-cell { font-size: 0.85em; padding-top: 0; }
+table.scored td.leg-cell .leg { color: var(--muted); }
+table.scored td.leg-cell .pts { margin-left: 0.3em; font-weight: 700; color: #11622a; }
+/* A negative points value — the finish over-time penalty — reads in red. */
+table.scored td.leg-cell .pts.neg { color: var(--dnf); }
+/* A non-scoring punch (repeat / off-course): greyed in both rows, with a lighter code, as if not on the course. */
+table.scored td.unscored, table.scored td.unscored .code, table.scored td.unscored .cum, table.scored td.unscored .leg { color: #aab0bb; }
+table.scored td.cp-cell.unscored .code { font-weight: 400; }
+.status { display: inline-block; padding: 0 6px; border-radius: 4px; background: #fde8e6; color: var(--dnf); font-weight: 700; font-size: 0.6875rem; }
+.doc-footer { padding: 16px; text-align: center; color: var(--muted); font-size: 0.6875rem; }
+/* A control cell that opens the detail panel. The two rows of one control are one clickable block: the
+   top cell draws the block's left/right/top edge and the bottom cell its left/right/bottom edge, so the
+   pair reads as a single outlined box instead of two stacked ones. box-shadow (not outline) is used so
+   the picked border composites with the podium tint instead of overpainting the neighbouring column. */
+table.ordered td.detail { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+table.ordered tr.runner:not(.leg-row) td.detail.picked {
+  box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent), inset 0 2px 0 var(--accent);
+}
+table.ordered tr.leg-row td.detail.picked {
+  box-shadow: inset 2px 0 0 var(--accent), inset -2px 0 0 var(--accent), inset 0 -2px 0 var(--accent);
+}
+/* ── The click-open detail panel ───────────────────────────────────────────────────────────────────
+   Desktop: a small floating card pinned bottom-right. Phone: a full-width bottom sheet (see below). */
+/* The dim behind the panel is a phone-only convention (it belongs to the bottom sheet); on a wide screen
+   the panel is a small corner card and the table must stay readable behind it. The element is still
+   rendered on desktop — transparent — so the click-outside-to-close path is identical everywhere. */
+/* ── The click-open detail dialog ──────────────────────────────────────────────────────────────────
+   A native  : the browser supplies the backdrop and the top layer, so no sticky table cell can
+   paint over it and no z-index juggling is needed. Desktop: a centred card. Phone: full-screen (below). */
+#cp-detail {
+  border: 1px solid var(--line); border-radius: 14px;
+  padding: 0; width: min(340px, calc(100vw - 32px));
+  background: var(--card); color: var(--ink);
+  box-shadow: 0 20px 48px rgba(15,23,42,.24);
+  font-size: 0.875rem;
+}
+#cp-detail::backdrop { background: rgba(15,20,30,.4); }
+#cp-detail .cp-head {
+  display: flex; align-items: flex-start; gap: 8px;
+  padding: 12px 12px 8px 16px; border-bottom: 1px solid var(--line);
+}
+#cp-detail h3 { margin: 0; flex: 1; font-size: 0.875rem; font-weight: 700; line-height: 1.35; }
+#cp-detail .cp-close {
+  flex: none; border: 0; background: transparent; color: var(--muted);
+  font-size: 1.375rem; line-height: 1; cursor: pointer; padding: 0 4px; margin: -2px 0 0;
+}
+#cp-detail .cp-close:hover { color: var(--ink); }
+#cp-body { padding: 4px 16px 16px; }
+#cp-detail .cp-section { margin-top: 12px; }
+#cp-detail .cp-section-title {
+  font-size: 0.625rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 4px;
+}
+#cp-detail .cp-line {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 3px 0; font-variant-numeric: tabular-nums;
+}
+#cp-detail .cp-line .k { color: var(--muted); }
+#cp-detail .cp-line .v { font-weight: 700; }
+#cp-detail .cp-line .v.lead { color: #11622a; }
+/* ── Phone layout ──────────────────────────────────────────────────────────────────────────────────
+   The table goes full-bleed with the runner's identity pinned to the left edge, and the dialog takes the
+   whole screen so the two columns of figures always fit without the card being clipped by the viewport. */
+@media (max-width: 700px) {
+  body { font-size: 0.875rem; }
+  .doc-header { padding: 16px 12px 10px; }
+  .doc-header h1 { font-size: 1.0625rem; }
+  .groups-nav { padding: 8px 10px; gap: 5px; overflow-x: auto; flex-wrap: nowrap; }
+  .groups-nav a { padding: 4px 12px; font-size: 0.8125rem; }
+  .group { padding: 14px 0 4px; }
+  .group-header { padding: 0 12px; flex-wrap: wrap; gap: 6px; }
+  /* Full-bleed on a phone: the card's rounded frame just wastes width the columns need. */
+  .table-wrap {
+    width: auto; max-width: 100%;
+    border-radius: 0; border-left: 0; border-right: 0; -webkit-overflow-scrolling: touch;
+  }
+  table.splits th, table.splits td { padding: 0.35em 0.45em; }
+  /* A sticky   crossing the sticky left columns forces a two-axis re-layout on every scroll frame
+     — the main source of stutter on a phone. The sticky group nav already keeps the reader oriented, so
+     only the identity columns stay pinned here. */
+  table.splits thead th { position: static; }
+  /* «Місце» and «Прізвище» pin to the left edge as one unit while the КП columns scroll sideways. Their
+     widths are in em so they track the pinch-zoom font scale instead of clipping the name when the text
+     grows. */
+  table.splits td.place, table.splits th.col-place {
+    position: sticky; left: 0; z-index: 2;
+    width: 2.4em; min-width: 2.4em; padding-left: 0.3em; padding-right: 0.3em; background: var(--card);
+  }
+  table.splits td.name, table.splits th.col-name {
+    position: sticky; left: 2.4em; z-index: 2;
+    width: 7.5em; min-width: 7.5em; max-width: 7.5em;
+    background: var(--card); border-right: 1px solid var(--line);
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  table.splits th.col-place, table.splits th.col-name { z-index: 6; background: #eef1f6; }
+  table.splits tr.dnf td.place, table.splits tr.dnf td.name { background: var(--card); }
+  /* The dialog keeps its default centred-card behaviour here; only the touch targets grow a little. */
+  #cp-detail h3 { font-size: 1rem; }
+  #cp-detail .cp-close { font-size: 1.625rem; padding: 0 6px; }
+  #cp-detail .cp-line { padding: 5px 0; }
+}
+@media print {
+  /* Printing ignores whatever the reader pinched the screen to: the root scale is reset so the paper
+     always gets the same size, whatever the on-screen zoom happens to be. */
+  html { font-size: 16px !important; }
+  body { background: #fff; font-size: 0.6875rem; }
+  .groups-nav { display: none; }
+  .table-wrap { border-color: #ccc; }
+  table.splits tbody tr.runner { page-break-inside: avoid; }
+  #cp-detail { display: none !important; }
+} 
+ 
+ 
+ 
+ Клуб SEVER 
+ Кубок Олександра Шеремета 
+ Заданий напрямок 
+ м. Київ &middot; 08.11.2026 
+ 
+ 
+ OPEN 
+ Ж10 
+ Ж12 
+ Ж14 
+ Ж16 
+ Ж18 
+ Ж20 
+ Ж21А 
+ Ж21Е 
+ Ж35 
+ Ж45 
+ Ж55 
+ Ж65 
+ Ж75 
+ Ч10 
+ Ч12 
+ Ч14 
+ Ч16 
+ Ч18 
+ Ч20 
+ Ч21А 
+ Ч21Е 
+ Ч35 
+ Ч45 
+ Ч55 
+ Ч65 
+ Ч75 
+ 
+ 
+  OPEN  16 КП &middot; 0.848 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (64)   КП-2 (65)   КП-3 (63)   КП-4 (68)   КП-5 (34)   КП-6 (50)   КП-7 (49)   КП-8 (40)   КП-9 (39)   КП-10 (31)   КП-11 (43)   КП-12 (69)   КП-13 (53)   КП-14 (59)   КП-15 (58)   КП-16 (100)   Фініш  
+ 
+ 
+  1  Прасол Олександр  249  0:16:02   1:51  2    2:09  2    3:23  2    4:23  1    4:47  1    7:38  2    8:01  2    9:30  1    11:30  1    11:43  1    12:03  1    12:26  1    13:31  1    15:08  1    15:44  1    15:58  1    16:02  1   
+   1:51  2    0:18  3    1:14  5    1:00  2    0:24  3    2:51  4    0:23  4    1:29  1    2:00  2    0:13  4    0:20  4    0:23  5    1:05  3    1:37  5    0:36  4    0:14  2    0:04  1   
+  2  Коваль Анастасія  123  0:18:51   3:19  4    3:35  3    4:09  3    5:03  3    5:30  3    8:01  3    8:12  3    13:39  4    15:36  3    15:50  4    16:09  4    16:25  4    16:53  2    17:45  2    18:22  2    18:45  2    18:51  2   
+   3:19  4    0:16  1    0:34  1    0:54  1    0:27  4    2:31  3    0:11  1    5:27  5    1:57  1    0:14  5    0:19  3    0:16  1    0:28  2    0:52  1    0:37  5    0:23  3    0:06  4   
+  3  Коваленко Софія  273  0:21:21   1:30  1    2:00  1    2:52  1    4:36  2    4:58  2    7:11  1    7:25  1    9:52  2    13:31  2    13:41  2    13:58  2    14:17  2    19:26  3    20:27  3    20:53  3    21:16  3    21:21  3   
+   1:30  1    0:30  4    0:52  3    1:44  3    0:22  2    2:13  1    0:14  2    2:27  4    3:39  4    0:10  3    0:17  2    0:19  2    5:09  5    1:01  4    0:26  2    0:23  3    0:05  2   
+  4  Коваленко Ніна  272  0:23:26   2:19  3    4:00  4    4:56  4    6:40  4    6:59  4    9:16  4    9:32  4    11:52  3    15:37  4    15:46  3    16:02  3    16:23  3    21:30  4    22:29  4    22:53  4    23:21  4    23:26  4   
+   2:19  3    1:41  5    0:56  4    1:44  3    0:19  1    2:17  2    0:16  3    2:20  3    3:45  5    0:09  1    0:16  1    0:21  3    5:07  4    0:59  3    0:24  1    0:28  5    0:05  2   
+  5  Климинченко Іван  220  0:29:44   6:33  5    6:49  5    7:27  5    10:31  5    18:13  5    22:32  5    23:02  5    24:42  5    26:43  5    26:52  5    27:14  5    27:36  5    28:02  5    28:58  5    29:24  5    29:36  5    29:44  5   
+   6:33  5    0:16  1    0:38  2    3:04  5    7:42  5    4:19  5    0:30  5    1:40  2    2:01  3    0:09  1    0:22  5    0:22  4    0:26  1    0:56  2    0:26  2    0:12  1    0:08  5   
+ 
+ 
+ 
+ 
+ 
+  Ж10  11 КП &middot; 0.543 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (69)   КП-2 (43)   КП-3 (33)   КП-4 (36)   КП-5 (42)   КП-6 (44)   КП-7 (60)   КП-8 (59)   КП-9 (55)   КП-10 (58)   КП-11 (100)   Фініш  
+ 
+ 
+  1  Соловенко Соломія  134  0:04:55   0:32  3    0:51  1    1:18  1    1:31  1    1:46  1    2:03  1    3:40  1    4:06  1    4:14  1    4:33  1    4:51  1    4:55  1   
+   0:32  3    0:19  2    0:27  3    0:13  1    0:15  1    0:17  3    1:37  3    0:26  3    0:08  8    0:19  1    0:18  5    0:04  4   
+  2  Островська Вікторія  888  0:06:03   0:54  6    1:20  6    1:56  5    2:09  4    2:25  2    2:44  2    4:52  2    5:12  2    5:21  2    5:46  2    6:00  2    6:03  2   
+   0:54  6    0:26  8    0:36  7    0:13  1    0:16  2    0:19  5    2:08  7    0:20  1    0:09  9    0:25  4    0:14  1    0:03  1   
+  3  Коваль Таїсія  124  0:07:17   0:50  5    1:12  4    2:22  8    2:36  6    2:54  4    3:14  4    5:37  5    6:24  5    6:30  5    6:50  4    7:12  4    7:17  3   
+   0:50  5    0:22  6    1:10  12    0:14  3    0:18  3    0:20  7    2:23  8    0:47  11    0:06  3    0:20  3    0:22  10    0:05  8   
+  4  Гольдіна Еліна  210  0:07:41   0:31  2    0:57  2    1:35  2    1:56  2    2:33  3    3:12  3    5:16  4    6:18  4    6:29  4    7:09  5    7:38  5    7:41  4   
+   0:31  2    0:26  8    0:38  8    0:21  7    0:37  11    0:39  16    2:04  6    1:02  13    0:11  14    0:40  13    0:29  12    0:03  1   
+  5  Усік Радаміла  891  0:08:11   1:09  9    1:28  8    1:45  4    2:42  7    3:03  5    3:20  5    5:15  3    5:56  3    6:05  3    6:36  3    6:54  3    8:11  5   
+   1:09  9    0:19  2    0:17  2    0:57  13    0:21  4    0:17  3    1:55  5    0:41  8    0:09  9    0:31  8    0:18  5    1:17  14   
+  6  Сахнік Дарина  109  0:08:24   0:40  4    1:03  3    1:38  3    2:04  3    3:03  5    3:28  7    6:00  7    6:40  6    6:57  6    7:47  7    8:20  6    8:24  6   
+   0:40  4    0:23  7    0:35  6    0:26  9    0:59  13    0:25  11    2:32  10    0:40  7    0:17  15    0:50  15    0:33  13    0:04  4   
+  7  Назаренко Злата  229  0:08:54   0:30  1    1:53  9    2:09  7    3:10  9    3:33  9    3:53  9    7:07  9    7:42  8    7:48  8    8:24  8    8:40  7    8:54  7   
+   0:30  1    1:23  14    0:16  1    1:01  14    0:23  6    0:20  7    3:14  12    0:35  5    0:06  3    0:36  12    0:16  3    0:14  13   
+  8  Собильська Поліна  180  0:09:31   1:42  10    2:30  11    3:00  10    3:35  10    4:17  11    4:49  11    5:52  6    8:34  10    8:39  10    9:13  9    9:28  8    9:31  8   
+   1:42  10    0:48  12    0:30  5    0:35  11    0:42  12    0:32  13    1:03  2    2:42  15    0:05  1    0:34  10    0:15  2    0:03  1   
+  9  Костючок Уляна  262  0:11:35   3:16  13    4:01  13    4:53  13    5:49  12    6:18  12    6:54  12    7:31  10    10:03  11    10:28  11    11:03  10    11:29  9    11:35  9   
+   3:16  13    0:45  11    0:52  11    0:56  12    0:29  9    0:36  15    0:37  1    2:32  14    0:25  16    0:35  11    0:26  11    0:06  11   
+  10  Татаринова Вероніка  157  0:14:18   1:01  8    1:22  7    2:02  6    2:29  5    3:04  7    3:20  5    12:30  12    13:19  12    13:26  12    13:58  11    14:14  10    14:18  10   
+   1:01  8    0:21  5    0:40  9    0:27  10    0:35  10    0:16  1    9:10  14    0:49  12    0:07  6    0:32  9    0:16  3    0:04  4   
+  11  Безус Софія  119  0:15:12   7:14  14    8:52  15    9:39  15    9:56  14    10:23  13    10:39  13    13:26  13    14:12  13    14:19  13    14:48  12    15:08  11    15:12  11   
+   7:14  14    1:38  15    0:47  10    0:17  5    0:27  8    0:16  1    2:47  11    0:46  10    0:07  6    0:29  6    0:20  8    0:04  4   
+  12  Дисавенко Поліна  144  0:22:18   7:40  15    8:10  14    9:26  14    9:50  13    11:01  14    11:22  14    20:35  14    21:18  14    21:28  14    21:54  13    22:13  12    22:18  12   
+   7:40  15    0:30  10    1:16  13    0:24  8    1:11  14    0:21  9    9:13  15    0:43  9    0:10  11    0:26  5    0:19  7    0:05  8   
+    Блоцька Евгенія  172   MP    2:07  12    2:59  12    3:26  11    3:43  11    4:07  10    4:26  10    7:52  11    8:31  9    8:36  9   &mdash;   9:56    10:01   
+   2:07  12    0:52  13    0:27  3    0:17  5    0:24  7    0:19  5    3:26  13    0:39  6    0:05  1        0:05  8   
+    Гапоненко Злата  889   MP    2:01  11    2:14  10    4:13  12   &mdash;   4:49    5:13   &mdash;   7:45    7:55    8:24    8:45    8:52   
+   2:01  11    0:13  1    1:59  15        0:24  10        0:10  11    0:29  6    0:21  9    0:07  12   
+    Дейна Адріана  890   MP   &mdash;  &mdash;   2:13   &mdash;   3:01    3:36    5:18    5:42    5:48    6:07   &mdash;   6:25   
+             0:35  14    1:42  4    0:24  2    0:06  3    0:19  1       
+    Хаінська Катерина  161   MP    0:58  7    1:17  5    2:43  9    2:58  8    3:20  8    3:47  8    6:17  8    6:49  7    6:59  7    7:46  6   &mdash;   8:03   
+   0:58  7    0:19  2    1:26  14    0:15  4    0:22  5    0:27  12    2:30  9    0:32  4    0:10  11    0:47  14       
+ 
+ 
+ 
+ 
+ 
+  Ж12  11 КП &middot; 0.663 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (64)   КП-4 (65)   КП-5 (61)   КП-6 (59)   КП-7 (60)   КП-8 (44)   КП-9 (41)   КП-10 (46)   КП-11 (100)   Фініш  
+ 
+ 
+  1  Дуда Уляна  215  0:06:47   0:39  1    0:45  1    1:22  1    1:49  1    2:09  1    2:46  1    3:05  1    4:27  1    6:15  1    6:32  1    6:43  1    6:47  1   
+   0:39  1    0:06  3    0:37  1    0:27  6    0:20  1    0:37  3    0:19  1    1:22  2    1:48  1    0:17  3    0:11  1    0:04  4   
+  2  Буко Злата  141  0:11:17   0:57  3    1:04  3    1:56  2    2:26  2    2:56  2    3:30  2    4:10  2    6:11  2    10:42  2    11:00  2    11:14  2    11:17  2   
+   0:57  3    0:07  4    0:52  3    0:30  7    0:30  5    0:34  2    0:40  5    2:01  5    4:31  5    0:18  4    0:14  2    0:03  1   
+  3  Дембіцька Юлія  182  0:19:18   6:55  8    9:16  8    11:09  7    11:33  7    12:07  7    13:07  7    13:38  7    15:36  6    18:46  5    19:00  4    19:14  3    19:18  3   
+   6:55  8    2:21  8    1:53  4    0:24  5    0:34  6    1:00  6    0:31  4    1:58  4    3:10  2    0:14  2    0:14  2    0:04  4   
+  4  Сахнік Соломія  110  0:19:49   7:25  9    7:30  7    8:12  6    8:34  6    9:01  6    11:21  6    12:15  6    13:34  5    18:24  4    19:13  5    19:46  4    19:49  4   
+   7:25  9    0:05  1    0:42  2    0:22  3    0:27  3    2:20  8    0:54  8    1:19  1    4:50  6    0:49  7    0:33  7    0:03  1   
+  5  Кісельова Анна  153  0:22:25   1:26  5    1:31  5    3:37  3    3:49  3    4:26  3    6:38  4    7:01  3    12:19  4    15:33  3    15:57  3    22:21  5    22:25  5   
+   1:26  5    0:05  1    2:06  5    0:12  1    0:37  7    2:12  7    0:23  2    5:18  7    3:14  3    0:24  6    6:24  8    0:04  4   
+  6  Кікава Марія  152  0:26:27   5:54  7    6:05  6    16:47  8    17:19  8    17:47  8    18:15  8    19:00  8    22:00  7    25:53  6    26:06  6    26:23  6    26:27  6   
+   5:54  7    0:11  7    10:42  8    0:32  8    0:28  4    0:28  1    0:45  7    3:00  6    3:53  4    0:13  1    0:17  4    0:04  4   
+    Герасименко Єлизавета  175   MP    1:07  4    1:17  4    3:54  4    4:13  4    5:24  4    6:22  3    7:04  4    8:52  3   &mdash;   13:08    13:28    13:32   
+   1:07  4    0:10  6    2:37  6    0:19  2    1:11  9    0:58  5    0:42  6    1:48  3        0:20  5    0:04  4   
+    Замкова Вероніка  218   MP    0:49  2    0:58  2    5:21  5    5:43  5    6:08  5    6:58  5    7:28  5   &mdash;   11:49    12:11    12:32    12:35   
+   0:49  2    0:09  5    4:23  7    0:22  3    0:25  2    0:50  4    0:30  3        0:22  5    0:21  6    0:03  1   
+    Черняк Марія  241   MP    15:38  10   &mdash;   20:09    20:56    21:50   &mdash;  &mdash;   24:52   &mdash;  &mdash;  &mdash;   33:18   
+   15:38  10        0:47  9    0:54  8                 
+    Яковенко Олександра  246   MP    1:31  6   &mdash;  &mdash;  &mdash;  &mdash;  &mdash;  &mdash;  &mdash;  &mdash;  &mdash;   2:04    2:10   
+   1:31  6                        0:06  9   
+ 
+ 
+ 
+ 
+ 
+  Ж14  16 КП &middot; 0.848 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (64)   КП-2 (65)   КП-3 (63)   КП-4 (68)   КП-5 (34)   КП-6 (50)   КП-7 (49)   КП-8 (40)   КП-9 (39)   КП-10 (31)   КП-11 (43)   КП-12 (69)   КП-13 (53)   КП-14 (59)   КП-15 (58)   КП-16 (100)   Фініш  
+ 
+ 
+  1  Казакова Анастасія  149  0:10:49   0:54  2    1:11  1    1:51  1    2:25  1    2:40  1    4:45  1    4:57  1    5:56  1    7:04  1    7:15  1    7:30  1    8:54  1    9:40  1    10:12  1    10:31  1    10:46  1    10:49  1   
+   0:54  2    0:17  2    0:40  2    0:34  1    0:15  2    2:05  2    0:12  1    0:59  1    1:08  1    0:11  1    0:15  1    1:24  4    0:46  3    0:32  2    0:19  2    0:15  3    0:03  1   
+  2  Чешуйкова Олександра  162  0:13:09   0:52  1    1:27  2    1:55  2    3:01  2    3:15  2    5:58  2    6:24  2    8:49  2    10:01  2    10:13  2    10:29  2    10:39  2    11:40  2    12:39  2    12:56  2    13:06  2    13:09  2   
+   0:52  1    0:35  5    0:28  1    1:06  3    0:14  1    2:43  4    0:26  4    2:25  4    1:12  3    0:12  3    0:16  3    0:10  1    1:01  4    0:59  4    0:17  1    0:10  1    0:03  1   
+  3  Артюх Аніта  118  0:13:47   1:28  3    1:49  4    4:21  5    5:28  5    5:46  4    6:55  3    7:18  3    9:42  3    11:13  3    11:27  3    11:42  3    12:23  3    12:47  3    13:10  3    13:30  3    13:44  3    13:47  3   
+   1:28  3    0:21  3    2:32  5    1:07  4    0:18  4    1:09  1    0:23  2    2:24  2    1:31  4    0:14  5    0:15  1    0:41  3    0:24  1    0:23  1    0:20  4    0:14  2    0:03  1   
+  4  Самошкіна Мелісса  156  0:15:21   1:31  4    1:46  3    3:10  3    4:48  3    5:05  3    7:59  4    8:29  4    10:53  4    12:03  4    12:14  4    12:30  4    12:40  4    13:41  4    14:42  4    15:01  4    15:18  4    15:21  4   
+   1:31  4    0:15  1    1:24  3    1:38  5    0:17  3    2:54  5    0:30  5    2:24  2    1:10  2    0:11  1    0:16  3    0:10  1    1:01  4    1:01  5    0:19  2    0:17  4    0:03  1   
+  5  Сахнік Ярина  111  0:21:41   1:56  5    2:30  5    4:12  4    5:15  4    7:06  5    9:47  5    10:12  5    14:22  5    16:08  5    16:20  5    16:38  5    19:25  5    19:54  5    20:52  5    21:14  5    21:37  5    21:41  5   
+   1:56  5    0:34  4    1:42  4    1:03  2    1:51  5    2:41  3    0:25  3    4:10  5    1:46  5    0:12  3    0:18  5    2:47  5    0:29  2    0:58  3    0:22  5    0:23  5    0:04  5   
+ 
+ 
+ 
+ 
+ 
+  Ж16  19 КП &middot; 1.192 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (55)   КП-4 (38)   КП-5 (54)   КП-6 (68)   КП-7 (40)   КП-8 (37)   КП-9 (31)   КП-10 (42)   КП-11 (69)   КП-12 (62)   КП-13 (65)   КП-14 (67)   КП-15 (49)   КП-16 (53)   КП-17 (59)   КП-18 (47)   КП-19 (100)   Фініш  
+ 
+ 
+  1  Кислян Діана  288  0:08:59   0:24  3    0:29  2    1:15  1    1:44  1    2:03  1    2:11  1    3:05  1    4:10  1    4:15  1    4:31  1    4:51  1    5:39  1    5:50  1    6:12  1    7:11  1    7:39  1    8:08  1    8:28  1    8:56  1    8:59  1   
+   0:24  3    0:05  2    0:46  1    0:29  1    0:19  3    0:08  1    0:54  1    1:05  1    0:05  1    0:16  1    0:20  3    0:48  4    0:11  1    0:22  2    0:59  1    0:28  1    0:29  4    0:20  1    0:28  2    0:03  1   
+  2  Воробйова Поліна  248  0:10:08   0:23  2    0:29  2    1:20  2    1:51  2    2:12  2    2:23  2    3:24  2    4:43  2    4:49  2    5:05  2    5:25  2    6:11  2    6:24  2    6:47  2    7:56  2    8:29  2    9:07  2    9:30  2    10:05  2    10:08  2   
+   0:23  2    0:06  4    0:51  2    0:31  2    0:21  6    0:11  5    1:01  3    1:19  4    0:06  2    0:16  1    0:20  3    0:46  2    0:13  5    0:23  3    1:09  2    0:33  5    0:38  5    0:23  3    0:35  6    0:03  1   
+  3  Бабарикіна Кіра  293  0:10:36   0:27  4    0:33  5    1:42  4    2:20  4    2:37  3    2:46  3    3:46  3    5:00  3    5:06  3    5:22  3    5:42  3    6:33  3    6:45  3    7:09  3    8:44  3    9:16  3    9:43  3    10:06  3    10:33  3    10:36  3   
+   0:27  4    0:06  4    1:09  3    0:38  4    0:17  1    0:09  2    1:00  2    1:14  3    0:06  2    0:16  1    0:20  3    0:51  7    0:12  4    0:24  4    1:35  8    0:32  2    0:27  2    0:23  3    0:27  1    0:03  1   
+  4  Кохановська Мілана  224  0:10:50   0:22  1    0:28  1    1:37  3    2:18  3    2:37  3    2:46  3    4:27  4    5:37  4    5:46  4    6:03  4    6:19  4    7:06  4    7:17  4    7:37  4    8:57  4    9:29  4    9:52  4    10:18  4    10:46  4    10:50  4   
+   0:22  1    0:06  4    1:09  3    0:41  6    0:19  3    0:09  2    1:41  6    1:10  2    0:09  7    0:17  4    0:16  1    0:47  3    0:11  1    0:20  1    1:20  6    0:32  2    0:23  1    0:26  5    0:28  2    0:04  7   
+  5  Кулінська Габріела  151  0:12:08   0:49  7    0:55  7    2:26  6    3:09  6    3:29  6    3:38  6    4:55  5    6:29  5    6:35  5    6:52  5    7:13  5    8:03  5    8:19  5    8:43  5    9:54  5    10:29  5    11:09  5    11:37  5    12:05  5    12:08  5   
+   0:49  7    0:06  4    1:31  7    0:43  7    0:20  5    0:09  2    1:17  5    1:34  7    0:06  2    0:17  4    0:21  6    0:50  5    0:16  6    0:24  4    1:11  3    0:35  6    0:40  6    0:28  7    0:28  2    0:03  1   
+  6  Гринько Уляна  211  0:13:20   0:27  4    0:32  4    1:56  5    2:32  5    2:54  5    3:06  5    6:20  6    7:39  6    7:48  6    8:07  6    8:24  6    9:14  6    9:25  6    9:50  6    11:09  6    11:44  6    12:11  6    12:38  6    13:17  6    13:20  6   
+   0:27  4    0:05  2    1:24  6    0:36  3    0:22  7    0:12  8    3:14  8    1:19  4    0:09  7    0:19  7    0:17  2    0:50  5    0:11  1    0:25  6    1:19  5    0:35  6    0:27  2    0:27  6    0:39  7    0:03  1   
+  7  Михайленко Софія  129  0:13:54   0:36  6    0:40  6    3:16  8    4:57  8    5:14  8    5:25  8    6:40  7    8:06  7    8:13  7    8:31  7    8:57  7    9:35  7    9:58  7    10:27  7    11:40  7    12:12  7    12:54  7    13:16  7    13:50  7    13:54  7   
+   0:36  6    0:04  1    2:36  8    1:41  8    0:17  1    0:11  5    1:15  4    1:26  6    0:07  5    0:18  6    0:26  7    0:38  1    0:23  8    0:29  7    1:13  4    0:32  2    0:42  7    0:22  2    0:34  5    0:04  7   
+    Тюлікова Вікторія  159   MP    1:26  8    1:33  8    2:56  7    3:34  7    3:58  7    4:09  7    7:00  8    8:46  8    8:54  8    9:16  8    10:53  8    12:30  8    12:46  8    13:16  8    14:45  8   &mdash;  &mdash;   16:47    17:37    17:40   
+   1:26  8    0:07  8    1:23  5    0:38  4    0:24  8    0:11  5    2:51  7    1:46  8    0:08  6    0:22  8    1:37  8    1:37  8    0:16  6    0:30  8    1:29  7          0:50  8    0:03  1   
+ 
+ 
+ 
+ 
+ 
+  Ж18  22 КП &middot; 1.157 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (65)   КП-2 (67)   КП-3 (61)   КП-4 (34)   КП-5 (68)   КП-6 (38)   КП-7 (69)   КП-8 (40)   КП-9 (44)   КП-10 (42)   КП-11 (36)   КП-12 (39)   КП-13 (43)   КП-14 (49)   КП-15 (50)   КП-16 (52)   КП-17 (53)   КП-18 (58)   КП-19 (56)   КП-20 (59)   КП-21 (47)   КП-22 (100)   Фініш  
+ 
+ 
+  1  Злобіна  Катерина  256  0:14:11   0:51  2    1:29  3    1:49  3    2:12  2    2:37  2    3:03  2    4:00  1    4:28  1    5:09  1    5:23  1    5:38  1    5:48  1    6:04  1    8:30  2    8:41  2    8:56  1    9:11  1    9:56  1    11:26  1    13:07  1    13:32  1    14:08  1    14:11  1   
+   0:51  2    0:38  3    0:20  3    0:23  3    0:25  4    0:26  1    0:57  1    0:28  1    0:41  1    0:14  4    0:15  2    0:10  3    0:16  2    2:26  4    0:11  1    0:15  1    0:15  2    0:45  1    1:30  3    1:41  3    0:25  2    0:36  3    0:03  1   
+  2  Соловйова Марина  113  0:14:38   0:53  3    1:19  2    1:38  2    2:40  4    2:56  4    3:22  3    5:49  3    7:20  3    8:11  3    8:24  3    8:39  3    8:48  3    9:04  3    10:03  3    10:15  3    10:39  3    10:53  3    11:51  3    12:29  2    13:26  2    13:53  2    14:35  2    14:38  2   
+   0:53  3    0:26  2    0:19  1    1:02  4    0:16  1    0:26  1    2:27  3    1:31  3    0:51  3    0:13  1    0:15  2    0:09  1    0:16  2    0:59  2    0:12  2    0:24  3    0:14  1    0:58  4    0:38  1    0:57  1    0:27  3    0:42  4    0:03  1   
+  3  Отрошенко Софія  295  0:15:22   0:34  1    0:56  1    1:15  1    1:29  1    1:46  1    2:16  1    4:00  1    5:43  2    6:28  2    6:41  2    6:53  2    7:02  2    7:16  2    8:05  1    8:17  1    9:20  2    9:39  2    10:27  2    12:33  3    14:25  3    14:47  3    15:19  3    15:22  3   
+   0:34  1    0:22  1    0:19  1    0:14  2    0:17  2    0:30  3    1:44  2    1:43  4    0:45  2    0:13  1    0:12  1    0:09  1    0:14  1    0:49  1    0:12  2    1:03  4    0:19  4    0:48  2    2:06  4    1:52  4    0:22  1    0:32  2    0:03  1   
+  4  Пастух Тетяна  230  0:17:03   0:56  4    1:59  4    2:20  4    2:33  3    2:53  3    3:25  4    6:21  4    7:45  4    8:38  4    8:51  4    9:25  4    9:47  4    10:04  4    11:29  4    11:42  4    12:03  4    12:18  4    13:11  4    14:40  4    15:57  4    16:29  4    17:00  4    17:03  4   
+   0:56  4    1:03  4    0:21  4    0:13  1    0:20  3    0:32  4    2:56  4    1:24  2    0:53  4    0:13  1    0:34  4    0:22  4    0:17  4    1:25  3    0:13  4    0:21  2    0:15  2    0:53  3    1:29  2    1:17  2    0:32  4    0:31  1    0:03  1   
+ 
+ 
+ 
+ 
+ 
+  Ж20  25 КП &middot; 1.481 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (49)   КП-2 (50)   КП-3 (34)   КП-4 (66)   КП-5 (51)   КП-6 (59)   КП-7 (45)   КП-8 (41)   КП-9 (35)   КП-10 (33)   КП-11 (36)   КП-12 (46)   КП-13 (58)   КП-14 (38)   КП-15 (68)   КП-16 (67)   КП-17 (63)   КП-18 (62)   КП-19 (44)   КП-20 (69)   КП-21 (57)   КП-22 (56)   КП-23 (55)   КП-24 (47)   КП-25 (100)   Фініш  
+ 
+ 
+  1  Чимерис Анна  264  0:17:29   0:41  2    0:53  2    2:10  1    2:40  1    2:55  1    3:53  1    4:42  1    6:01  1    7:13  1    7:24  1    7:35  1    8:30  1    8:52  1    9:21  1    9:52  1    11:31  1    11:45  1    12:22  1    13:42  1    14:11  1    14:44  1    14:49  1    16:15  1    16:56  1    17:26  1    17:29  1   
+   0:41  2    0:12  2    1:17  1    0:30  1    0:15  1    0:58  1    0:49  2    1:19  1    1:12  1    0:11  1    0:11  1    0:55  1    0:22  1    0:29  2    0:31  1    1:39  2    0:14  2    0:37  4    1:20  1    0:29  1    0:33  1    0:05  1    1:26  3    0:41  3    0:30  1    0:03  2   
+  2  Шуріберко Вікторія  117  0:20:38   0:44  3    0:57  3    2:15  2    2:46  2    3:01  2    4:04  2    4:55  2    6:41  2    7:59  2    8:16  2    8:29  2    9:38  2    10:01  2    10:33  2    11:07  2    12:33  2    13:28  2    14:06  2    16:08  2    17:01  2    18:19  3    18:24  3    19:25  2    20:02  2    20:36  2    20:38  2   
+   0:44  3    0:13  3    1:18  2    0:31  2    0:15  1    1:03  2    0:51  3    1:46  2    1:18  2    0:17  4    0:13  2    1:09  2    0:23  3    0:32  3    0:34  2    1:26  1    0:55  4    0:38  5    2:02  4    0:53  4    1:18  4    0:05  1    1:01  1    0:37  1    0:34  2    0:02  1   
+  3  Демиденко Анастасія  212  0:21:20   0:39  1    0:50  1    2:38  3    3:19  3    3:38  3    4:51  3    5:52  3    7:43  3    9:30  3    9:42  3    9:59  3    11:16  3    11:38  3    12:15  3    12:52  3    14:34  3    14:48  3    15:23  3    16:51  3    17:32  3    18:07  2    18:14  2    19:57  3    20:36  3    21:16  3    21:20  3   
+   0:39  1    0:11  1    1:48  4    0:41  4    0:19  3    1:13  3    1:01  4    1:51  3    1:47  3    0:12  2    0:17  4    1:17  3    0:22  1    0:37  5    0:37  3    1:42  3    0:14  2    0:35  3    1:28  3    0:41  3    0:35  3    0:07  4    1:43  5    0:39  2    0:40  3    0:04  4   
+  4  Серповська Евр  301  0:29:29   0:54  4    1:13  4    2:41  4    3:27  4    3:53  4    5:20  4    6:31  4    9:59  4    11:48  4    12:04  4    12:18  4    13:47  4    14:18  4    14:46  4    15:57  4    18:11  4    20:06  4    20:40  4    22:46  4    24:51  4    26:24  4    26:30  4    27:55  4    28:44  4    29:26  4    29:29  4   
+   0:54  4    0:19  4    1:28  3    0:46  5    0:26  4    1:27  4    1:11  5    3:28  5    1:49  4    0:16  3    0:14  3    1:29  4    0:31  4    0:28  1    1:11  5    2:14  4    1:55  5    0:34  1    2:06  5    2:05  5    1:33  5    0:06  3    1:25  2    0:49  4    0:42  4    0:03  2   
+    Купріянова Анастасія  192   MP    1:53  5    2:37  5    4:49  5    5:25  5    5:52  5    10:17  5    11:03  5    13:38  5   &mdash;  &mdash;   15:08    16:47    18:53    19:26    20:35    24:48    24:57    25:31    26:53    27:22    27:56    28:03    29:44    31:09    32:22    32:26   
+   1:53  5    0:44  5    2:12  5    0:36  3    0:27  5    4:25  5    0:46  1    2:35  4          1:39  5    2:06  5    0:33  4    1:09  4    4:13  5    0:09  1    0:34  1    1:22  2    0:29  1    0:34  2    0:07  4    1:41  4    1:25  5    1:13  5    0:04  4   
+ 
+ 
+ 
+ 
+ 
+  Ж21А  22 КП &middot; 1.157 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (65)   КП-2 (67)   КП-3 (61)   КП-4 (34)   КП-5 (68)   КП-6 (38)   КП-7 (69)   КП-8 (40)   КП-9 (44)   КП-10 (42)   КП-11 (36)   КП-12 (39)   КП-13 (43)   КП-14 (49)   КП-15 (50)   КП-16 (52)   КП-17 (53)   КП-18 (58)   КП-19 (56)   КП-20 (59)   КП-21 (47)   КП-22 (100)   Фініш  
+ 
+ 
+  1  Ухо Дарина  194  0:16:16   0:57  2    1:25  2    1:49  2    2:19  1    2:34  1    3:06  1    5:19  1    7:22  1    8:16  1    8:40  1    8:52  1    9:02  1    9:17  1    11:06  1    11:18  1    11:40  1    11:57  1    12:56  1    13:49  1    14:58  1    15:30  1    16:13  1    16:16  1   
+   0:57  2    0:28  2    0:24  3    0:30  1    0:15  1    0:32  2    2:13  1    2:03  5    0:54  3    0:24  6    0:12  1    0:10  2    0:15  2    1:49  5    0:12  4    0:22  2    0:17  2    0:59  2    0:53  1    1:09  4    0:32  4    0:43  4    0:03  1   
+  2  Коваленко Лінда  271  0:16:45   0:48  1    1:17  1    1:42  1    2:21  2    2:37  2    3:07  2    6:53  4    8:20  2    9:21  3    9:37  3    9:49  3    10:01  2    10:15  2    11:28  2    11:39  2    12:02  2    12:16  2    13:06  2    14:44  2    15:33  2    16:01  2    16:42  2    16:45  2   
+   0:48  1    0:29  3    0:25  4    0:39  4    0:16  3    0:30  1    3:46  6    1:27  2    1:01  6    0:16  3    0:12  1    0:12  4    0:14  1    1:13  2    0:11  1    0:23  5    0:14  1    0:50  1    1:38  4    0:49  1    0:28  2    0:41  3    0:03  1   
+  3  Дойч Таїсія  213  0:17:13   1:11  4    1:48  3    2:11  3    3:27  4    3:45  4    4:23  4    6:38  2    8:46  4    9:40  4    10:20  5    10:33  5    10:43  5    10:58  4    12:01  3    12:14  3    12:35  3    12:52  3    14:15  4    15:08  3    16:03  3    16:31  3    17:09  3    17:13  3   
+   1:11  4    0:37  4    0:23  2    1:16  7    0:18  6    0:38  6    2:15  2    2:08  6    0:54  3    0:40  7    0:13  3    0:10  2    0:15  2    1:03  1    0:13  5    0:21  1    0:17  2    1:23  6    0:53  1    0:55  2    0:28  2    0:38  2    0:04  3   
+  4  Власюк Юлія  280  0:20:03   2:08  7    2:56  7    3:26  7    4:04  7    4:20  6    4:52  5    7:47  5    8:58  5    9:48  5    10:02  4    10:30  4    10:39  4    10:58  4    12:16  4    12:27  4    12:49  4    13:06  4    14:14  3    16:12  4    17:34  4    19:24  4    19:59  4    20:03  4   
+   2:08  7    0:48  5    0:30  6    0:38  3    0:16  3    0:32  2    2:55  4    1:11  1    0:50  1    0:14  1    0:28  6    0:09  1    0:19  6    1:18  3    0:11  1    0:22  2    0:17  2    1:08  3    1:58  5    1:22  5    1:50  7    0:35  1    0:04  3   
+  5  Вероніка Голякова  279  0:20:59   1:55  6    2:15  4    2:35  4    3:11  3    3:26  3    4:02  3    6:41  3    8:24  3    9:14  2    9:28  2    9:45  2    10:19  3    10:34  3    13:54  5    14:07  5    14:29  5    14:48  5    16:00  5    18:00  5    19:36  5    20:00  5    20:55  5    20:59  5   
+   1:55  6    0:20  1    0:20  1    0:36  2    0:15  1    0:36  4    2:39  3    1:43  4    0:50  1    0:14  1    0:17  4    0:34  7    0:15  2    3:20  7    0:13  5    0:22  2    0:19  5    1:12  4    2:00  6    1:36  7    0:24  1    0:55  6    0:04  3   
+  6  Білошицька Вікторія  100  0:21:52   1:10  3    2:25  6    2:54  5    3:57  6    4:25  7    5:01  7    8:39  6    11:08  6    12:04  6    12:25  6    12:46  6    12:58  6    13:14  6    15:00  6    15:11  6    15:35  6    15:56  6    17:29  6    18:41  6    19:49  6    20:58  6    21:48  6    21:52  6   
+   1:10  3    1:15  7    0:29  5    1:03  6    0:28  7    0:36  4    3:38  5    2:29  7    0:56  5    0:21  5    0:21  5    0:12  4    0:16  5    1:46  4    0:11  1    0:24  6    0:21  7    1:33  7    1:12  3    1:08  3    1:09  6    0:50  5    0:04  3   
+  7  Рой Юлія  168  0:26:06   1:15  5    2:22  5    3:00  6    3:50  5    4:07  5    4:56  6    11:10  7    12:51  7    14:08  7    14:25  7    14:54  7    15:10  7    15:46  7    17:50  7    18:09  7    18:43  7    19:03  7    20:20  7    22:51  7    24:22  7    25:03  7    26:02  7    26:06  7   
+   1:15  5    1:07  6    0:38  7    0:50  5    0:17  5    0:49  7    6:14  7    1:41  3    1:17  7    0:17  4    0:29  7    0:16  6    0:36  7    2:04  6    0:19  7    0:34  7    0:20  6    1:17  5    2:31  7    1:31  6    0:41  5    0:59  7    0:04  3   
+ 
+ 
+ 
+ 
+ 
+  Ж21Е  26 КП &middot; 1.275 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (58)   КП-2 (62)   КП-3 (64)   КП-4 (68)   КП-5 (38)   КП-6 (34)   КП-7 (60)   КП-8 (50)   КП-9 (48)   КП-10 (40)   КП-11 (35)   КП-12 (31)   КП-13 (71)   КП-14 (57)   КП-15 (56)   КП-16 (55)   КП-17 (51)   КП-18 (32)   КП-19 (54)   КП-20 (61)   КП-21 (65)   КП-22 (52)   КП-23 (53)   КП-24 (49)   КП-25 (44)   КП-26 (100)   Фініш  
+ 
+ 
+  1  Дуднік Світлана  146  0:17:11   0:29  1    1:15  3    1:21  1    2:22  2    2:49  3    3:13  2    4:35  1    4:59  1    5:07  1    6:31  1    7:31  1    7:44  1    8:37  2    9:39  1    9:44  1    10:40  1    11:46  1    12:00  1    12:39  1    13:38  1    13:50  1    15:07  1    15:22  1    15:43  1    16:24  1    17:08  1    17:11  1   
+   0:29  1    0:46  3    0:06  1    1:01  3    0:27  3    0:24  2    1:22  1    0:24  4    0:08  1    1:24  2    1:00  2    0:13  4    0:53  2    1:02  3    0:05  1    0:56  3    1:06  4    0:14  2    0:39  5    0:59  2    0:12  5    1:17  2    0:15  1    0:21  2    0:41  3    0:44  3    0:03  1   
+  2  Балась Анна  164  0:18:10   0:31  2    1:13  1    1:22  2    2:22  2    2:48  2    3:19  3    5:10  2    5:28  2    5:38  2    7:27  3    8:33  3    8:44  3    9:39  3    10:41  3    10:47  3    11:42  2    12:37  2    12:49  2    13:18  2    14:37  2    14:47  2    16:06  2    16:21  2    16:41  2    17:23  2    18:05  2    18:10  2   
+   0:31  2    0:42  2    0:09  3    1:00  2    0:26  1    0:31  5    1:51  3    0:18  1    0:10  3    1:49  5    1:06  3    0:11  2    0:55  3    1:02  3    0:06  5    0:55  2    0:55  2    0:12  1    0:29  1    1:19  3    0:10  3    1:19  3    0:15  1    0:20  1    0:42  4    0:42  2    0:05  6   
+  3  Пітірімова Олена  154  0:19:38   0:35  3    1:14  2    1:25  3    2:11  1    2:37  1    2:59  1    5:10  2    5:29  3    5:39  3    7:04  2    7:47  2    7:57  2    8:26  1    9:58  2    10:04  2    11:43  3    12:41  3    12:56  3    13:28  3    15:11  3    15:20  3    17:03  3    17:19  3    17:47  3    18:37  3    19:35  3    19:38  3   
+   0:35  3    0:39  1    0:11  5    0:46  1    0:26  1    0:22  1    2:11  4    0:19  3    0:10  3    1:25  3    0:43  1    0:10  1    0:29  1    1:32  5    0:06  5    1:39  6    0:58  3    0:15  4    0:32  3    1:43  5    0:09  1    1:43  5    0:16  5    0:28  4    0:50  6    0:58  5    0:03  1   
+  4  Шита Анна  136  0:20:34   1:08  5    2:01  4    2:11  4    3:14  4    3:43  4    4:09  4    6:23  4    6:41  4    6:56  4    8:35  4    9:51  4    10:05  4    11:14  4    12:14  4    12:19  4    13:41  4    15:00  4    15:19  4    16:02  5    16:57  4    17:07  4    18:26  4    18:41  4    19:11  4    19:47  4    20:31  4    20:34  4   
+   1:08  5    0:53  4    0:10  4    1:03  4    0:29  5    0:26  3    2:14  5    0:18  1    0:15  6    1:39  4    1:16  5    0:14  5    1:09  5    1:00  2    0:05  1    1:22  5    1:19  5    0:19  5    0:43  6    0:55  1    0:10  3    1:19  3    0:15  1    0:30  5    0:36  1    0:44  3    0:03  1   
+  5  Пігарьова Юлія  299  0:20:44   0:39  4    4:00  6    4:07  6    5:33  5    6:00  5    6:27  5    8:01  5    8:28  5    8:37  5    9:49  5    10:58  5    11:09  5    12:07  5    13:01  5    13:06  5    14:21  5    15:15  5    15:29  5    15:59  4    17:27  5    17:36  5    18:48  5    19:03  5    19:24  5    20:02  5    20:41  5    20:44  5   
+   0:39  4    3:21  7    0:07  2    1:26  5    0:27  3    0:27  4    1:34  2    0:27  5    0:09  2    1:12  1    1:09  4    0:11  2    0:58  4    0:54  1    0:05  1    1:15  4    0:54  1    0:14  2    0:30  2    1:28  4    0:09  1    1:12  1    0:15  1    0:21  2    0:38  2    0:39  1    0:03  1   
+  6  Юлія Білоус  306  0:37:20   2:08  6    3:12  5    3:46  5    6:55  6    7:39  6    8:14  6    10:45  6    11:27  6    11:40  6    13:55  6    18:52  6    19:14  6    20:56  6    23:55  6    24:00  6    24:53  6    26:23  6    26:42  6    27:20  6    31:20  6    31:53  6    34:22  6    34:41  6    35:17  6    36:06  6    37:16  6    37:20  6   
+   2:08  6    1:04  5    0:34  7    3:09  7    0:44  7    0:35  6    2:31  6    0:42  7    0:13  5    2:15  6    4:57  7    0:22  6    1:42  6    2:59  6    0:05  1    0:53  1    1:30  6    0:19  5    0:38  4    4:00  7    0:33  6    2:29  7    0:19  6    0:36  6    0:49  5    1:10  6    0:04  5   
+  7  Вернигора Світлана  278  0:46:14   3:13  7    6:18  7    6:36  7    8:55  7    9:34  7    10:23  7    13:11  7    13:46  7    14:05  7    19:16  7    21:01  7    21:25  7    23:53  7    28:41  7    28:50  7    30:38  7    33:00  7    33:56  7    35:03  7    38:30  7    39:18  7    41:36  7    41:59  7    43:17  7    44:25  7    46:07  7    46:14  7   
+   3:13  7    3:05  6    0:18  6    2:19  6    0:39  6    0:49  7    2:48  7    0:35  6    0:19  7    5:11  7    1:45  6    0:24  7    2:28  7    4:48  7    0:09  7    1:48  7    2:22  7    0:56  7    1:07  7    3:27  6    0:48  7    2:18  6    0:23  7    1:18  7    1:08  7    1:42  7    0:07  7   
+ 
+ 
+ 
+ 
+ 
+  Ж35  22 КП &middot; 1.157 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (65)   КП-2 (67)   КП-3 (61)   КП-4 (34)   КП-5 (68)   КП-6 (38)   КП-7 (69)   КП-8 (40)   КП-9 (44)   КП-10 (42)   КП-11 (36)   КП-12 (39)   КП-13 (43)   КП-14 (49)   КП-15 (50)   КП-16 (52)   КП-17 (53)   КП-18 (58)   КП-19 (56)   КП-20 (59)   КП-21 (47)   КП-22 (100)   Фініш  
+ 
+ 
+  1  Іванова Наталія  286  0:15:28   0:48  1    1:16  1    1:40  1    2:07  1    2:24  1    3:09  1    5:01  1    6:40  1    7:33  1    7:49  1    8:23  1    8:36  1    8:53  1    9:51  1    10:03  1    10:27  1    10:42  1    11:52  1    12:02  1    13:53  1    14:21  1    15:24  1    15:28  1   
+   0:48  1    0:28  1    0:24  1    0:27  2    0:17  3    0:45  6    1:52  2    1:39  3    0:53  2    0:16  2    0:34  7    0:13  5    0:17  1    0:58  1    0:12  2    0:24  3    0:15  2    1:10  5    0:10  1    1:51  7    0:28  2    1:03  6    0:04  2   
+  2  Благій Віра  277  0:18:05   1:10  2    1:45  2    2:09  2    2:57  2    3:26  2    3:56  2    6:08  2    8:26  2    9:13  2    9:25  2    9:41  2    9:51  2    10:12  2    11:43  2    11:56  2    12:18  2    12:34  2    13:40  2    15:26  3    16:59  3    17:27  3    18:01  2    18:05  2   
+   1:10  2    0:35  3    0:24  1    0:48  5    0:29  6    0:30  1    2:12  4    2:18  4    0:47  1    0:12  1    0:16  1    0:10  2    0:21  3    1:31  7    0:13  3    0:22  1    0:16  3    1:06  4    1:46  5    1:33  4    0:28  2    0:34  1    0:04  2   
+  3  Бабко Олена  259  0:18:07   1:30  6    2:04  3    2:47  5    3:29  4    3:51  4    4:34  4    7:25  5    9:01  3    10:05  3    10:23  3    10:47  3    10:58  3    11:20  3    12:31  3    12:42  3    13:13  3    13:26  3    14:25  3    15:08  2    16:36  2    17:10  2    18:03  3    18:07  3   
+   1:30  6    0:34  2    0:43  6    0:42  4    0:22  4    0:43  4    2:51  7    1:36  1    1:04  3    0:18  5    0:24  5    0:11  4    0:22  4    1:11  2    0:11  1    0:31  6    0:13  1    0:59  1    0:43  2    1:28  3    0:34  6    0:53  4    0:04  2   
+  4  Соловйова Світлана  114  0:20:58   1:24  4    2:05  4    2:43  4    3:17  3    3:33  3    4:11  3    7:01  3    9:54  4    11:39  4    11:59  4    12:30  4    12:50  4    13:08  4    14:27  4    14:41  4    15:04  4    15:21  4    17:26  5    18:35  4    19:36  4    20:00  4    20:54  4    20:58  4   
+   1:24  4    0:41  4    0:38  5    0:34  3    0:16  1    0:38  2    2:50  6    2:53  5    1:45  6    0:20  6    0:31  6    0:20  7    0:18  2    1:19  5    0:14  4    0:23  2    0:17  4    2:05  7    1:09  3    1:01  1    0:24  1    0:54  5    0:04  2   
+  5  Іоніна Олена  181  0:24:01   1:30  6    2:51  7    3:15  6    4:40  6    4:56  6    5:39  6    7:32  6    11:23  6    12:30  5    12:47  5    13:05  5    13:20  5    13:44  5    14:57  5    15:13  5    15:40  5    15:59  5    17:02  4    20:58  6    22:36  6    23:08  6    23:58  5    24:01  5   
+   1:30  6    1:21  7    0:24  1    1:25  7    0:16  1    0:43  4    1:53  3    3:51  6    1:07  5    0:17  3    0:18  3    0:15  6    0:24  5    1:13  4    0:16  6    0:27  5    0:19  5    1:03  2    3:56  7    1:38  5    0:32  4    0:50  2    0:03  1   
+  6  Кононова Альфія  127  0:24:53   1:27  5    2:29  6    6:03  7    6:20  7    6:50  7    7:44  7    9:11  7    10:49  5    13:36  6    13:57  6    14:19  6    14:28  6    15:02  6    16:27  6    16:46  6    17:35  6    17:56  6    19:15  7    20:52  5    22:15  5    23:01  5    24:48  6    24:53  6   
+   1:27  5    1:02  6    3:34  7    0:17  1    0:30  7    0:54  7    1:27  1    1:38  2    2:47  7    0:21  7    0:22  4    0:09  1    0:34  7    1:25  6    0:19  7    0:49  7    0:21  7    1:19  6    1:37  4    1:23  2    0:46  7    1:47  7    0:05  7   
+  7  Коретчук Надія  187  0:26:03   1:15  3    2:12  5    2:39  3    3:43  5    4:05  5    4:47  5    7:14  4    13:28  7    14:32  7    14:49  7    15:06  7    15:16  7    15:47  7    16:59  7    17:14  7    17:40  7    17:59  7    19:04  6    22:55  7    24:36  7    25:09  7    25:59  7    26:03  7   
+   1:15  3    0:57  5    0:27  4    1:04  6    0:22  4    0:42  3    2:27  5    6:14  7    1:04  3    0:17  3    0:17  2    0:10  2    0:31  6    1:12  3    0:15  5    0:26  4    0:19  5    1:05  3    3:51  6    1:41  6    0:33  5    0:50  2    0:04  2   
+ 
+ 
+ 
+ 
+ 
+  Ж45  19 КП &middot; 1.192 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (55)   КП-4 (38)   КП-5 (54)   КП-6 (68)   КП-7 (40)   КП-8 (37)   КП-9 (31)   КП-10 (42)   КП-11 (69)   КП-12 (62)   КП-13 (65)   КП-14 (67)   КП-15 (49)   КП-16 (53)   КП-17 (59)   КП-18 (47)   КП-19 (100)   Фініш  
+ 
+ 
+  1  Чорнобривцева Оля  304  0:14:51   0:36  1    0:43  1    2:01  1    2:43  1    3:08  1    3:17  1    4:38  1    6:26  1    6:42  1    7:03  1    7:31  1    8:36  1    8:54  1    9:48  1    11:34  1    12:44  1    13:20  1    14:00  1    14:46  1    14:51  1   
+   0:36  1    0:07  2    1:18  2    0:42  1    0:25  2    0:09  1    1:21  1    1:48  2    0:16  5    0:21  2    0:28  1    1:05  1    0:18  5    0:54  6    1:46  3    1:10  7    0:36  2    0:40  4    0:46  4    0:05  7   
+  2  Дрига Віра  251  0:16:18   0:51  5    0:58  4    2:53  5    4:14  5    4:41  5    4:55  4    6:45  3    8:41  3    8:52  3    9:13  3    9:41  3    10:51  2    11:08  3    11:46  2    13:34  2    14:11  2    14:59  2    15:30  2    16:14  2    16:18  2   
+   0:51  5    0:07  2    1:55  4    1:21  5    0:27  5    0:14  4    1:50  3    1:56  3    0:11  1    0:21  2    0:28  1    1:10  2    0:17  2    0:38  3    1:48  4    0:37  2    0:48  5    0:31  1    0:44  3    0:04  1   
+  3  Кальницька Наталія  257  0:17:17   0:50  4    0:59  5    2:49  3    3:36  2    4:02  3    4:13  2    7:09  5    9:37  5    9:50  5    10:14  5    10:45  4    12:16  4    12:34  4    13:06  4    14:43  3    15:22  3    15:58  3    16:34  3    17:13  3    17:17  3   
+   0:50  4    0:09  7    1:50  3    0:47  2    0:26  3    0:11  3    2:56  6    2:28  6    0:13  3    0:24  6    0:31  3    1:31  3    0:18  5    0:32  2    1:37  2    0:39  3    0:36  2    0:36  3    0:39  1    0:04  1   
+  4  Колесник Катерина  99  0:20:37   0:42  2    0:48  2    3:50  7    4:47  6    5:13  6    5:23  6    8:14  6    9:54  6    10:07  6    10:30  6    12:33  6    14:18  6    14:35  6    15:06  5    16:38  4    17:30  4    18:26  4    18:58  4    20:33  4    20:37  4   
+   0:42  2    0:06  1    3:02  7    0:57  3    0:26  3    0:10  2    2:51  5    1:40  1    0:13  3    0:23  4    2:03  6    1:45  7    0:17  2    0:31  1    1:32  1    0:52  5    0:56  7    0:32  2    1:35  7    0:04  1   
+  5  Кислян Інна  121  0:21:15   0:45  3    0:52  3    2:50  4    4:07  4    4:40  4    4:58  5    6:52  4    9:02  4    9:14  4    9:37  4    12:21  5    14:02  5    14:19  5    16:04  6    17:54  5    18:59  6    19:37  6    20:21  5    21:11  5    21:15  5   
+   0:45  3    0:07  2    1:58  5    1:17  4    0:33  7    0:18  7    1:54  4    2:10  4    0:12  2    0:23  4    2:44  7    1:41  6    0:17  2    1:45  7    1:50  5    1:05  6    0:38  4    0:44  5    0:50  5    0:04  1   
+  6  Селезень Ірина  250  0:22:32   0:53  6    1:00  6    2:17  2    3:39  3    3:59  2    4:13  2    5:46  2    8:07  2    8:23  2    8:43  2    9:19  2    10:53  3    11:06  2    11:47  3    18:11  6    18:45  5    19:17  5    21:46  6    22:28  6    22:32  6   
+   0:53  6    0:07  2    1:17  1    1:22  6    0:20  1    0:14  4    1:33  2    2:21  5    0:16  5    0:20  1    0:36  4    1:34  4    0:13  1    0:41  4    6:24  7    0:34  1    0:32  1    2:29  7    0:42  2    0:04  1   
+    Чимерис Олена  266   MP    0:55  7    1:02  7    3:01  6    4:50  7    5:22  7    5:36  7   &mdash;   7:53    8:19    8:45    10:25    12:04    12:25    13:06    15:26    16:12    17:01    17:53    18:43    18:47   
+   0:55  7    0:07  2    1:59  6    1:49  7    0:32  6    0:14  4        0:26  7    0:26  7    1:40  5    1:39  5    0:21  7    0:41  4    2:20  6    0:46  4    0:49  6    0:52  6    0:50  5    0:04  1   
+ 
+ 
+ 
+ 
+ 
+  Ж55  16 КП &middot; 0.848 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (64)   КП-2 (65)   КП-3 (63)   КП-4 (68)   КП-5 (34)   КП-6 (50)   КП-7 (49)   КП-8 (40)   КП-9 (39)   КП-10 (31)   КП-11 (43)   КП-12 (69)   КП-13 (53)   КП-14 (59)   КП-15 (58)   КП-16 (100)   Фініш  
+ 
+ 
+  1  Лавриненко Наталія  252  0:15:36   1:18  1    1:38  1    2:45  1    3:42  1    4:03  1    5:34  1    5:48  1    10:54  2    12:41  2    12:54  2    13:07  2    13:37  1    14:15  1    14:49  1    15:14  1    15:32  1    15:36  1   
+   1:18  1    0:20  1    1:07  2    0:57  1    0:21  1    1:31  2    0:14  1    5:06  2    1:47  2    0:13  2    0:13  1    0:30  1    0:38  1    0:34  2    0:25  1    0:18  1    0:04  1   
+  2  Дуднік Тетяна  147  0:16:53   2:18  2    2:39  2    3:40  2    4:41  2    5:05  2    6:33  2    6:49  2    10:31  1    12:04  1    12:16  1    12:40  1    14:45  2    15:26  2    15:59  2    16:25  2    16:49  2    16:53  2   
+   2:18  2    0:21  2    1:01  1    1:01  2    0:24  2    1:28  1    0:16  4    3:42  1    1:33  1    0:12  1    0:24  3    2:05  2    0:41  2    0:33  1    0:26  2    0:24  3    0:04  1   
+  3  Рудич Людмила  300  0:25:23   3:24  3    3:45  3    5:02  3    6:19  3    6:47  3    9:52  3    10:06  3    16:54  3    19:05  3    19:23  3    19:50  3    22:38  3    23:37  3    24:17  3    24:52  3    25:17  3    25:23  3   
+   3:24  3    0:21  2    1:17  3    1:17  4    0:28  3    3:05  4    0:14  1    6:48  3    2:11  4    0:18  3    0:27  4    2:48  4    0:59  3    0:40  3    0:35  4    0:25  4    0:06  4   
+    Телесань Наталья  203   MP    8:38  4   &mdash;   9:21    10:24    10:52    13:56    14:11    20:59    22:58    23:39    23:55    26:30    27:31    28:24    28:52    29:14    29:19   
+   8:38  4        1:03  3    0:28  3    3:04  3    0:15  3    6:48  3    1:59  3    0:41  4    0:16  2    2:35  3    1:01  4    0:53  4    0:28  3    0:22  2    0:05  3   
+ 
+ 
+ 
+ 
+ 
+  Ж65  14 КП &middot; 0.721 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (65)   КП-4 (64)   КП-5 (34)   КП-6 (68)   КП-7 (54)   КП-8 (49)   КП-9 (48)   КП-10 (52)   КП-11 (44)   КП-12 (41)   КП-13 (70)   КП-14 (100)   Фініш  
+ 
+ 
+  1  Гузь Любов  255  0:15:59   0:41  1    0:47  1    1:41  1    2:40  1    4:03  1    4:39  1    5:00  1    7:42  1    8:03  1    8:37  1    10:15  1    12:36  1    14:01  1    15:52  1    15:59  1   
+   0:41  1    0:06  1    0:54  1    0:59  2    1:23  1    0:36  2    0:21  2    2:42  2    0:21  2    0:34  2    1:38  2    2:21  1    1:25  2    1:51  1    0:07  2   
+  2  Познаєва Ольга  200  0:19:12   2:05  2    2:17  2    4:09  2    4:37  2    6:38  2    7:06  2    7:21  2    9:30  2    9:36  2    10:09  2    11:31  2    14:03  2    14:42  2    19:06  2    19:12  2   
+   2:05  2    0:12  2    1:52  2    0:28  1    2:01  2    0:28  1    0:15  1    2:09  1    0:06  1    0:33  1    1:22  1    2:32  2    0:39  1    4:24  2    0:06  1   
+ 
+ 
+ 
+ 
+ 
+  Ж75  11 КП &middot; 0.663 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (64)   КП-4 (65)   КП-5 (61)   КП-6 (59)   КП-7 (60)   КП-8 (44)   КП-9 (41)   КП-10 (46)   КП-11 (100)   Фініш  
+ 
+ 
+  1  Петух Наталія  199  0:22:18   1:50  1    4:49  2    9:11  1    10:53  1    11:41  1    13:06  1    14:36  1    17:50  1    21:11  1    21:39  1    22:12  1    22:18  1   
+   1:50  1    2:59  2    4:22  1    1:42  2    0:48  1    1:25  1    1:30  1    3:14  1    3:21  1    0:28  1    0:33  1    0:06  1   
+  2  Шелест Надежда  201  0:47:56   3:45  2    4:10  1    22:37  2    23:14  2    24:30  2    30:05  2    31:56  2    36:37  2    45:37  2    46:39  2    47:34  2    47:56  2   
+   3:45  2    0:25  1    18:27  2    0:37  1    1:16  2    5:35  2    1:51  2    4:41  2    9:00  2    1:02  2    0:55  2    0:22  2   
+ 
+ 
+ 
+ 
+ 
+  Ч10  11 КП &middot; 0.543 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (69)   КП-2 (43)   КП-3 (33)   КП-4 (36)   КП-5 (42)   КП-6 (44)   КП-7 (60)   КП-8 (59)   КП-9 (55)   КП-10 (58)   КП-11 (100)   Фініш  
+ 
+ 
+  1  Тригуб Роман  263  0:05:56   0:35  3    0:48  1    1:08  2    1:26  2    1:42  2    2:00  2    4:13  2    5:03  1    5:07  1    5:39  2    5:52  1    5:56  1   
+   0:35  3    0:13  1    0:20  2    0:18  2    0:16  3    0:18  4    2:13  7    0:50  8    0:04  1    0:32  6    0:13  1    0:04  3   
+  2  Коваль Тимофій  125  0:06:04   0:33  2    0:50  3    1:33  4    2:01  4    2:22  4    2:38  3    4:29  3    5:06  2    5:14  2    5:37  1    5:57  2    6:04  2   
+   0:33  2    0:17  2    0:43  7    0:28  6    0:21  6    0:16  2    1:51  4    0:37  3    0:08  5    0:23  2    0:20  5    0:07  9   
+  3  Опанасенко Назар  132  0:06:37   0:27  1    0:49  2    1:02  1    1:13  1    1:28  1    1:43  1    4:38  4    5:16  3    5:22  3    6:15  3    6:34  3    6:37  3   
+   0:27  1    0:22  5    0:13  1    0:11  1    0:15  2    0:15  1    2:55  9    0:38  5    0:06  2    0:53  10    0:19  4    0:03  1   
+  4  Кобзаренко Костя  221  0:07:10   0:39  4    1:01  4    1:31  3    1:54  3    2:19  3    2:42  4    5:24  6    6:09  5    6:15  5    6:44  5    7:05  4    7:10  4   
+   0:39  4    0:22  5    0:30  3    0:23  5    0:25  8    0:23  8    2:42  8    0:45  7    0:06  2    0:29  5    0:21  6    0:05  6   
+  5  Пономаренко Михайло  179  0:07:15   1:08  7    1:43  9    2:15  7    2:33  5    3:01  6    3:17  5    5:22  5    5:52  4    6:00  4    6:32  4    7:09  5    7:15  5   
+   1:08  7    0:35  10    0:32  5    0:18  2    0:28  9    0:16  2    2:05  6    0:30  2    0:08  5    0:32  6    0:37  9    0:06  8   
+  6  Дідич Данило  185  0:07:40   0:59  6    1:28  6    2:15  7    2:44  7    3:04  7    3:34  7    5:27  7    6:11  6    6:30  7    7:07  7    7:36  6    7:40  6   
+   0:59  6    0:29  9    0:47  8    0:29  7    0:20  5    0:30  9    1:53  5    0:44  6    0:19  10    0:37  9    0:29  8    0:04  3   
+  6  Степанов Михайло  116  0:07:40   0:41  5    1:08  5    2:05  5    2:37  6    2:58  5    3:20  6    4:03  1    6:13  7    6:20  6    6:54  6    7:37  7    7:40  6   
+   0:41  5    0:27  7    0:57  9    0:32  8    0:21  6    0:22  6    0:43  1    2:10  9    0:07  4    0:34  8    0:43  10    0:03  1   
+  8  Макаренко Вадим  176  0:07:55   1:14  8    1:41  7    2:43  9    4:02  9    4:14  9    4:36  9    6:22  8    6:59  8    7:09  8    7:34  8    7:51  8    7:55  8   
+   1:14  8    0:27  7    1:02  10    1:19  10    0:12  1    0:22  6    1:46  3    0:37  3    0:10  8    0:25  3    0:17  2    0:04  3   
+  9  Гадайчук  Іван  173  0:08:34   3:39  10    3:59  10    4:31  10    4:53  10    5:11  10    5:31  10    7:16  9    7:45  9    7:53  9    8:12  9    8:29  9    8:34  9   
+   3:39  10    0:20  4    0:32  5    0:22  4    0:18  4    0:20  5    1:45  2    0:29  1    0:08  5    0:19  1    0:17  2    0:05  6   
+    Бартащук Святослав  208   MP    1:23  9    1:42  8    2:13  6    2:58  8    3:45  8    4:31  8   &mdash;   9:36    9:54    10:22    10:45    10:57   
+   1:23  9    0:19  3    0:31  4    0:45  9    0:47  10    0:46  10        0:18  9    0:28  4    0:23  7    0:12  10   
+ 
+ 
+ 
+ 
+ 
+  Ч12  11 КП &middot; 0.663 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (64)   КП-4 (65)   КП-5 (61)   КП-6 (59)   КП-7 (60)   КП-8 (44)   КП-9 (41)   КП-10 (46)   КП-11 (100)   Фініш  
+ 
+ 
+  1  Польський Михайло  233  0:04:25   0:21  1    0:25  1    0:47  1    0:59  1    1:18  1    1:49  1    2:02  1    2:54  1    4:06  1    4:16  1    4:22  1    4:25  1   
+   0:21  1    0:04  1    0:22  1    0:12  1    0:19  2    0:31  5    0:13  1    0:52  1    1:12  4    0:10  2    0:06  1    0:03  1   
+  2  Рак Роман  236  0:05:20   0:28  3    0:40  4    1:15  2    1:36  3    1:58  4    2:30  3    2:46  3    3:56  2    4:49  2    5:00  2    5:14  2    5:20  2   
+   0:28  3    0:12  11    0:35  4    0:21  8    0:22  5    0:32  6    0:16  2    1:10  3    0:53  3    0:11  4    0:14  6    0:06  14   
+  3  Швець Олександр  242  0:05:47   0:36  5    0:41  5    1:41  6    1:57  6    2:18  6    2:46  5    3:04  4    4:36  5    5:20  3    5:33  3    5:44  3    5:47  3   
+   0:36  5    0:05  3    1:00  8    0:16  5    0:21  3    0:28  3    0:18  5    1:32  10    0:44  1    0:13  7    0:11  4    0:03  1   
+  4  Дуда Марк  214  0:06:39   0:26  2    0:31  2    1:23  5    1:36  3    1:53  3    2:30  3    3:06  5    4:12  4    6:02  4    6:14  5    6:35  4    6:39  4   
+   0:26  2    0:05  3    0:52  6    0:13  2    0:17  1    0:37  8    0:36  13    1:06  2    1:50  5    0:12  6    0:21  11    0:04  5   
+  5  Дідич Віктор  184  0:08:10   1:00  8    2:37  11    3:34  10    4:01  11    4:27  11    4:59  9    5:16  9    6:46  8    7:38  6    7:53  6    8:07  5    8:10  5   
+   1:00  8    1:37  12    0:57  7    0:27  12    0:26  9    0:32  6    0:17  4    1:30  8    0:52  2    0:15  10    0:14  6    0:03  1   
+  6  Коретчук Дмитро  186  0:08:57   1:15  12    1:22  10    2:09  7    2:33  7    3:04  7    3:42  7    4:19  7    5:44  7    8:21  7    8:35  7    8:53  6    8:57  6   
+   1:15  12    0:07  8    0:47  5    0:24  10    0:31  11    0:38  9    0:37  14    1:25  7    2:37  9    0:14  8    0:18  10    0:04  5   
+  7  Васильєв Єгор  120  0:09:09   0:38  6    0:42  6    1:16  3    1:30  2    1:52  2    3:15  6    3:39  6    5:09  6    8:38  8    8:52  8    9:05  7    9:09  7   
+   0:38  6    0:04  1    0:34  3    0:14  3    0:22  5    1:23  11    0:24  8    1:30  8    3:29  12    0:14  8    0:13  5    0:04  5   
+  8  Денисенко Олександр  143  0:09:43   0:34  4    0:39  3    3:08  9    3:23  9    3:44  8    5:09  10    5:40  11    6:54  9    9:19  9    9:30  9    9:40  8    9:43  8   
+   0:34  4    0:05  3    2:29  12    0:15  4    0:21  3    1:25  12    0:31  11    1:14  5    2:25  8    0:11  4    0:10  3    0:03  1   
+  9  Жидков Михайло  217  0:10:37   1:08  11    1:16  9    3:35  11    3:53  10    4:16  9    4:45  8    5:10  8    7:04  10    9:51  10    10:09  10    10:33  9    10:37  9   
+   1:08  11    0:08  9    2:19  11    0:18  6    0:23  7    0:29  4    0:25  10    1:54  11    2:47  10    0:18  12    0:24  12    0:04  5   
+  10  Гадайчук  Максим  174  0:11:51   1:00  8    1:08  8    2:13  8    2:43  8    4:20  10    5:11  11    5:35  10    8:24  11    11:15  11    11:32  11    11:46  10    11:51  10   
+   1:00  8    0:08  9    1:05  9    0:30  14    1:37  15    0:51  10    0:24  8    2:49  14    2:51  11    0:17  11    0:14  6    0:05  10   
+  11  Филька Ілля  160  0:15:10   2:38  13    4:15  12    7:36  13    7:58  13    8:24  13    8:51  12    9:13  12    10:35  12    14:47  13    14:57  13    15:05  11    15:10  11   
+   2:38  13    1:37  12    3:21  13    0:22  9    0:26  9    0:27  2    0:22  6    1:22  6    4:12  14    0:10  2    0:08  2    0:05  10   
+  12  Борисов Святослав  140  0:15:12   1:03  10    4:45  13    5:53  12    6:17  12    6:54  12    10:11  13    10:33  13    12:29  13    14:23  12    14:53  12    15:07  12    15:12  12   
+   1:03  10    3:42  14    1:08  10    0:24  10    0:37  13    3:17  14    0:22  6    1:56  12    1:54  6    0:30  14    0:14  6    0:05  10   
+  13  Шпак Олександр  163  0:24:02   8:13  15    8:19  14    12:41  14    13:08  14    13:42  14    16:35  14    17:06  14    19:14  14    23:14  14    23:34  14    23:58  13    24:02  13   
+   8:13  15    0:06  6    4:22  14    0:27  12    0:34  12    2:53  13    0:31  11    2:08  13    4:00  13    0:20  13    0:24  12    0:04  5   
+    Висоцький Дмитро  209   MP   &mdash;  &mdash;  &mdash;  &mdash;  &mdash;   7:11   &mdash;  &mdash;  &mdash;  &mdash;   8:07    8:12   
+                         0:05  10   
+    Опанасенко Мар’ян  131   MP    0:47  7    0:53  7    1:19  4    1:39  5    2:04  5    2:29  2    2:45  2    3:57  3    6:04  5    6:13  4   &mdash;   6:23   
+   0:47  7    0:06  6    0:26  2    0:20  7    0:25  8    0:25  1    0:16  2    1:12  4    2:07  7    0:09  1       
+    Подпалов Єгор  995   MP    7:37  14   &mdash;   11:51    12:49    13:50   &mdash;  &mdash;   16:49   &mdash;  &mdash;  &mdash;   25:18   
+   7:37  14        0:58  15    1:01  14                 
+ 
+ 
+ 
+ 
+ 
+  Ч14  16 КП &middot; 0.848 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (64)   КП-2 (65)   КП-3 (63)   КП-4 (68)   КП-5 (34)   КП-6 (50)   КП-7 (49)   КП-8 (40)   КП-9 (39)   КП-10 (31)   КП-11 (43)   КП-12 (69)   КП-13 (53)   КП-14 (59)   КП-15 (58)   КП-16 (100)   Фініш  
+ 
+ 
+  1  Троценко Стефан  158  0:08:54   0:44  1    0:58  1    1:21  2    1:56  2    2:16  2    3:38  1    3:55  1    5:59  1    7:05  1    7:12  1    7:24  1    7:35  1    7:53  1    8:19  1    8:35  1    8:49  1    8:54  1   
+   0:44  1    0:14  5    0:23  3    0:35  1    0:20  6    1:22  1    0:17  3    2:04  4    1:06  3    0:07  1    0:12  1    0:11  1    0:18  1    0:26  1    0:16  2    0:14  5    0:05  7   
+  2  Костючок Мирослав  261  0:10:42   1:13  4    1:27  3    1:50  3    2:33  3    2:51  3    4:35  2    4:52  2    6:18  3    8:02  2    8:18  2    8:40  2    8:54  2    9:40  2    10:09  2    10:28  2    10:39  2    10:42  2   
+   1:13  4    0:14  5    0:23  3    0:43  4    0:18  4    1:44  2    0:17  3    1:26  3    1:44  5    0:16  7    0:22  6    0:14  3    0:46  7    0:29  2    0:19  5    0:11  4    0:03  1   
+  3  Бойко Ілля  139  0:12:03   1:48  6    2:00  6    2:21  5    3:00  4    3:11  4    6:12  5    6:21  4    7:14  4    8:14  3    8:27  3    8:57  3    9:40  3    10:06  3    11:34  3    11:49  3    11:59  3    12:03  3   
+   1:48  6    0:12  4    0:21  1    0:39  3    0:11  1    3:01  6    0:09  2    0:53  1    1:00  1    0:13  6    0:30  7    0:43  6    0:26  5    1:28  7    0:15  1    0:10  2    0:04  3   
+  4  Опанасенко Нікіта  133  0:12:32   0:48  2    0:59  2    1:20  1    1:55  1    2:09  1    4:45  3    5:02  3    6:02  2    10:26  4    10:38  4    10:55  4    11:13  4    11:35  4    12:04  4    12:21  4    12:29  4    12:32  4   
+   0:48  2    0:11  1    0:21  1    0:35  1    0:14  2    2:36  5    0:17  3    1:00  2    4:24  7    0:12  5    0:17  4    0:18  5    0:22  2    0:29  2    0:17  3    0:08  1    0:03  1   
+  5  Дебелий Олексій  142  0:14:19   1:37  5    1:48  5    4:23  7    6:04  7    6:25  7    8:09  6    8:16  6    11:03  6    12:03  6    12:11  6    12:24  6    12:37  5    12:59  5    13:47  5    14:05  5    14:15  5    14:19  5   
+   1:37  5    0:11  1    2:35  7    1:41  7    0:21  7    1:44  2    0:07  1    2:47  7    1:00  1    0:08  2    0:13  2    0:13  2    0:22  2    0:48  4    0:18  4    0:10  2    0:04  3   
+  6  Батєнєв Богдан  138  0:15:50   1:12  3    1:32  4    2:00  4    3:17  5    3:34  5    5:48  4    6:26  5    9:08  5    11:24  5    11:32  5    11:49  5    13:51  6    14:18  6    15:12  6    15:32  6    15:46  6    15:50  6   
+   1:12  3    0:20  7    0:28  5    1:17  6    0:17  3    2:14  4    0:38  7    2:42  6    2:16  6    0:08  2    0:17  4    2:02  7    0:27  6    0:54  6    0:20  6    0:14  5    0:04  3   
+  7  Клименок Олександр  150  0:16:53   2:27  7    2:38  7    4:06  6    5:16  6    5:35  6    10:12  7    10:34  7    12:52  7    14:19  7    14:30  7    14:46  7    15:01  7    15:23  7    16:11  7    16:35  7    16:49  7    16:53  7   
+   2:27  7    0:11  1    1:28  6    1:10  5    0:19  5    4:37  7    0:22  6    2:18  5    1:27  4    0:11  4    0:16  3    0:15  4    0:22  2    0:48  4    0:24  7    0:14  5    0:04  3   
+    Дембіцький Євген  183   MP    5:30  8    6:13  8   &mdash;  &mdash;  &mdash;   9:19    10:11   &mdash;  &mdash;  &mdash;  &mdash;  &mdash;  &mdash;  &mdash;  &mdash;   18:12    18:17   
+   5:30  8    0:43  8            0:52  8                      0:05  7   
+ 
+ 
+ 
+ 
+ 
+  Ч16  22 КП &middot; 1.157 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (65)   КП-2 (67)   КП-3 (61)   КП-4 (34)   КП-5 (68)   КП-6 (38)   КП-7 (69)   КП-8 (40)   КП-9 (44)   КП-10 (42)   КП-11 (36)   КП-12 (39)   КП-13 (43)   КП-14 (49)   КП-15 (50)   КП-16 (52)   КП-17 (53)   КП-18 (58)   КП-19 (56)   КП-20 (59)   КП-21 (47)   КП-22 (100)   Фініш  
+ 
+ 
+  1  Томашевський Андрій  239  0:11:08   0:31  1    0:53  1    1:10  1    1:31  1    1:44  1    2:07  1    4:16  1    5:15  1    5:51  1    6:02  1    6:12  1    6:19  1    6:32  1    7:21  1    7:36  1    7:53  1    8:05  1    8:38  1    9:03  1    10:06  1    10:27  1    11:06  1    11:08  1   
+   0:31  1    0:22  3    0:17  1    0:21  3    0:13  3    0:23  4    2:09  7    0:59  1    0:36  4    0:11  5    0:10  1    0:07  2    0:13  1    0:49  1    0:15  6    0:17  1    0:12  1    0:33  1    0:25  1    1:03  5    0:21  2    0:39  5    0:02  1   
+  2  Королюк Данило  128  0:11:33   0:42  2    1:05  2    1:26  2    1:38  2    1:53  2    2:20  2    4:26  4    5:30  2    6:05  2    6:14  2    6:25  2    6:34  2    6:49  2    7:43  2    8:07  2    8:29  2    8:42  2    9:17  2    9:47  2    10:38  2    11:03  2    11:30  2    11:33  2   
+   0:42  2    0:23  4    0:21  5    0:12  1    0:15  6    0:27  6    2:06  6    1:04  3    0:35  2    0:09  1    0:11  4    0:09  4    0:15  4    0:54  2    0:24  8    0:22  5    0:13  4    0:35  2    0:30  3    0:51  1    0:25  5    0:27  2    0:03  3   
+  3  Замковий Владислав  219  0:11:36   1:13  6    1:33  6    1:50  6    2:07  4    2:19  4    2:41  4    4:43  6    5:45  4    6:20  3    6:30  3    6:42  3    6:48  3    7:02  3    8:06  3    8:17  4    8:40  4    8:52  4    9:27  4    9:53  3    10:46  3    11:08  3    11:33  3    11:36  3   
+   1:13  6    0:20  1    0:17  1    0:17  2    0:12  1    0:22  1    2:02  5    1:02  2    0:35  2    0:10  2    0:12  5    0:06  1    0:14  2    1:04  5    0:11  3    0:23  6    0:12  1    0:35  2    0:26  2    0:53  3    0:22  4    0:25  1    0:03  3   
+  4  Йоненко Тимофій  148  0:12:17   0:50  3    1:21  4    1:43  4    2:13  5    2:26  5    2:48  5    4:31  5    5:49  5    6:21  4    6:31  4    6:44  4    6:53  4    7:09  4    8:07  4    8:16  3    8:33  3    8:45  3    9:24  3    10:31  4    11:26  4    11:46  4    12:14  4    12:17  4   
+   0:50  3    0:31  6    0:22  6    0:30  5    0:13  3    0:22  1    1:43  4    1:18  5    0:32  1    0:10  2    0:13  6    0:09  4    0:16  5    0:58  3    0:09  1    0:17  1    0:12  1    0:39  4    1:07  7    0:55  4    0:20  1    0:28  3    0:03  3   
+  5  Жидков Іван  216  0:13:34   0:53  4    1:13  3    1:30  3    1:59  3    2:13  3    2:35  3    4:17  2    5:40  3    6:54  5    7:04  5    7:14  5    7:21  5    7:39  5    8:38  5    8:48  5    9:06  5    9:20  5    10:02  5    10:56  5    12:16  5    12:37  5    13:32  5    13:34  5   
+   0:53  4    0:20  1    0:17  1    0:29  4    0:14  5    0:22  1    1:42  3    1:23  6    1:14  7    0:10  2    0:10  1    0:07  2    0:18  6    0:59  4    0:10  2    0:18  3    0:14  6    0:42  5    0:54  5    1:20  8    0:21  2    0:55  7    0:02  1   
+  6  Соловйов Дмитро  112  0:15:00   0:56  5    1:29  5    1:49  5    2:19  6    2:31  6    2:58  6    4:21  3    6:49  6    7:26  6    7:37  6    7:47  6    7:59  6    8:13  6    9:24  6    9:41  6    10:02  6    10:16  6    11:07  6    12:40  6    13:50  6    14:21  6    14:57  6    15:00  6   
+   0:56  5    0:33  7    0:20  4    0:30  5    0:12  1    0:27  6    1:23  2    2:28  7    0:37  5    0:11  5    0:10  1    0:12  6    0:14  2    1:11  6    0:17  7    0:21  4    0:14  6    0:51  6    1:33  8    1:10  7    0:31  7    0:36  4    0:03  3   
+  7  Савонюк Олексій  107  0:16:10   2:47  8    3:16  8    3:39  8    4:19  7    4:37  7    5:03  7    6:04  7    7:20  7    8:21  7    8:41  7    9:01  7    9:18  7    9:47  7    11:08  7    11:21  7    11:53  7    12:06  7    13:05  7    13:51  7    15:00  7    15:27  7    16:07  7    16:10  7   
+   2:47  8    0:29  5    0:23  7    0:40  7    0:18  7    0:26  5    1:01  1    1:16  4    1:01  6    0:20  8    0:20  7    0:17  8    0:29  8    1:21  7    0:13  4    0:32  8    0:13  4    0:59  7    0:46  4    1:09  6    0:27  6    0:40  6    0:03  3   
+  8  Макаренко Владислав  177  0:25:31   2:06  7    2:53  7    3:24  7    4:27  8    4:50  8    5:20  8    10:09  8    13:51  8    16:00  8    16:15  8    16:36  8    16:49  8    17:09  8    19:09  8    19:23  8    19:50  8    20:09  8    21:20  8    22:21  8    23:13  8    24:06  8    25:27  8    25:31  8   
+   2:06  7    0:47  8    0:31  8    1:03  8    0:23  8    0:30  8    4:49  8    3:42  8    2:09  8    0:15  7    0:21  8    0:13  7    0:20  7    2:00  8    0:14  5    0:27  7    0:19  8    1:11  8    1:01  6    0:52  2    0:53  8    1:21  8    0:04  8   
+ 
+ 
+ 
+ 
+ 
+  Ч18  25 КП &middot; 1.481 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (49)   КП-2 (50)   КП-3 (34)   КП-4 (66)   КП-5 (51)   КП-6 (59)   КП-7 (45)   КП-8 (41)   КП-9 (35)   КП-10 (33)   КП-11 (36)   КП-12 (46)   КП-13 (58)   КП-14 (38)   КП-15 (68)   КП-16 (67)   КП-17 (63)   КП-18 (62)   КП-19 (44)   КП-20 (69)   КП-21 (57)   КП-22 (56)   КП-23 (55)   КП-24 (47)   КП-25 (100)   Фініш  
+ 
+ 
+  1  Саварин Артем  237  0:14:38   0:45  1    0:53  1    1:38  1    2:02  1    2:17  1    3:08  1    3:42  1    4:52  1    5:53  1    6:07  1    6:17  1    7:05  1    7:24  1    8:32  1    9:01  1    9:59  1    10:10  1    10:39  1    11:45  1    12:09  1    12:38  1    12:42  1    13:32  1    14:04  1    14:35  1    14:38  1   
+   0:45  1    0:08  1    0:45  1    0:24  1    0:15  2    0:51  1    0:34  1    1:10  2    1:01  2    0:14  4    0:10  1    0:48  1    0:19  1    1:08  4    0:29  3    0:58  1    0:11  1    0:29  1    1:06  1    0:24  1    0:29  1    0:04  1    0:50  1    0:32  2    0:31  1    0:03  1   
+  2  Придиба Ілля  235  0:20:09   0:56  2    1:17  2    2:44  2    3:22  2    3:38  2    4:31  2    5:18  2    7:03  2    8:00  2    8:11  2    8:22  2    9:20  2    10:27  2    10:51  2    11:17  2    13:03  2    13:15  2    13:53  2    15:20  2    16:41  2    17:27  2    17:34  2    19:04  2    19:34  2    20:06  2    20:09  2   
+   0:56  2    0:21  4    1:27  2    0:38  3    0:16  3    0:53  2    0:47  3    1:45  4    0:57  1    0:11  1    0:11  2    0:58  2    1:07  3    0:24  2    0:26  1    1:46  3    0:12  2    0:38  4    1:27  4    1:21  2    0:46  2    0:07  2    1:30  3    0:30  1    0:32  2    0:03  1   
+  3  Оболоник Тимофій  292  0:24:11   1:54  4    2:05  4    3:36  3    4:06  3    4:20  3    7:32  4    8:09  4    9:06  4    10:16  3    10:29  3    10:41  3    11:40  3    13:50  4    14:09  4    14:37  3    15:50  3    16:36  3    17:07  3    18:31  3    20:15  3    21:25  3    21:32  3    22:43  3    23:15  3    24:08  3    24:11  3   
+   1:54  4    0:11  2    1:31  3    0:30  2    0:14  1    3:12  4    0:37  2    0:57  1    1:10  3    0:13  3    0:12  3    0:59  3    2:10  4    0:19  1    0:28  2    1:13  2    0:46  4    0:31  2    1:24  3    1:44  3    1:10  4    0:07  2    1:11  2    0:32  2    0:53  4    0:03  1   
+  4  Тарас Андрій  254  0:26:59   1:14  3    1:31  3    4:12  4    4:52  4    5:28  4    6:38  3    7:37  3    8:50  3    10:39  4    10:50  4    11:16  4    12:33  4    13:21  3    13:55  3    14:53  4    17:43  4    17:57  4    18:31  4    19:54  4    21:47  4    22:44  4    22:51  4    25:31  4    26:18  4    26:55  4    26:59  4   
+   1:14  3    0:17  3    2:41  4    0:40  4    0:36  4    1:10  3    0:59  4    1:13  3    1:49  4    0:11  1    0:26  4    1:17  4    0:48  2    0:34  3    0:58  4    2:50  4    0:14  3    0:34  3    1:23  2    1:53  4    0:57  3    0:07  2    2:40  4    0:47  4    0:37  3    0:04  4   
+ 
+ 
+ 
+ 
+ 
+  Ч20  26 КП &middot; 1.275 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (58)   КП-2 (62)   КП-3 (64)   КП-4 (68)   КП-5 (38)   КП-6 (34)   КП-7 (60)   КП-8 (50)   КП-9 (48)   КП-10 (40)   КП-11 (35)   КП-12 (31)   КП-13 (71)   КП-14 (57)   КП-15 (56)   КП-16 (55)   КП-17 (51)   КП-18 (32)   КП-19 (54)   КП-20 (61)   КП-21 (65)   КП-22 (52)   КП-23 (53)   КП-24 (49)   КП-25 (44)   КП-26 (100)   Фініш  
+ 
+ 
+  1  Бадрак Олександр  137  0:12:41   0:22  1    0:41  1    0:48  1    1:18  1    1:41  1    2:03  1    3:07  1    3:18  1    3:26  1    4:56  1    5:51  1    5:59  1    6:39  1    7:21  1    7:25  1    8:09  1    8:52  1    9:01  1    9:26  1    10:20  1    10:26  1    11:15  1    11:28  1    11:45  1    12:12  1    12:38  1    12:41  1   
+   0:22  1    0:19  1    0:07  1    0:30  1    0:23  1    0:22  2    1:04  1    0:11  1    0:08  1    1:30  2    0:55  2    0:08  1    0:40  1    0:42  1    0:04  1    0:44  2    0:43  1    0:09  1    0:25  1    0:54  1    0:06  1    0:49  1    0:13  2    0:17  1    0:27  1    0:26  1    0:03  1   
+  2  Чашка Артем  195  0:15:08   0:22  1    1:00  2    1:07  2    1:57  2    2:24  2    2:43  2    3:48  2    4:10  2    4:18  2    5:22  2    6:15  2    6:27  2    7:38  2    8:28  2    8:33  2    9:15  2    9:59  2    10:14  2    10:44  2    11:42  2    11:51  2    13:12  2    13:24  2    13:52  2    14:24  2    15:04  2    15:08  2   
+   0:22  1    0:38  3    0:07  1    0:50  2    0:27  4    0:19  1    1:05  2    0:22  4    0:08  1    1:04  1    0:53  1    0:12  3    1:11  4    0:50  2    0:05  2    0:42  1    0:44  2    0:15  3    0:30  3    0:58  2    0:09  2    1:21  3    0:12  1    0:28  3    0:32  2    0:40  2    0:04  3   
+  3  Романченко Дмитро  155  0:21:51   0:31  3    3:02  4    3:14  4    4:12  4    4:37  4    5:00  4    6:54  4    7:07  4    7:18  4    8:58  3    10:09  3    10:18  3    11:05  3    12:26  3    12:32  3    13:45  3    14:52  3    15:04  3    15:35  3    16:40  3    18:51  3    19:59  3    20:14  3    20:34  3    21:06  3    21:48  3    21:51  3   
+   0:31  3    2:31  4    0:12  3    0:58  3    0:25  3    0:23  3    1:54  4    0:13  2    0:11  3    1:40  3    1:11  3    0:09  2    0:47  2    1:21  4    0:06  3    1:13  3    1:07  4    0:12  2    0:31  4    1:05  3    2:11  4    1:08  2    0:15  4    0:20  2    0:32  2    0:42  3    0:03  1   
+  4  Черевко Тарас  196  0:27:33   1:12  4    1:39  3    2:05  3    3:30  3    3:53  3    4:19  3    6:06  3    6:21  3    6:48  3    9:33  4    12:59  4    13:16  4    14:21  4    15:27  4    15:36  4    17:58  4    19:04  4    19:23  4    19:50  4    21:04  4    21:15  4    25:13  4    25:26  4    25:57  4    26:39  4    27:29  4    27:33  4   
+   1:12  4    0:27  2    0:26  4    1:25  4    0:23  1    0:26  4    1:47  3    0:15  3    0:27  4    2:45  4    3:26  4    0:17  4    1:05  3    1:06  3    0:09  4    2:22  4    1:06  3    0:19  4    0:27  2    1:14  4    0:11  3    3:58  4    0:13  2    0:31  4    0:42  4    0:50  4    0:04  3   
+ 
+ 
+ 
+ 
+ 
+  Ч21А  25 КП &middot; 1.481 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (49)   КП-2 (50)   КП-3 (34)   КП-4 (66)   КП-5 (51)   КП-6 (59)   КП-7 (45)   КП-8 (41)   КП-9 (35)   КП-10 (33)   КП-11 (36)   КП-12 (46)   КП-13 (58)   КП-14 (38)   КП-15 (68)   КП-16 (67)   КП-17 (63)   КП-18 (62)   КП-19 (44)   КП-20 (69)   КП-21 (57)   КП-22 (56)   КП-23 (55)   КП-24 (47)   КП-25 (100)   Фініш  
+ 
+ 
+  1  Левітін Олег  291  0:17:12   0:53  4    1:03  4    2:01  2    2:42  2    2:58  2    4:10  4    4:47  3    5:48  4    6:51  4    6:59  4    7:10  3    8:17  3    8:35  1    8:56  1    9:49  2    11:33  2    11:58  1    12:31  2    13:57  2    14:27  2    14:58  1    15:03  1    16:01  2    16:32  1    17:08  1    17:12  1   
+   0:53  4    0:10  3    0:58  2    0:41  6    0:16  1    1:12  5    0:37  2    1:01  3    1:03  3    0:08  1    0:11  1    1:07  3    0:18  1    0:21  3    0:53  8    1:44  7    0:25  5    0:33  4    1:26  6    0:30  2    0:31  3    0:05  1    0:58  5    0:31  2    0:36  3    0:04  5   
+  2  Томашевський Назар  240  0:17:18   0:40  1    0:50  1    1:39  1    2:07  1    2:25  1    3:21  1    4:04  1    5:14  1    6:22  1    6:36  1    6:47  1    7:41  1    8:54  2    9:15  2    9:44  1    11:02  1    12:00  2    12:29  1    13:48  1    14:19  1    15:03  2    15:10  2    16:03  3    16:45  3    17:15  2    17:18  2   
+   0:40  1    0:10  3    0:49  1    0:28  1    0:18  4    0:56  1    0:43  4    1:10  4    1:08  5    0:14  5    0:11  1    0:54  1    1:13  4    0:21  3    0:29  1    1:18  1    0:58  8    0:29  1    1:19  3    0:31  3    0:44  5    0:07  6    0:53  3    0:42  7    0:30  2    0:03  1   
+  3  Курганський Сергій  166  0:17:26   0:47  2    0:56  2    2:11  3    2:42  2    3:03  4    4:03  3    4:39  2    5:24  2    6:23  2    6:38  2    7:11  4    8:07  2    9:57  4    10:14  3    10:44  3    12:14  4    12:46  4    13:18  4    14:14  4    15:07  4    15:30  4    15:35  4    16:27  4    16:54  4    17:23  3    17:26  3   
+   0:47  2    0:09  1    1:15  4    0:31  3    0:21  5    1:00  3    0:36  1    0:45  1    0:59  1    0:15  7    0:33  8    0:56  2    1:50  6    0:17  1    0:30  2    1:30  5    0:32  6    0:32  3    0:56  1    0:53  6    0:23  1    0:05  1    0:52  2    0:27  1    0:29  1    0:03  1   
+  4  Пеприк Олег  232  0:17:43   1:04  6    1:13  6    2:16  4    2:44  4    3:00  3    4:02  2    4:52  4    5:44  3    6:46  3    6:55  3    7:09  2    8:41  4    9:53  3    10:20  4    10:50  4    12:09  3    12:21  3    12:51  3    14:11  3    14:38  3    15:10  3    15:15  3    15:59  1    16:39  2    17:40  4    17:43  4   
+   1:04  6    0:09  1    1:03  3    0:28  1    0:16  1    1:02  4    0:50  6    0:52  2    1:02  2    0:09  2    0:14  4    1:32  6    1:12  3    0:27  6    0:30  2    1:19  3    0:12  2    0:30  2    1:20  4    0:27  1    0:32  4    0:05  1    0:44  1    0:40  6    1:01  6    0:03  1   
+  5  Решетило Павло  167  0:21:22   0:54  5    1:09  5    2:37  5    3:17  5    3:33  5    5:38  6    6:20  6    8:21  6    9:32  5    9:45  5    10:02  5    11:26  5    12:25  5    12:45  5    13:15  5    14:36  5    14:51  5    15:29  5    16:40  5    18:11  5    18:38  5    18:43  5    20:04  5    20:39  5    21:18  5    21:22  5   
+   0:54  5    0:15  7    1:28  5    0:40  5    0:16  1    2:05  7    0:42  3    2:01  6    1:11  6    0:13  3    0:17  6    1:24  5    0:59  2    0:20  2    0:30  2    1:21  4    0:15  3    0:38  6    1:11  2    1:31  8    0:27  2    0:05  1    1:21  7    0:35  4    0:39  5    0:04  5   
+  6  Кучеренко Олександр  106  0:24:33   0:50  3    1:02  3    3:05  6    3:44  6    4:10  6    5:08  5    5:54  5    7:26  5    10:06  6    10:20  6    10:35  6    12:25  6    14:06  6    14:42  6    15:27  6    16:45  6    17:18  6    17:55  6    19:19  6    20:18  6    21:09  6    21:15  6    22:19  6    22:56  6    24:30  6    24:33  6   
+   0:50  3    0:12  5    2:03  6    0:39  4    0:26  6    0:58  2    0:46  5    1:32  5    2:40  8    0:14  5    0:15  5    1:50  8    1:41  5    0:36  7    0:45  6    1:18  1    0:33  7    0:37  5    1:24  5    0:59  7    0:51  7    0:06  5    1:04  6    0:37  5    1:34  8    0:03  1   
+  7  Якименко Юрій  171  0:25:31   1:13  7    1:26  7    4:45  7    5:31  7    6:01  7    8:00  7    8:52  7    10:53  7    11:57  7    12:10  7    12:23  7    13:36  7    15:54  7    16:19  7    17:03  7    18:45  7    18:55  7    19:37  7    21:28  7    22:16  7    23:07  7    23:23  7    24:16  7    24:49  7    25:27  7    25:31  7   
+   1:13  7    0:13  6    3:19  8    0:46  7    0:30  7    1:59  6    0:52  7    2:01  6    1:04  4    0:13  3    0:13  3    1:13  4    2:18  8    0:25  5    0:44  5    1:42  6    0:10  1    0:42  7    1:51  7    0:48  4    0:51  7    0:16  8    0:53  3    0:33  3    0:38  4    0:04  5   
+  8  Дурда Роман  4  0:38:22   5:02  8    5:26  8    7:42  8    9:04  8    9:39  8    13:37  8    14:54  8    18:37  8    20:56  8    21:13  8    21:30  8    23:19  8    25:16  8    25:59  8    26:49  8    29:12  8    29:32  8    30:29  8    32:54  8    33:42  8    34:29  8    34:40  8    36:23  8    37:14  8    38:15  8    38:22  8   
+   5:02  8    0:24  8    2:16  7    1:22  8    0:35  8    3:58  8    1:17  8    3:43  8    2:19  7    0:17  8    0:17  6    1:49  7    1:57  7    0:43  8    0:50  7    2:23  8    0:20  4    0:57  8    2:25  8    0:48  4    0:47  6    0:11  7    1:43  8    0:51  8    1:01  6    0:07  8   
+ 
+ 
+ 
+ 
+ 
+  Ч21Е  27 КП &middot; 1.529 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (40)   КП-2 (45)   КП-3 (71)   КП-4 (65)   КП-5 (67)   КП-6 (68)   КП-7 (38)   КП-8 (34)   КП-9 (50)   КП-10 (49)   КП-11 (53)   КП-12 (52)   КП-13 (59)   КП-14 (62)   КП-15 (51)   КП-16 (32)   КП-17 (66)   КП-18 (58)   КП-19 (31)   КП-20 (36)   КП-21 (39)   КП-22 (70)   КП-23 (57)   КП-24 (56)   КП-25 (55)   КП-26 (47)   КП-27 (100)   Фініш  
+ 
+ 
+  1  Іщенко Дмитро  206  0:13:44   0:39  1    1:21  1    1:42  1    2:30  2    2:52  2    3:40  2    4:03  2    4:22  2    5:30  2    5:40  2    6:21  2    6:34  2    7:04  2    7:36  2    8:12  2    8:25  2    8:33  2    8:58  2    10:22  3    10:30  3    10:36  3    11:21  3    12:06  3    12:11  2    12:47  2    13:14  2    13:41  2    13:44  2   
+   0:39  1    0:42  4    0:21  1    0:48  5    0:22  5    0:48  7    0:23  6    0:19  4    1:08  5    0:10  4    0:41  8    0:13  4    0:30  4    0:32  3    0:36  2    0:13  8    0:08  1    0:25  2    1:24  6    0:08  3    0:06  1    0:45  3    0:45  3    0:05  3    0:36  2    0:27  6    0:27  4    0:03  2   
+  2  Балась Максим  165  0:14:07   1:06  4    1:34  3    2:01  3    2:47  3    3:09  3    4:05  3    4:28  3    4:48  3    6:02  3    6:17  3    6:43  3    6:57  3    7:28  3    7:57  3    8:36  3    8:48  3    8:57  3    9:21  3    10:04  2    10:22  2    10:28  2    10:52  2    11:23  2    12:14  3    13:05  3    13:32  3    14:03  3    14:07  3   
+   1:06  4    0:28  1    0:27  7    0:46  3    0:22  5    0:56  10    0:23  6    0:20  5    1:14  6    0:15  8    0:26  1    0:14  7    0:31  6    0:29  2    0:39  3    0:12  3    0:09  3    0:24  1    0:43  1    0:18  11    0:06  1    0:24  1    0:31  1    0:51  11    0:51  5    0:27  6    0:31  9    0:04  8   
+  3  Кулаков Тимофій  225  0:16:03   1:06  4    1:55  5    2:18  5    3:29  4    3:51  5    4:25  4    4:46  4    5:06  4    6:13  4    6:26  4    6:59  4    7:11  4    7:48  4    8:30  4    9:41  4    9:53  4    10:03  4    10:29  4    11:45  4    11:53  4    12:01  4    12:52  4    13:45  4    13:49  4    15:04  4    15:31  4    16:00  4    16:03  4   
+   1:06  4    0:49  7    0:23  3    1:11  8    0:22  5    0:34  4    0:21  1    0:20  5    1:07  4    0:13  6    0:33  5    0:12  1    0:37  7    0:42  7    1:11  11    0:12  3    0:10  7    0:26  3    1:16  4    0:08  3    0:08  6    0:51  5    0:53  7    0:04  1    1:15  9    0:27  6    0:29  7    0:03  2   
+  4  Сафронов Євген  170  0:20:08   1:59  9    3:03  8    3:29  8    4:26  7    4:51  7    6:15  7    6:39  7    6:59  7    9:18  6    9:32  6    10:25  6    10:40  6    11:21  6    12:07  6    12:50  6    13:03  5    13:12  5    13:44  5    15:19  5    15:28  5    15:36  5    16:40  5    17:52  5    17:58  5    19:10  5    19:35  5    20:05  5    20:08  5   
+   1:59  9    1:04  9    0:26  6    0:57  7    0:25  9    1:24  11    0:24  8    0:20  5    2:19  8    0:14  7    0:53  10    0:15  10    0:41  8    0:46  9    0:43  5    0:13  8    0:09  3    0:32  6    1:35  7    0:09  6    0:08  6    1:04  11    1:12  10    0:06  7    1:12  7    0:25  3    0:30  8    0:03  2   
+  5  Дуднік Ілля  145  0:20:43   3:59  11    5:16  10    5:43  10    7:06  9    7:29  9    8:05  9    8:30  9    8:51  9    10:53  8    11:05  8    11:39  8    11:51  7    12:20  7    13:03  7    13:48  7    14:00  7    14:09  7    15:05  7    16:56  7    17:05  7    17:14  7    18:10  7    19:02  6    19:07  6    19:47  6    20:13  6    20:40  6    20:43  6   
+   3:59  11    1:17  10    0:27  7    1:23  9    0:23  8    0:36  5    0:25  9    0:21  9    2:02  7    0:12  5    0:34  6    0:12  1    0:29  1    0:43  8    0:45  6    0:12  3    0:09  3    0:56  8    1:51  9    0:09  6    0:09  9    0:56  9    0:52  5    0:05  3    0:40  3    0:26  4    0:27  4    0:03  2   
+  6  Ткаченко Кирило  135  0:21:05   1:05  3    1:47  4    2:08  4    9:26  10    9:45  10    10:11  10    10:32  10    10:50  10    11:51  9    11:59  9    12:46  9    12:58  9    13:27  9    13:59  9    14:59  9    15:11  9    15:20  9    16:23  8    17:40  8    17:48  8    17:56  8    18:40  8    19:32  8    19:37  8    20:12  7    20:38  7    21:03  7    21:05  7   
+   1:05  3    0:42  4    0:21  1    7:18  11    0:19  1    0:26  1    0:21  1    0:18  3    1:01  2    0:08  1    0:47  9    0:12  1    0:29  1    0:32  3    1:00  9    0:12  3    0:09  3    1:03  9    1:17  5    0:08  3    0:08  6    0:44  2    0:52  5    0:05  3    0:35  1    0:26  4    0:25  2    0:02  1   
+  7  Можаєв Ігор  275  0:22:10   1:46  8    2:21  7    2:48  7    3:43  6    4:25  6    5:12  6    5:40  6    6:05  6    8:59  5    9:26  5    10:00  5    10:13  5    11:07  5    12:03  5    12:48  5    13:05  6    13:16  6    13:52  6    16:15  6    16:24  6    16:34  6    17:27  6    19:15  7    19:22  7    20:45  8    21:21  8    22:06  8    22:10  8   
+   1:46  8    0:35  2    0:27  7    0:55  6    0:42  11    0:47  6    0:28  10    0:25  10    2:54  10    0:27  10    0:34  6    0:13  4    0:54  10    0:56  10    0:45  6    0:17  11    0:11  9    0:36  7    2:23  11    0:09  6    0:10  11    0:53  7    1:48  11    0:07  10    1:23  10    0:36  10    0:45  11    0:04  8   
+  8  Гроза Єгор  308  0:24:41   2:35  10    3:26  9    3:59  9    5:23  8    5:59  8    6:53  8    7:22  8    7:48  8    10:38  7    11:04  7    11:35  7    11:55  8    12:43  8    13:43  8    14:44  8    15:00  8    15:14  8    16:50  9    19:10  9    19:25  9    19:34  9    20:32  9    21:43  9    21:49  9    23:18  9    23:54  9    24:37  9    24:41  9   
+   2:35  10    0:51  8    0:33  10    1:24  10    0:36  10    0:54  9    0:29  11    0:26  11    2:50  9    0:26  9    0:31  4    0:20  11    0:48  9    1:00  11    1:01  10    0:16  10    0:14  11    1:36  11    2:20  10    0:15  10    0:09  9    0:58  10    1:11  9    0:06  7    1:29  11    0:36  10    0:43  10    0:04  8   
+    Булат Валерій  298   MP    1:33  7    2:18  6    2:43  6    3:29  4    3:50  4    4:41  5    5:02  5    5:22  5   &mdash;  &mdash;   7:30    7:44    8:44    9:21    10:06    10:18    10:29    10:57    12:34    12:43    12:50    13:44    14:32    14:38    15:51    16:20    16:46    16:49   
+   1:33  7    0:45  6    0:25  5    0:46  3    0:21  4    0:51  8    0:21  1    0:20  5          0:14  7    1:00  11    0:37  5    0:45  6    0:12  3    0:11  9    0:28  5    1:37  8    0:09  6    0:07  5    0:54  8    0:48  4    0:06  7    1:13  8    0:29  9    0:26  3    0:03  2   
+  П/К  Кислян Микита  122  0:11:57   0:48  2    1:26  2    1:49  2    2:27  1    2:46  1    3:16  1    3:37  1    3:54  1    4:36  1    4:44  1    5:11  1    5:24  1    5:53  1    6:19  1    6:53  1    7:04  1    7:12  1    7:38  1    8:46  1    8:53  1    8:59  1    9:44  1    10:23  1    10:27  1    11:08  1    11:30  1    11:53  1    11:57  1   
+   0:48  2    0:38  3    0:23  3    0:38  1    0:19  1    0:30  3    0:21  1    0:17  1    0:42  1    0:08  1    0:27  2    0:13  4    0:29  1    0:26  1    0:34  1    0:11  1    0:08  1    0:26  3    1:08  3    0:07  1    0:06  1    0:45  3    0:39  2    0:04  1    0:41  4    0:22  1    0:23  1    0:04  8   
+    Польський Тимофій  234   MP    1:08  6   &mdash;   2:14    2:53    3:12    3:39    4:00    4:17    5:18    5:26    5:54    6:08    6:38    7:17    7:58    8:09    8:19    9:26    10:32    10:39    10:45    11:37    12:30    12:35    13:34    13:58    14:26    14:29   
+   1:08  6        0:39  2    0:19  1    0:27  2    0:21  1    0:17  1    1:01  2    0:08  1    0:28  3    0:14  7    0:30  4    0:39  6    0:41  4    0:11  1    0:10  7    1:07  10    1:06  2    0:07  1    0:06  1    0:52  6    0:53  7    0:05  3    0:59  6    0:24  2    0:28  6    0:03  2   
+ 
+ 
+ 
+ 
+ 
+  Ч35  26 КП &middot; 1.275 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (58)   КП-2 (62)   КП-3 (64)   КП-4 (68)   КП-5 (38)   КП-6 (34)   КП-7 (60)   КП-8 (50)   КП-9 (48)   КП-10 (40)   КП-11 (35)   КП-12 (31)   КП-13 (71)   КП-14 (57)   КП-15 (56)   КП-16 (55)   КП-17 (51)   КП-18 (32)   КП-19 (54)   КП-20 (61)   КП-21 (65)   КП-22 (52)   КП-23 (53)   КП-24 (49)   КП-25 (44)   КП-26 (100)   Фініш  
+ 
+ 
+  1  Кравченко Іван  287  0:17:34   0:30  3    1:04  2    1:13  2    1:59  1    2:24  1    2:45  1    3:52  1    4:07  1    4:18  1    6:50  3    7:58  2    8:21  2    9:10  2    10:25  2    10:37  2    11:25  1    12:24  1    12:37  1    13:07  1    14:04  1    14:15  1    15:16  1    15:29  1    15:55  1    16:29  1    17:30  1    17:34  1   
+   0:30  3    0:34  4    0:09  2    0:46  4    0:25  2    0:21  1    1:07  1    0:15  1    0:11  8    2:32  4    1:08  2    0:23  8    0:49  1    1:15  6    0:12  8    0:48  2    0:59  3    0:13  2    0:30  1    0:57  2    0:11  2    1:01  1    0:13  1    0:26  6    0:34  2    1:01  3    0:04  5   
+  2  Петрочук Дмитро  296  0:18:44   0:36  5    1:30  6    1:41  6    2:23  5    2:46  5    3:07  4    4:16  3    4:33  3    4:41  3    6:38  2    8:50  3    9:01  3    10:04  3    11:02  3    11:09  3    12:04  2    13:06  2    13:18  2    13:50  2    14:49  2    15:02  2    16:13  2    16:29  2    16:53  2    17:30  2    18:41  2    18:44  2   
+   0:36  5    0:54  6    0:11  4    0:42  2    0:23  1    0:21  1    1:09  2    0:17  3    0:08  2    1:57  3    2:12  8    0:11  5    1:03  6    0:58  1    0:07  3    0:55  4    1:02  5    0:12  1    0:32  4    0:59  3    0:13  7    1:11  2    0:16  4    0:24  4    0:37  4    1:11  5    0:03  1   
+  3  Степанов Денис  115  0:18:50   0:29  2    0:54  1    1:04  1    1:59  1    2:29  3    2:56  3    4:07  2    4:26  2    4:33  2    5:38  1    7:08  1    7:20  1    9:09  1    10:18  1    10:25  1    12:12  3    13:09  3    13:23  3    14:00  3    15:01  3    15:12  3    16:24  3    16:43  3    17:14  3    18:05  3    18:44  3    18:50  3   
+   0:29  2    0:25  2    0:10  3    0:55  6    0:30  6    0:27  5    1:11  3    0:19  5    0:07  1    1:05  1    1:30  6    0:12  6    1:49  8    1:09  3    0:07  3    1:47  8    0:57  2    0:14  4    0:37  5    1:01  5    0:11  2    1:12  3    0:19  7    0:31  8    0:51  8    0:39  1    0:06  8   
+  4  Солошенко Віталій  302  0:21:29   0:46  7    1:08  3    1:19  4    2:11  4    2:41  4    3:08  5    4:50  4    5:05  4    5:14  4    8:36  5    9:47  5    9:55  4    10:56  4    12:04  4    12:11  4    13:38  4    14:58  5    15:11  5    15:41  5    16:40  5    16:52  5    19:11  6    19:25  6    19:47  6    20:25  6    21:26  4    21:29  4   
+   0:46  7    0:22  1    0:11  4    0:52  5    0:30  6    0:27  5    1:42  4    0:15  1    0:09  4    3:22  8    1:11  4    0:08  1    1:01  4    1:08  2    0:07  3    1:27  7    1:20  8    0:13  2    0:30  1    0:59  3    0:12  6    2:19  7    0:14  2    0:22  2    0:38  5    1:01  3    0:03  1   
+  5  Сахнік Анатолій  108  0:21:31   0:47  8    1:23  5    1:35  5    2:33  6    3:02  6    3:24  6    5:18  5    5:39  5    5:48  5    8:35  4    9:43  4    9:55  4    10:57  5    13:19  7    13:26  7    14:18  6    15:24  6    15:38  6    16:08  6    17:22  7    17:32  6    18:56  5    19:13  5    19:37  5    20:13  5    21:28  5    21:31  5   
+   0:47  8    0:36  5    0:12  7    0:58  7    0:29  4    0:22  3    1:54  6    0:21  6    0:09  4    2:47  6    1:08  2    0:12  6    1:02  5    2:22  8    0:07  3    0:52  3    1:06  7    0:14  4    0:30  1    1:14  7    0:10  1    1:24  4    0:17  5    0:24  4    0:36  3    1:15  6    0:03  1   
+  6  Мамчур Олександр  309  0:22:29   0:41  6    1:11  4    1:18  3    1:59  1    2:25  2    2:50  2    6:11  6    6:28  6    6:36  6    9:17  7    10:34  6    10:44  6    11:37  6    12:50  5    12:55  5    13:42  5    14:33  4    14:48  4    15:26  4    16:35  4    16:46  4    18:46  4    19:04  4    19:26  4    19:59  4    22:26  6    22:29  6   
+   0:41  6    0:30  3    0:07  1    0:41  1    0:26  3    0:25  4    3:21  8    0:17  3    0:08  2    2:41  5    1:17  5    0:10  3    0:53  2    1:13  5    0:05  1    0:47  1    0:51  1    0:15  6    0:38  6    1:09  6    0:11  2    2:00  6    0:18  6    0:22  2    0:33  1    2:27  8    0:03  1   
+  7  Костючок Анатолій  260  0:26:38   0:31  4    2:39  7    3:05  7    3:48  7    4:27  7    5:05  7    7:21  8    7:51  8    8:00  8    10:48  8    11:50  8    11:59  8    13:02  8    14:21  8    14:27  8    15:40  8    16:40  8    16:55  8    17:35  8    21:45  8    21:56  7    23:36  7    23:50  7    24:11  7    24:49  7    26:34  7    26:38  7   
+   0:31  4    2:08  7    0:26  8    0:43  3    0:39  8    0:38  8    2:16  7    0:30  8    0:09  4    2:48  7    1:02  1    0:09  2    1:03  6    1:19  7    0:06  2    1:13  6    1:00  4    0:15  6    0:40  7    4:10  8    0:11  2    1:40  5    0:14  2    0:21  1    0:38  5    1:45  7    0:04  5   
+    Гераськін Сергій  205   MP    0:28  1    2:56  8    3:07  8    4:17  8    4:46  8    5:13  8    7:03  7    7:25  7    7:35  7    9:09  6    10:55  7    11:05  7    12:04  7    13:13  6    13:20  6    14:22  7    15:26  7    15:44  7    16:26  7    17:21  6   &mdash;   18:18    18:37    19:05    19:45    20:29    20:33   
+   0:28  1    2:28  8    0:11  4    1:10  8    0:29  4    0:27  5    1:50  5    0:22  7    0:10  7    1:34  2    1:46  7    0:10  3    0:59  3    1:09  3    0:07  3    1:02  5    1:04  6    0:18  8    0:42  8    0:55  1        0:19  7    0:28  7    0:40  7    0:44  2    0:04  5   
+ 
+ 
+ 
+ 
+ 
+  Ч45  22 КП &middot; 1.157 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (65)   КП-2 (67)   КП-3 (61)   КП-4 (34)   КП-5 (68)   КП-6 (38)   КП-7 (69)   КП-8 (40)   КП-9 (44)   КП-10 (42)   КП-11 (36)   КП-12 (39)   КП-13 (43)   КП-14 (49)   КП-15 (50)   КП-16 (52)   КП-17 (53)   КП-18 (58)   КП-19 (56)   КП-20 (59)   КП-21 (47)   КП-22 (100)   Фініш  
+ 
+ 
+  1  Бондарев Сергій  307  0:19:09   0:51  1    1:23  1    3:24  1    3:34  1    3:50  1    4:18  1    8:11  1    9:57  1    10:41  1    10:57  1    11:18  1    11:27  1    11:45  1    12:51  1    13:03  1    13:26  1    13:41  1    14:57  1    16:54  1    17:58  1    18:28  1    19:05  1    19:09  1   
+   0:51  1    0:32  1    2:01  2    0:10  1    0:16  1    0:28  1    3:53  1    1:46  2    0:44  1    0:16  2    0:21  2    0:09  2    0:18  1    1:06  1    0:12  1    0:23  2    0:15  1    1:16  1    1:57  1    1:04  1    0:30  1    0:37  1    0:04  1   
+  2  Чимерис Георгій  265  0:25:01   2:09  2    2:41  2    3:57  2    4:22  2    4:38  2    5:12  2    9:53  2    11:13  2    13:07  2    13:20  2    13:37  2    13:45  2    14:04  2    16:04  2    16:17  2    16:38  2    16:54  2    18:23  2    21:17  2    23:31  2    24:14  2    24:57  2    25:01  2   
+   2:09  2    0:32  1    1:16  1    0:25  2    0:16  1    0:34  2    4:41  2    1:20  1    1:54  2    0:13  1    0:17  1    0:08  1    0:19  2    2:00  2    0:13  2    0:21  1    0:16  2    1:29  2    2:54  2    2:14  2    0:43  2    0:43  2    0:04  1   
+ 
+ 
+ 
+ 
+ 
+  Ч55  19 КП &middot; 1.192 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (55)   КП-4 (38)   КП-5 (54)   КП-6 (68)   КП-7 (40)   КП-8 (37)   КП-9 (31)   КП-10 (42)   КП-11 (69)   КП-12 (62)   КП-13 (65)   КП-14 (67)   КП-15 (49)   КП-16 (53)   КП-17 (59)   КП-18 (47)   КП-19 (100)   Фініш  
+ 
+ 
+  1  Кононов Михайло  126  0:12:51   0:33  1    0:40  1    1:41  1    2:28  1    2:49  1    3:04  1    4:19  1    5:48  1    5:58  1    6:20  1    6:47  1    7:55  1    8:21  1    8:55  1    10:07  1    10:44  1    11:44  1    12:13  1    12:47  1    12:51  1   
+   0:33  1    0:07  2    1:01  1    0:47  2    0:21  3    0:15  4    1:15  1    1:29  1    0:10  1    0:22  2    0:27  2    1:08  1    0:26  3    0:34  2    1:12  1    0:37  2    1:00  4    0:29  2    0:34  1    0:04  2   
+  2  Бубнов Олексій  202  0:17:38   1:01  4    1:06  3    2:21  2    3:20  2    3:40  2    3:50  2    5:12  2    7:47  3    8:02  3    8:27  3    9:40  3    11:36  2    11:54  2    12:27  2    14:43  2    15:22  2    16:10  2    16:47  2    17:34  2    17:38  2   
+   1:01  4    0:05  1    1:15  2    0:59  4    0:20  1    0:10  1    1:22  3    2:35  4    0:15  5    0:25  4    1:13  6    1:56  4    0:18  1    0:33  1    2:16  3    0:39  3    0:48  2    0:37  3    0:47  2    0:04  2   
+  3  Бабенко Ігор  276  0:22:36   0:52  3    1:02  2    2:42  3    3:44  4    4:20  4    4:38  4    6:59  4    9:49  4    10:00  4    10:25  4    10:50  4    12:34  3    12:53  3    13:48  3    18:35  3    19:26  3    20:14  3    20:52  3    22:31  3    22:36  3   
+   0:52  3    0:10  4    1:40  3    1:02  5    0:36  4    0:18  5    2:21  4    2:50  5    0:11  3    0:25  4    0:25  1    1:44  3    0:19  2    0:55  4    4:47  5    0:51  4    0:48  2    0:38  4    1:39  6    0:05  5   
+  4  Єгер Андрій  281  0:45:56   4:34  6    4:49  6    9:23  6    12:14  6    13:03  6    13:25  6    16:44  6    23:15  6    23:25  6    24:09  6    25:07  6    29:14  5    32:15  5    33:26  5    38:37  5    41:22  5    43:01  4    44:12  4    45:46  4    45:56  4   
+   4:34  6    0:15  5    4:34  6    2:51  6    0:49  5    0:22  6    3:19  6    6:31  6    0:10  1    0:44  6    0:58  5    4:07  5    3:01  5    1:11  5    5:11  6    2:45  6    1:39  5    1:11  5    1:34  5    0:10  6   
+    Мороз Олександр  253   MP    0:45  2    3:14  5    5:44  5    6:42  5    10:52  5    11:04  5    14:02  5    16:21  5    16:41  5    17:04  5    17:36  5    19:05  4    19:32  4    22:28  4    27:10  4    28:02  4   &mdash;   31:32    32:50    32:54   
+   0:45  2    2:29  6    2:30  5    0:58  3    4:10  6    0:12  2    2:58  5    2:19  3    0:20  6    0:23  3    0:32  4    1:29  2    0:27  4    2:56  6    4:42  4    0:52  5        1:18  4    0:04  2   
+    Нашивочніков Олексій  294   MP    1:08  5    1:16  4    3:01  4    3:39  3    3:59  3    4:11  3    5:30  3    7:34  2    7:46  2    8:03  2    8:31  2   &mdash;   9:37    10:12    12:05    12:41    13:28    13:55    14:56    14:59   
+   1:08  5    0:08  3    1:45  4    0:38  1    0:20  1    0:12  2    1:19  2    2:04  2    0:12  4    0:17  1    0:28  3        0:35  3    1:53  2    0:36  1    0:47  1    0:27  1    1:01  3    0:03  1   
+ 
+ 
+ 
+ 
+ 
+  Ч65  14 КП &middot; 0.721 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (65)   КП-4 (64)   КП-5 (34)   КП-6 (68)   КП-7 (54)   КП-8 (49)   КП-9 (48)   КП-10 (52)   КП-11 (44)   КП-12 (41)   КП-13 (70)   КП-14 (100)   Фініш  
+ 
+ 
+  1  Танцюра Валерій  996  0:12:15   1:03  1    1:10  1    2:00  1    2:25  1    3:03  1    3:22  1    3:37  1    5:41  1    6:02  1    6:31  1    7:43  1    11:14  1    11:44  1    12:11  1    12:15  1   
+   1:03  1    0:07  2    0:50  2    0:25  1    0:38  2    0:19  2    0:15  3    2:04  2    0:21  2    0:29  2    1:12  1    3:31  3    0:30  2    0:27  1    0:04  1   
+  2  Бобровський Олександр  197  0:13:17   2:05  3    2:12  3    3:01  2    3:27  2    4:04  2    4:24  2    4:37  2    6:35  2    6:59  2    7:33  2    8:47  2    12:16  2    12:45  2    13:12  2    13:17  2   
+   2:05  3    0:07  2    0:49  1    0:26  2    0:37  1    0:20  3    0:13  2    1:58  1    0:24  3    0:34  3    1:14  2    3:29  2    0:29  1    0:27  1    0:05  2   
+  3  Пивовар Олександр  297  0:20:28   1:46  2    1:51  2    3:18  3    4:07  3    6:06  3    6:24  3    6:36  3    11:52  3    12:02  3    12:28  3    16:26  3    18:08  3    19:44  3    20:23  3    20:28  3   
+   1:46  2    0:05  1    1:27  3    0:49  3    1:59  3    0:18  1    0:12  1    5:16  3    0:10  1    0:26  1    3:58  3    1:42  1    1:36  3    0:39  3    0:05  2   
+ 
+ 
+ 
+ 
+ 
+  Ч75  11 КП &middot; 0.663 км  
+ 
+ 
+ 
+  Місце  Прізвище, ім'я  Номер  Результат  КП-1 (57)   КП-2 (56)   КП-3 (64)   КП-4 (65)   КП-5 (61)   КП-6 (59)   КП-7 (60)   КП-8 (44)   КП-9 (41)   КП-10 (46)   КП-11 (100)   Фініш  
+ 
+ 
+  1  Зеленський Анатолій  204  0:19:15   1:43  1    1:54  1    3:48  1    4:23  1    7:04  1    11:36  1    12:37  1    14:58  1    18:07  1    18:36  1    19:10  1    19:15  1   
+   1:43  1    0:11  1    1:54  1    0:35  1    2:41  1    4:32  1    1:01  1    2:21  1    3:09  1    0:29  1    0:34  1    0:05  1   
+ 
+ 
+ 
+ 
+ Сформовано: 08.11.2026 16:35 
+ 
+    &times;    
+ 
+ 
+(function () {
+  var panel = document.getElementById('cp-detail');
+  var titleEl = document.getElementById('cp-title');
+  var bodyEl = document.getElementById('cp-body');
+  var picked = [];
+  if (!panel) return;
+
+  function label(name) { return panel.getAttribute('data-l-' + name) || ''; }
+
+  // The two cells of one control: the clicked one and its partner in the sibling row.
+  function block(cell) {
+    var row = cell.parentNode;
+    var isLeg = row.classList.contains('leg-row');
+    var mate = isLeg ? row.previousElementSibling : row.nextElementSibling;
+    var out = [cell];
+    if (mate && mate.classList.contains(isLeg ? 'runner' : 'leg-row')) {
+      var twin = mate.querySelector('td[data-c="' + cell.dataset.c + '"]');
+      if (twin) out.push(twin);
+    }
+    return out;
+  }
+
+  // The figures live on the cumulative (top) cell of the block.
+  function figures(cells) {
+    for (var i = 0; i < cells.length; i++)
+      if (cells[i].classList.contains('cp-cell')) return cells[i].dataset;
+    return cells[0].dataset;
+  }
+
+  function runnerName(cell) {
+    var row = cell.parentNode;
+    if (row.classList.contains('leg-row')) row = row.previousElementSibling || row;
+    var n = row.querySelector('td.name');
+    return n ? (n.firstChild ? n.firstChild.textContent : n.textContent).trim() : '';
+  }
+
+  function controlName(cell) {
+    var table = cell.closest('table');
+    var heads = table.tHead.rows[0].cells;
+    // The control columns are the trailing ones; the leading identity columns have no data-c counterpart.
+    var offset = heads.length - (table.tHead.rows[0].querySelectorAll('th.col-cp').length);
+    var th = heads[offset + Number(cell.dataset.c)];
+    return th ? th.textContent.replace(/\s+/g, ' ').trim() : '';
+  }
+
+  function line(key, value, lead) {
+    var row = document.createElement('div');
+    row.className = 'cp-line';
+    var k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = key;
+    var v = document.createElement('span');
+    v.className = lead ? 'v lead' : 'v';
+    v.textContent = value;
+    row.appendChild(k);
+    row.appendChild(v);
+    return row;
+  }
+
+  function section(title, time, place, gap) {
+    if (!time) return null;
+    var box = document.createElement('div');
+    box.className = 'cp-section';
+    var head = document.createElement('div');
+    head.className = 'cp-section-title';
+    head.textContent = title;
+    box.appendChild(head);
+    box.appendChild(line(label('time'), time, false));
+    if (place) box.appendChild(line(label('place'), place, place === '1'));
+    if (gap !== undefined) {
+      var isLead = gap === '0:00';
+      box.appendChild(line(label('gap'), isLead ? label('leader') : '+' + gap, isLead));
+    }
+    return box;
+  }
+
+  function unpick() {
+    for (var i = 0; i < picked.length; i++) picked[i].classList.remove('picked');
+    picked = [];
+  }
+
+  function open(cell) {
+    var cells = block(cell);
+    var d = figures(cells);
+    if (!d.t && !d.l) return;
+
+    unpick();
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].classList.add('picked');
+      picked.push(cells[i]);
+    }
+
+    var tpl = label('title');
+    var who = runnerName(cell), what = controlName(cell);
+    titleEl.textContent = tpl ? tpl.replace('{0}', who).replace('{1}', what) : (who + ' \u2014 ' + what);
+
+    bodyEl.textContent = '';
+    var parts = [section(label('total'), d.t, d.tp, d.tg), section(label('leg'), d.l, d.lp, d.lg)];
+    for (var j = 0; j < parts.length; j++) if (parts[j]) bodyEl.appendChild(parts[j]);
+
+    if (panel.open) panel.close();
+    if (panel.showModal) panel.showModal(); else panel.setAttribute('open', '');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var cell = t.closest('td.detail');
+    if (cell) { open(cell); return; }
+    // A click on the backdrop lands on the   itself (it fills the viewport), so it closes too.
+    if (t.closest('.cp-close') || t === panel) {
+      if (panel.close && panel.open) panel.close(); else panel.removeAttribute('open');
+    }
+  });
+
+  // Fires on Esc and on close() alike, so the block highlight always clears with the dialog.
+  panel.addEventListener('close', unpick);
+
+  // Lazy hover tooltip: built once per cell, then left on the element for the browser to reuse.
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var cell = t.closest('td.detail');
+    if (!cell || cell.title) return;
+    var d = figures(block(cell));
+    var lines = [];
+    if (d.tg && d.tg !== '0:00') lines.push(label('losstotal').replace('{0}', d.tg));
+    if (d.lg && d.lg !== '0:00') lines.push(label('lossleg').replace('{0}', d.lg));
+    // A space keeps the "already built" check true for a cell that legitimately has nothing to say.
+    cell.title = lines.length ? lines.join('\n') : ' ';
+  });
+
+  // ── Pinch to resize the text
+  // Two fingers change the ROOT FONT SIZE rather than the browser's page zoom. Every size in the CSS is
+  // in rem, so pinching out shrinks the whole table and fits more controls on screen, while the layout
+  // stays a layout: the sticky name column keeps working, the dialog stays a properly centred card, and
+  // the page never ends up wider than the screen. Browser zoom does none of that — it scales the pixels
+  // of a page that is already exactly one screen wide, so there is nothing to pull back to.
+  var ROOT = document.documentElement;
+  var MIN = 5, MAX = 30, BASE = 16;
+  var scale = BASE;
+  var startDist = 0, startScale = 0, pinching = false;
+
+  function apply(px) {
+    scale = Math.min(MAX, Math.max(MIN, px));
+    ROOT.style.fontSize = scale + 'px';
+  }
+
+  function distance(t) {
+    var dx = t[0].clientX - t[1].clientX;
+    var dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 2) return;
+    // Not inside the dialog: there the two-finger gesture is not ours to take.
+    var tg = e.target;
+    if (tg && tg.closest && tg.closest('#cp-detail')) return;
+    pinching = true;
+    startDist = distance(e.touches);
+    startScale = scale;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (!pinching || e.touches.length !== 2) return;
+    var d = distance(e.touches);
+    if (!startDist) return;
+    // Preventing the default stops the browser from also scrolling/zooming under the gesture.
+    if (e.cancelable) e.preventDefault();
+    apply(startScale * (d / startDist));
+  }, { passive: false });
+
+  function endPinch(e) {
+    if (pinching && (!e.touches || e.touches.length < 2)) pinching = false;
+  }
+  document.addEventListener('touchend', endPinch, { passive: true });
+  document.addEventListener('touchcancel', endPinch, { passive: true });
+
+  // Ctrl+wheel and the keyboard shortcuts do the same thing on a desktop, for consistency.
+  document.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    apply(scale * (e.deltaY < 0 ? 1.1 : 1 / 1.1));
+  }, { passive: false });
+
+  document.addEventListener('keydown', function (e) {
+    if (!e.ctrlKey && !e.metaKey) return;
+    if (e.key === '=' || e.key === '+') { e.preventDefault(); apply(scale * 1.1); }
+    else if (e.key === '-') { e.preventDefault(); apply(scale / 1.1); }
+    else if (e.key === '0') { e.preventDefault(); apply(BASE); }
+  });
+})(); 
+ 
+ 

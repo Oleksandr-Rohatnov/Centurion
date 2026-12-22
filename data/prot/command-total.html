@@ -1,0 +1,1936 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Командні результати змагання</title>
+    <style>
+        body { font: 16px/1.4 system-ui, sans-serif; margin: 2rem; color: #222; }
+        form { margin: 1rem 0 1.5rem; }
+        input, button { font: inherit; padding: .35rem .55rem; }
+        .table-wrap { overflow-x: auto; }
+        table { border-collapse: collapse; min-width: 650px; width: 100%; }
+        th, td { border: 1px solid #bbb; padding: .6rem .8rem; vertical-align: top; }
+        thead th { background: #f1f3f5; text-align: left; }
+        tbody tr:nth-child(even) { background: #fafafa; }
+        .number { text-align: right; min-width: 6rem; }
+        .race-date { display: block; color: #555; font-size: .85rem; }
+        tbody + tbody { border-top: 2px solid #777; }
+        .team-row { background: #edf3fb; }
+        .athlete-name { padding-left: 2rem; font-weight: normal; }
+        .no-result { color: #888; }
+        .error { color: #a00000; }
+    </style>
+</head>
+<body>
+    <h1>Командні результати змагання</h1>
+    <form method="get">
+        <label for="competition_id">competition_id:</label>
+        <input id="competition_id" name="competition_id" type="number" min="1" required
+               value="10">
+        <button type="submit">Показати</button>
+    </form>
+
+            <p>Змагання №10. У кожному забігу враховано не більше семи
+           спортсменів із найбільшою кількістю очок від кожної команди.</p>
+
+                    <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Команда / спортсмен</th>
+                                                            <th scope="col" class="number">
+                                    Коротка                                    <span class="race-date">1970-01-01</span>
+                                </th>
+                                                            <th scope="col" class="number">
+                                    Класична                                    <span class="race-date">1970-01-01</span>
+                                </th>
+                                                        <th scope="col" class="number">Сума</th>
+                        </tr>
+                    </thead>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Восход-1</th>
+                                                                    <td class="number">
+                                        <strong>212</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>215</strong>
+                                    </td>
+                                                                <td class="number"><strong>427</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">МИРОНЕНКО ОЛЕНА</th>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                        <td class="number">70</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАЛЕВСЬКА ДІАНА</th>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                        <td class="number">67</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ОТРЕШКО ІЛЛЯ</th>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                        <td class="number">62</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БАСЮК АНАСТАСІЯ</th>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                        <td class="number">60</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЖУКОВСЬКИЙ ВЛАДИСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                        <td class="number">60</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ШТЕЛЬМАХ ОЛЕКСІЙ</th>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">30</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ТРАЧУК РОСТИСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                        <td class="number">28</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАХАРЕВИЧ ТЕТЯНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">25</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ШИП НАДІЯ</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">25</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">О-ГАРД-1</th>
+                                                                    <td class="number">
+                                        <strong>200</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>197</strong>
+                                    </td>
+                                                                <td class="number"><strong>397</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СИНИЦЯ ЛЕВ</th>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                        <td class="number">67</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЯКОВЕНКО ІЛЛЯ</th>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                        <td class="number">65</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОЗЛОВА СОФІЯ</th>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">51</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛЯБЛІН ВІКТОР</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">50</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">НІКОЛАЄНКО ВЛАДИСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                        <td class="number">35</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БОРТНІК АНТОНІНА</th>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">35</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БОРТНИК АНТОНІНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                        <td class="number">30</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ІВАШИНА МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">23</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛІФЕРОВА АНАСТАСІЯ</th>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">21</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СВІДНІЦЬКА ЛЕСЯ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">20</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Радіофокс-1</th>
+                                                                    <td class="number">
+                                        <strong>201</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>194</strong>
+                                    </td>
+                                                                <td class="number"><strong>395</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГНАТЮК ОЛЕКСІЙ</th>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                        <td class="number">64</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КУЗЬМІК КАМІЛА</th>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                        <td class="number">58</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВІТЮК ЮРІЙ</th>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                        <td class="number">56</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БЕРЕЗОВСЬКИЙ СТАНІСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">55</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВОЙЦЕХІВСЬКИЙ БОГДАН</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">50</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БОГУСЛАВСЬКИЙ ОЛЕКСАНДР</th>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">32</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КІЧА МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                        <td class="number">28</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РЕПАЛОВ НАЗАР</th>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">26</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БУДАНЕВИЧ КАТЕРИНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                        <td class="number">26</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">м.Київ-1</th>
+                                                                    <td class="number">
+                                        <strong>200</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>189</strong>
+                                    </td>
+                                                                <td class="number"><strong>389</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">МАРЧУК ОЛЕКСАНДР</th>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                        <td class="number">70</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КУЛІНСЬКА ГАБРІЕЛА</th>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                        <td class="number">67</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДУДНІК СВІТЛАНА</th>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                        <td class="number">64</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ШТЕЛЬМАХ МАКСИМ</th>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                        <td class="number">50</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БОЙКО ІЛЛЯ</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">50</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЙОНЕНКО ТИМОФІЙ</th>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">26</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ТИМЧАКОВСЬКИЙ ОЛЕКСАНДР</th>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">24</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ШЕРЕНКОВСЬКА ОЛЕНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">УСЕНКО АНДРІЙ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                        <td class="number">16</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">ГрОТ - Гранів</th>
+                                                                    <td class="number">
+                                        <strong>170</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>171</strong>
+                                    </td>
+                                                                <td class="number"><strong>341</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РИСКАЛЬЧУК ДАРИНА</th>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                        <td class="number">60</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОРНІЛЕНКО МАКСИМ</th>
+                                                                            <td class="number">
+                                                                                            19                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                        <td class="number">54</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СІДЛЕЦЬКА ВІКТОРІЯ</th>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                        <td class="number">51</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ТКАЧУК АЛІНА</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">50</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РИСКАЛЬЧУК ЛІЛІЯ</th>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                        <td class="number">49</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СІДЛЕЦЬКА МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                        <td class="number">48</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДЕМЧЕНКО КАРІНА</th>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">18</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛІСОВИК ЛІЗА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            11                                                                                    </td>
+                                                                        <td class="number">11</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Самостійно</th>
+                                                                    <td class="number">
+                                        <strong>155</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>185</strong>
+                                    </td>
+                                                                <td class="number"><strong>340</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОМАРОВА ЗЛАТА</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">47</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПРИТУЛА МАКСИМ</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">45</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДЕНИС БІЛЕЦЬКИЙ</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">45</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">МЕДВЕДЬ ОЛЕКСІЙ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                        <td class="number">28</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДЕРЕЖЕНЕЦЬ СОФІЯ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                        <td class="number">28</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СОБОЛІВСЬКА ЄВА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                        <td class="number">28</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СОБОЛІВСЬКИЙ МАКАР</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                        <td class="number">26</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СТОРЧАК ВОЛОДИМИР</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">25</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАДЕРИЛОВА МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">25</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КУЗЬМЕНКО ІВАН</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">МАКАРЕНКО АЛІНА</th>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">21</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Крокус-1</th>
+                                                                    <td class="number">
+                                        <strong>163</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>157</strong>
+                                    </td>
+                                                                <td class="number"><strong>320</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗІНЬКО МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                        <td class="number">56</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЧОРНА УЛЯНА</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                        <td class="number">48</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">МАКОГОНЮК ОЛЕКСАНДРА</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                        <td class="number">46</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГРИБАНОВ МАКСИМ</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">45</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ХАЛАМЕНДИК ВЕРОНІКА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">42</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДЕМА НАТАЛІЯ</th>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">41</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДУДНИК СВЯТОСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КУЧЕР АННА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">20</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Гермес-2</th>
+                                                                    <td class="number">
+                                        <strong>147</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>157</strong>
+                                    </td>
+                                                                <td class="number"><strong>304</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗУЛІНА ДАР’Я</th>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                        <td class="number">54</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ШУЛЬГІНА ТЕТЯНА</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">47</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БЕРНАДА ЄГОР</th>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                        <td class="number">46</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГРЕЛЯ БОГДАН</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                        <td class="number">43</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВЕРНИГОР ДАРИНА</th>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">38</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗУЛІН ЯРОСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            17                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                        <td class="number">35</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КАЗНАХОВСЬКА ДІАНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛАТУША ДМИТРО</th>
+                                                                            <td class="number">
+                                                                                            19                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">19</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">О-ГАРД-2</th>
+                                                                    <td class="number">
+                                        <strong>144</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>144</strong>
+                                    </td>
+                                                                <td class="number"><strong>288</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЧЕБОТОК ЛЮБА</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">50</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БАРАНЕЦЬКА МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">47</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЯНЧЕНКО ІРИНА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">42</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РУСНАК МАКСИМ</th>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">41</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЖЕРМІЛЬ АНДРІЙ</th>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">38</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПОНОМАРЕНКО РОСТИСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            17                                                                                    </td>
+                                                                        <td class="number">38</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СИНИЦЯ ОЛЕНА</th>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                        <td class="number">32</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Кіровоградська-1</th>
+                                                                    <td class="number">
+                                        <strong>148</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>128</strong>
+                                    </td>
+                                                                <td class="number"><strong>276</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАРУБІН АРТЕМ</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">50</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ОСТАПЕНКО ТИМОФІЙ</th>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                        <td class="number">48</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СОБЧУК ТЕТЯНА</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">44</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАРУБІН СЕРГІЙ</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">44</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">САЛАМАХА НІНА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">40</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДУЛОВ НІКІТА</th>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                        <td class="number">28</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОЗИР БОГДАН</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">ХНУПС</th>
+                                                                    <td class="number">
+                                        <strong>143</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>128</strong>
+                                    </td>
+                                                                <td class="number"><strong>271</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛАТИШЕ АРТЕМ</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                        <td class="number">48</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СТОЯН ЛІЛІЯ</th>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                        <td class="number">46</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">МАРАЄВА ВАЛЕНТИНА</th>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                        <td class="number">45</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЄРЕМА ДМИТРО</th>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            17                                                                                    </td>
+                                                                        <td class="number">40</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РОЖОВЕЦЬКИЙ КИРИЛО</th>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            19                                                                                    </td>
+                                                                        <td class="number">35</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОВТОНЮК РОМАН</th>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                        <td class="number">30</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ТАНЦ ВЛАДИСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">14</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ІЛЛЄНКО ОЛЕКСАНДР</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                        <td class="number">13</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Кіровоградська-2</th>
+                                                                    <td class="number">
+                                        <strong>135</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>117</strong>
+                                    </td>
+                                                                <td class="number"><strong>252</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПОЛІТУН НАЗАР</th>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                        <td class="number">56</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГЕРУС ГАННА</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                        <td class="number">49</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КУЗЬМІН ІГОР</th>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">45</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГЕРУС АРТЕМ</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">42</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГОНЧАР НАТАЛІЯ</th>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                        <td class="number">27</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВІННИК МАРИНА</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОНДРАТЕНКО ОЛЕГ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            11                                                                                    </td>
+                                                                        <td class="number">11</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Радіофокс-2</th>
+                                                                    <td class="number">
+                                        <strong>97</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>95</strong>
+                                    </td>
+                                                                <td class="number"><strong>192</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БАСОВ МИХАЙЛО</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                        <td class="number">38</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БУТЕНКО МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            19                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                        <td class="number">32</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">МАРАКОВА СОФІЯ</th>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                        <td class="number">32</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОЛОДЯЖНИЙ ВАСИЛЬ</th>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                        <td class="number">31</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗЕЛЕНСЬКИЙ СЕРГІЙ</th>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">18</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СУББОТІН АРТЕМ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                        <td class="number">12</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГИЖКО МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            11                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">11</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РУРЕНКО АНДРІЙ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            11                                                                                    </td>
+                                                                        <td class="number">11</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГАВРИЛЯКО КИРИЛО</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            7                                                                                    </td>
+                                                                        <td class="number">7</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Крокус-2</th>
+                                                                    <td class="number">
+                                        <strong>76</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>94</strong>
+                                    </td>
+                                                                <td class="number"><strong>170</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОСТЕНКО МИХАЙЛО</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                        <td class="number">36</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВОВК ВЕРОНІКА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                        <td class="number">35</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КИВА БОГДАН</th>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                        <td class="number">26</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПШЕМИСЬКИЙ ОЛЕГ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ФЕДОРИШИНА ОЛЕКСАНДРА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                        <td class="number">13</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЧЕРКІС ОЛЕКСІЙ</th>
+                                                                            <td class="number">
+                                                                                            11                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">11</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">НАДЮК МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            10                                                                                    </td>
+                                                                        <td class="number">10</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОЛІСНИК ЄВГЕНІЯ</th>
+                                                                            <td class="number">
+                                                                                            9                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">9</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КИРНИЧНИЙ САВЕЛІЙ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            8                                                                                    </td>
+                                                                        <td class="number">8</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Гермес-1</th>
+                                                                    <td class="number">
+                                        <strong>104</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>58</strong>
+                                    </td>
+                                                                <td class="number"><strong>162</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЩУРЕНКО УЛЯНА</th>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                        <td class="number">34</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ТУРБАНІСТ ЗЛАТА</th>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            10                                                                                    </td>
+                                                                        <td class="number">25</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЄФІМОВА ІВАННА</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГОРЛОВ ВОЛОДИМИР</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">САС НІКОЛЬ</th>
+                                                                            <td class="number">
+                                                                                            8                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                        <td class="number">21</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КУЧЕР ОЛЬГА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            17                                                                                    </td>
+                                                                        <td class="number">17</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КАРПУНІН СТАС</th>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">15</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КРАВЧЕНКО МАКСИМ</th>
+                                                                            <td class="number">
+                                                                                            6                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">6</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Восход-2</th>
+                                                                    <td class="number">
+                                        <strong>91</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>54</strong>
+                                    </td>
+                                                                <td class="number"><strong>145</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЯКОВИШЕНКО ВЛАДИСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            28                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                        <td class="number">49</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВІЛЬЦАНЮК ВОЛОДИМИР</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                        <td class="number">38</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ОСАДЧА НАТАЛІЯ</th>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                        <td class="number">31</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ШЕВЕЛА АНДРІЙ</th>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">15</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДУШКО ОЛЕГ</th>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">12</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Rock</th>
+                                                                    <td class="number">
+                                        <strong>77</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>40</strong>
+                                    </td>
+                                                                <td class="number"><strong>117</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПОЛІЩУК ІВАН</th>
+                                                                            <td class="number">
+                                                                                            23                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                        <td class="number">49</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">КОНОНЕНКО ДМИТРІЙ</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">22</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПАВЛЮК ДАНІЇЛ</th>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            8                                                                                    </td>
+                                                                        <td class="number">20</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ШМИГЕЛЬСЬКА МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            6                                                                                    </td>
+                                                                        <td class="number">18</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВІТЮК ІГОР</th>
+                                                                            <td class="number">
+                                                                                            8                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">8</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Дніпропетровська КСО МАЙСТЕР</th>
+                                                                    <td class="number">
+                                        <strong>50</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>48</strong>
+                                    </td>
+                                                                <td class="number"><strong>98</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВОРОБЙОВА ПОЛІНА</th>
+                                                                            <td class="number">
+                                                                                            35                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            32                                                                                    </td>
+                                                                        <td class="number">67</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СЕЛЕЗЕНЬ ІРИНА</th>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                        <td class="number">31</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">ХНУПС-2</th>
+                                                                    <td class="number">
+                                        <strong>48</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>40</strong>
+                                    </td>
+                                                                <td class="number"><strong>88</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛАВРУК ДМИТРО</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            17                                                                                    </td>
+                                                                        <td class="number">39</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЧЕЧЕЛЬНИЦЬКИЙ МАКСИМ</th>
+                                                                            <td class="number">
+                                                                                            9                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                        <td class="number">23</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БУРЯЧОК АНАСТАСІЙ</th>
+                                                                            <td class="number">
+                                                                                            7                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            9                                                                                    </td>
+                                                                        <td class="number">16</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БОНДАРЕНКО АРТЕМ</th>
+                                                                            <td class="number">
+                                                                                            10                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">10</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">О-ГАРД-3</th>
+                                                                    <td class="number">
+                                        <strong>42</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>44</strong>
+                                    </td>
+                                                                <td class="number"><strong>86</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">СКУЛЯР МИКОЛА</th>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">44</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВИЧУБ МАРИНА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            22                                                                                    </td>
+                                                                        <td class="number">42</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Туманний Альбінос</th>
+                                                                    <td class="number">
+                                        <strong>36</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>37</strong>
+                                    </td>
+                                                                <td class="number"><strong>73</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ТАРАРІН АНДРІЙ</th>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            24                                                                                    </td>
+                                                                        <td class="number">48</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БАБЮК ВАЛЕНТИНА</th>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                        <td class="number">25</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Радіофокс-3</th>
+                                                                    <td class="number">
+                                        <strong>38</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>28</strong>
+                                    </td>
+                                                                <td class="number"><strong>66</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПЕТРОВСЬКА ВІКТОРІЯ</th>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                        <td class="number">32</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДУДУКАЛОВА АННА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">20</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГАЛЮК ГОРДІЙ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            9                                                                                    </td>
+                                                                        <td class="number">9</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РІЗНИЧЕНКО ДМИТРО</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            5                                                                                    </td>
+                                                                        <td class="number">5</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Oxygen</th>
+                                                                    <td class="number">
+                                        <strong>36</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>28</strong>
+                                    </td>
+                                                                <td class="number"><strong>64</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДЕБЕЛИЙ ОЛЕКСІЙ</th>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            16                                                                                    </td>
+                                                                        <td class="number">32</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ДУДНІК ТЕТЯНА</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                        <td class="number">32</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Вінницька  </th>
+                                                                    <td class="number">
+                                        <strong>33</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>29</strong>
+                                    </td>
+                                                                <td class="number"><strong>62</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БАСЮК ЮРІЙ</th>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            15                                                                                    </td>
+                                                                        <td class="number">30</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВРУБЛЕВСЬКИЙ ОЛЕКСАНДР</th>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">18</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЧОВГАН ОЛЕКСАНДР</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                        <td class="number">14</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Azimut-Ейс</th>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>55</strong>
+                                    </td>
+                                                                <td class="number"><strong>55</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БЕСКИЙ ВЛАДИСЛАВ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                        <td class="number">13</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛУКАШЕК КІРІЛ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            13                                                                                    </td>
+                                                                        <td class="number">13</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ФЕДОРИШЕНА ВЕРОНІКА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                        <td class="number">12</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ПЕЧЕНЮК ТАРАС</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            11                                                                                    </td>
+                                                                        <td class="number">11</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАКРЕВСЬКИЙ ДМИТРІЙ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            6                                                                                    </td>
+                                                                        <td class="number">6</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">м.Київ SEVER</th>
+                                                                    <td class="number">
+                                        <strong>26</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>25</strong>
+                                    </td>
+                                                                <td class="number"><strong>51</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ІВАНОВА НАТАЛІЯ</th>
+                                                                            <td class="number">
+                                                                                            26                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            25                                                                                    </td>
+                                                                        <td class="number">51</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup"></th>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>49</strong>
+                                    </td>
+                                                                <td class="number"><strong>49</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ВРУБЛЕВСЬКИЙ ОЛЕКСАНДР</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">20</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГАВРИЛЕНКО ОЛЕНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            18                                                                                    </td>
+                                                                        <td class="number">18</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЛЮЛЬКО ЯРИНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            11                                                                                    </td>
+                                                                        <td class="number">11</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">м.Київ Зелеста</th>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>30</strong>
+                                    </td>
+                                                                <td class="number"><strong>30</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">САВОНЮК ОЛЕКСІЙ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            30                                                                                    </td>
+                                                                        <td class="number">30</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">м.Київ O-club</th>
+                                                                    <td class="number">
+                                        <strong>14</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>12</strong>
+                                    </td>
+                                                                <td class="number"><strong>26</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ГЕРАСЬКІН СЕРГІЙ</th>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            12                                                                                    </td>
+                                                                        <td class="number">26</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Житомирська  </th>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>21</strong>
+                                    </td>
+                                                                <td class="number"><strong>21</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">БОНДАРЧУК МАРІЯ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            21                                                                                    </td>
+                                                                        <td class="number">21</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Харківська КСО Ветеран</th>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>20</strong>
+                                    </td>
+                                                                <td class="number"><strong>20</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ОТРЕШКО НАТАЛІЯ</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                        <td class="number">20</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Зелеста</th>
+                                                                    <td class="number">
+                                        <strong>20</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                <td class="number"><strong>20</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">САВОНЮК ОЛЕКСІЙ</th>
+                                                                            <td class="number">
+                                                                                            20                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">20</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Гермкс-3</th>
+                                                                    <td class="number">
+                                        <strong>14</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                <td class="number"><strong>14</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАВЕРТЕНА АНГЕЛИНА</th>
+                                                                            <td class="number">
+                                                                                            14                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                        <td class="number">14</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Гермес-3</th>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>13</strong>
+                                    </td>
+                                                                <td class="number"><strong>13</strong></td>
+                            </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">РИБАЛКА ТЕТЯНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            8                                                                                    </td>
+                                                                        <td class="number">8</td>
+                                </tr>
+                                                            <tr>
+                                    <th scope="row" class="athlete-name">ЗАВЕРТЕНА АНГЕЛІНА</th>
+                                                                            <td class="number">
+                                                                                            <span class="no-result">—</span>
+                                                                                    </td>
+                                                                            <td class="number">
+                                                                                            5                                                                                    </td>
+                                                                        <td class="number">5</td>
+                                </tr>
+                                                    </tbody>
+                                            <tbody>
+                            <tr class="team-row">
+                                <th scope="rowgroup">Дніпропетровська СК Наш клуб</th>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                    <td class="number">
+                                        <strong>0</strong>
+                                    </td>
+                                                                <td class="number"><strong>0</strong></td>
+                            </tr>
+                                                    </tbody>
+                                    </table>
+            </div>
+                        </body>
+</html>
