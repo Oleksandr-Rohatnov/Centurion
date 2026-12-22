@@ -41,12 +41,6 @@ def lossavg(a):
     L=[s['loss_pct'] for s in by[a] if s['loss_pct'] is not None]
     return round(sum(L)/len(L),1) if len(L)>=6 else None
 noms.append(('Найчистіше проходження (найменші втрати vs найкращі перегони, ≥6 стартів зі сплітами)',top(lossavg,rev=False,fmtv=lambda v:f'{v:.0f}% часу')))
-def improve(a):
-    L=sorted([s for s in fin(by[a]) if s['place_rel'] is not None],key=lambda s:s['day'])
-    if len(L)<8: return None
-    h=len(L)//2; f=sum(s['place_rel'] for s in L[:h])/h; l=sum(s['place_rel'] for s in L[h:])/(len(L)-h)
-    return round(f-l,2)
-noms.append(('Найбільший прогрес (відн. місце: 1-ша половина сезону → 2-га, ≥8 фінішів)',top(improve,fmtv=lambda v:f'+{v:.2f}')))
 def bigfield(a):
     W=[s for s in by[a] if s['place']==1]
     return max((s['group_finishers'] for s in W),default=None)

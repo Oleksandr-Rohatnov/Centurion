@@ -70,11 +70,6 @@ for a, ss in by.items():
     pw = [s['pct_of_winner'] for s in f if s['pct_of_winner'] and s['group_finishers'] >= 2]
     lp = [s['loss_pct'] for s in ss if s['loss_pct'] is not None and s['group_finishers'] >= 2]
     km = sum(s['length_km'] for s in f if s['length_km'] and s['in_km'])
-    srt = sorted([s for s in f if beaten(s) is not None], key=lambda s: s['day'])
-    prog = None
-    if len(srt) >= MIN_FIN:
-        h = len(srt) // 2
-        prog = (sum(beaten(s) for s in srt[h:]) / (len(srt) - h) - sum(beaten(s) for s in srt[:h]) / h) * 100
     M[a] = dict(
         starts=len(ss), events=len({s['event_id'] for s in ss}), finishes=len(f),
         gold=sum(s['place'] == 1 for s in f), silver=sum(s['place'] == 2 for s in f), bronze=sum(s['place'] == 3 for s in f),
@@ -85,7 +80,6 @@ for a, ss in by.items():
         beaten=100 * sum(b) / len(b) if b else None, nb=len(b),
         behind=sum(pw) / len(pw) - 100 if pw else None, npw=len(pw),
         loss=sum(lp) / len(lp) if len(lp) >= 6 else None,
-        prog=prog,
         longest=max([s['length_km'] for s in f if s['length_km'] and s['in_km']] or [0]) or None,
         biggest_win=max([s['group_finishers'] for s in f if s['place'] == 1] or [0]) or None,
         national=sum(1 for s in f if s['place'] and s['place'] <= 3 and is_nat(s)),
@@ -660,8 +654,7 @@ details.more summary{margin:6px 0 4px}
 .nmcell b{display:block;font-weight:650} .chip{display:inline-block;font-size:12.5px;color:var(--text-secondary);margin-top:1px} .chip.mute{opacity:.7}
 .mut{color:var(--text-secondary)} .md{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-weight:650} .md i{width:9px;height:9px;border-radius:50%;display:inline-block}
 .cb{display:flex;align-items:center;justify-content:flex-end;gap:7px} .mbar{width:54px;height:6px;border-radius:3px;background:var(--border);overflow:hidden} .mbar i{display:block;height:100%;background:var(--series-1);border-radius:3px}
-.cb span{min-width:34px} .up{color:#2f8a4a;font-weight:650} .dn{color:var(--text-secondary)}
-@media (prefers-color-scheme:dark){.up{color:#5fbf7a}}
+.cb span{min-width:34px}
 .recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:12px}
 .rec{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
 .ri{font-size:24px} .rt{color:var(--text-secondary);font-size:14px;margin-top:4px} .rv{font-size:26px;font-weight:750;line-height:1.2;margin:4px 0 2px;font-variant-numeric:tabular-nums}
