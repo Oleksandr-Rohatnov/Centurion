@@ -190,15 +190,15 @@ q = lambda a: M[a]['finishes'] >= MIN_FIN
 condf = f'Від {MIN_FIN} фінішів.'
 q2b = lambda a: M[a]['nb'] >= MIN_FIN; q2w = lambda a: M[a]['npw'] >= MIN_FIN
 cond2 = f'Від {MIN_FIN} фінішів у групах, де фінішувало хоча б двоє.'
-nom('Результати', '🥇', 'Переможець року', 'Найбільше перших місць.',
+nom('Результати', '🥇', 'Найбільше перемог', 'Найбільше перших місць.',
     rank(lambda a: M[a]['gold'], show=lambda a, v: f'{v}', note=lambda a: f"з них {M[a]['gold3']} у групах від 3 людей" if M[a]['gold3'] != M[a]['gold'] else ''))
-nom('Результати', '🏅', 'Медаліст року', 'Найбільше медалей (1–3 місця).',
+nom('Результати', '🏅', 'Найбільше медалей', 'Найбільше медалей (1–3 місця).',
     rank(lambda a: M[a]['medals'], show=lambda a, v: f'{v}', note=lambda a: f"🥇{M[a]['gold']} 🥈{M[a]['silver']} 🥉{M[a]['bronze']}"))
 nom('Результати', '💪', 'Медалі в конкурентних групах', 'Медалі лише в групах від 4 людей — там, де медаль треба виборювати.',
     rank(lambda a: M[a]['medals4'], show=lambda a, v: f'{v}', note=lambda a: f"🥇{M[a]['g4']} 🥈{M[a]['s4']} 🥉{M[a]['b4']} · усього медалей {M[a]['medals']}"))
 nom('Результати', '🏆', 'Медалі всеукраїнського рівня', 'Медалі на Чемпіонатах і Кубках України.',
     rank(lambda a: M[a]['national'], show=lambda a, v: f'{v}'))
-nom('Результати', '⚔️', 'Найсильніший суперник', 'Яку частку суперників у групі обганяє в середньому. 100% — завжди перший.',
+nom('Результати', '⚔️', 'Обгін суперників', 'Яку частку суперників у групі вдається обігнати в середньому. 100% — завжди перший.',
     rank(lambda a: M[a]['beaten'], flt=q2b, show=lambda a, v: f'{v:.0f}%'), cond2)
 nom('Результати', '⚡', 'Найближче до переможця', 'На скільки в середньому повільніше за переможця групи.',
     rank(lambda a: M[a]['behind'], rev=False, flt=q2w, show=lambda a, v: f'+{v:.0f}%'), cond2)
@@ -210,12 +210,12 @@ nom('Результати', '💨', 'Перемога з найбільшим в
     'Групи від 3 людей на фініші.')
 nom('Результати', '🪵', '«Дерев\'яні медалі»', 'Найбільше четвертих місць — до медалі забракло зовсім трохи.',
     rank(lambda a: M[a]['fourth'], note=lambda a: f"медалей: {M[a]['medals']}"))
-nom('Результати', '📈', 'Прогрес року', 'На скільки більше суперників обганяв у другій половині сезону, ніж у першій.',
+nom('Результати', '📈', 'Прогрес року', 'На скільки більше суперників вдалося обігнати в другій половині сезону, ніж у першій.',
     rank(lambda a: round(M[a]['prog'], 1) if M[a]['prog'] and M[a]['prog'] > 0 else None, show=lambda a, v: f'+{v:.0f} п.п.'), condf + ' Лише ті, хто покращився.')
 
-nom('Активність і витривалість', '🏃', 'Найактивніший', 'Найбільше стартів за рік.', rank(lambda a: M[a]['starts']))
-nom('Активність і витривалість', '🧭', 'Мандрівник', 'Найбільше різних змагань.', rank(lambda a: M[a]['events']))
-nom('Активність і витривалість', '🛣️', 'Марафонець', 'Найбільше кілометрів за рік (без залу).',
+nom('Активність і витривалість', '🏃', 'Найбільше стартів', 'Найбільше стартів за рік.', rank(lambda a: M[a]['starts']))
+nom('Активність і витривалість', '🧭', 'Найбільше змагань', 'Найбільше різних змагань.', rank(lambda a: M[a]['events']))
+nom('Активність і витривалість', '🛣️', 'Найбільше кілометрів', 'Найбільше кілометрів за рік (без залу).',
     rank(lambda a: round(M[a]['km'], 1), show=lambda a, v: f'{num(v, 1)} км'))
 nom('Активність і витривалість', '🚀', 'Найшвидший загальний темп', f'Середній темп на {PACE_BEST} найшвидших дистанціях, хв/км. Менше — швидше.',
     rank(lambda a: round(M[a]['pace5'], 3) if M[a]['pace5'] else None, rev=False, flt=lambda a: M[a]['npace'] >= PACE_MIN_FIN,
@@ -226,20 +226,20 @@ nom('Активність і витривалість', '🏁', 'Найкращ�
     rank(lambda a: round(bp(a), 3) if M[a]['best_pace'] else None, rev=False, show=lambda a, v: f'{pace(v)} хв/км',
          note=lambda a: (lambda s: f"{dmy(s['day'])} {s['group']} · {num(s['length_km'], 2)} км за {clock(s['sec'])} · {short_ev(s['event'])}")(M[a]['best_pace'])),
     'Без залу.')
-nom('Активність і витривалість', '⏱️', 'Найвитриваліший', 'Найбільше часу на дистанціях за рік.',
+nom('Активність і витривалість', '⏱️', 'Найбільше часу на дистанціях', 'Найбільше часу на дистанціях за рік.',
     rank(lambda a: M[a]['secs'], show=lambda a, v: hms(v)))
 nom('Активність і витривалість', '📍', 'Найбільше КП', 'Найбільше КП за рік.',
     rank(lambda a: M[a]['kp_total'], show=lambda a, v: f'{v} КП', note=lambda a: f"{M[a]['finishes']} {plural(M[a]['finishes'], 'фініш', 'фініші', 'фінішів')}"))
 nom('Активність і витривалість', '📏', 'Найдовша дистанція', 'Найдовша пройдена дистанція.',
     rank(lambda a: M[a]['longest'], show=lambda a, v: f'{num(v, 2)} км'))
-nom('Активність і витривалість', '✅', 'Надійність', 'Частка стартів із зарахованим результатом. При рівності вище той, хто більше стартував.',
+nom('Активність і витривалість', '✅', 'Надійність', 'Частка стартів із зарахованим результатом. При рівності вище — у кого більше стартів.',
     rank(lambda a: round(M[a]['finish_rate'], 1) * 1000 + M[a]['starts'], flt=lambda a: M[a]['starts'] >= MIN_FIN,
          show=lambda a, v: f"{M[a]['finish_rate']:.0f}%", note=lambda a: f"{M[a]['finishes']} з {M[a]['starts']} стартів"),
     f'Від {MIN_FIN} стартів.')
 
-nom('Перегони (спліти)', '🎯', 'Король перегонів', 'Найбільше перегонів (відрізків між КП), пройдених найшвидше в групі.',
+nom('Перегони (спліти)', '🎯', 'Найбільше виграних перегонів', 'Найбільше перегонів (відрізків між КП), пройдених найшвидше в групі.',
     rank(lambda a: M[a]['legs_won'], note=lambda a: f"з {M[a]['legs2']}"), 'Групи від 2 людей на фініші.')
-nom('Перегони (спліти)', '💯', 'Частка виграних перегонів', 'Яку частку своїх перегонів виграв.',
+nom('Перегони (спліти)', '💯', 'Частка виграних перегонів', 'Частка виграних перегонів серед усіх своїх.',
     rank(lambda a: M[a]['legs_share'], show=lambda a, v: f'{v:.0f}%', note=lambda a: f"{M[a]['legs_won']} з {M[a]['legs2']}"), f'Від {MIN_LEGS} перегонів (≈4 дистанції зі сплітами), групи від 2 людей.')
 nom('Перегони (спліти)', '🥉', 'Завжди серед кращих', 'Частка перегонів у трійці найшвидших.',
     rank(lambda a: M[a]['legs_top3_share'], show=lambda a, v: f'{v:.0f}%', note=lambda a: f"{M[a]['legs_top3']} з {M[a]['legs3']}"), f'Від {MIN_LEGS} перегонів (≈4 дистанції зі сплітами), групи від 3 людей.')
@@ -248,9 +248,9 @@ nom('Перегони (спліти)', '🔥', 'Найкраща гонка', '�
          note=lambda a: f"{best_race[a][1]} з {best_race[a][2]} · {dmy(best_race[a][4])} {best_race[a][5]} · {short_ev(EVN[best_race[a][3]])}"))
 nom('Перегони (спліти)', '🔗', 'Найдовша серія', 'Найбільше перегонів, виграних поспіль.',
     rank(lambda a: streak[a][0] if a in streak else None, note=lambda a: f"{dmy(streak[a][2])} {streak[a][3]} · {short_ev(EVN[streak[a][1]])}"), 'Групи від 2 людей на фініші.')
-nom('Перегони (спліти)', '🧠', 'Найточніший', 'Найменше часу втрачено на помилках порівняно з найшвидшими на кожному перегоні.',
+nom('Перегони (спліти)', '🧠', 'Найточніша навігація', 'Найменше часу втрачено на помилках порівняно з найшвидшими на кожному перегоні.',
     rank(lambda a: round(M[a]['loss'], 1) if M[a]['loss'] is not None else None, rev=False, show=lambda a, v: f'{v:.0f}% часу'), 'Від 6 дистанцій зі сплітами, групи від 2 людей.')
-nom('Перегони (спліти)', '🚦', 'Швидкий старт', 'Скільки разів найшвидше дійшов від старту до першого КП.',
+nom('Перегони (спліти)', '🚦', 'Швидкий старт', 'Скільки разів відрізок від старту до першого КП пройдено найшвидше в групі.',
     rank(lambda a: fast_start[a] or None, note=lambda a: f"з {fs_races[a]} дистанцій"), 'Групи від 2 людей на фініші.')
 nom('Перегони (спліти)', '🏎️', 'Сильний фініш', 'Найбільше місць, відіграних у другій половині дистанції.',
     rank(lambda a: comeback[a][0] if a in comeback else None, show=lambda a, v: f'+{v} {plural(v, "місце", "місця", "місць")}',
@@ -382,9 +382,9 @@ st = max(F, key=lambda x: x['sec'])
 REC.append(rec_card('⏳', 'Найдовше на дистанції', hms(st['sec']), e(st['athlete']) + agespan(st['athlete']), f"{dmy(st['day'])} {st['group']} · {short_ev(st['event'])}"))
 medal_st = [x for x in F if x['place'] and x['place'] <= 3 and ATH[x['athlete']]['birth_year']]
 st = max(medal_st, key=lambda x: (ATH[x['athlete']]['birth_year'], x['day']))
-REC.append(rec_card('🐣', 'Наймолодший призер', f"{agetxt(st['athlete'])}", e(st['athlete']), f"{st['place']}-е місце · {dmy(st['day'])} {st['group']} · {short_ev(st['event'])}"))
+REC.append(rec_card('🐣', 'Наймолодший вік на п\'єдесталі', f"{agetxt(st['athlete'])}", e(st['athlete']), f"{st['place']}-е місце · {dmy(st['day'])} {st['group']} · {short_ev(st['event'])}"))
 st = min(medal_st, key=lambda x: (ATH[x['athlete']]['birth_year'], x['day']))
-REC.append(rec_card('🦉', 'Найдосвідченіший призер', f"{agetxt(st['athlete'])}", e(st['athlete']), f"{st['place']}-е місце · {dmy(st['day'])} {st['group']} · {short_ev(st['event'])}"))
+REC.append(rec_card('🦉', 'Найстарший вік на п\'єдесталі', f"{agetxt(st['athlete'])}", e(st['athlete']), f"{st['place']}-е місце · {dmy(st['day'])} {st['group']} · {short_ev(st['event'])}"))
 records_html = '<div class="recs">' + ''.join(REC) + '</div>'
 
 # ---------- спортсмен року до 20 (лише для адміністраторів) ----------
@@ -396,8 +396,8 @@ MVP_W = dict(beaten_w=.25, pace_adj=.25, close=.15, act=.15, comp=.10, medal=.05
 BEST_N = 10          # темп — по 10 кращих дистанціях (відносно еталону)
 ACT_SHARE = .90      # повний бал активності — від 90% днів змагань клубу (рішення користувача 22.12.2026)
 NAT_SHARE = .75      # повний бал «Рівня змагань» — від 75% днів ЧУ/КУ клубу
-MVP_L = dict(beaten_w='Обганяв суперників', pace_adj='Швидкість', comp='Рівень змагань',
-             medal='Медалі', close='Відставання від переможця', legs='Перегони', act='Активність')
+MVP_L = dict(beaten_w='Обгін суперників', pace_adj='Швидкість', comp='Рівень змагань',
+             medal='Призові місця', close='Відставання від переможця', legs='Перегони', act='Активність')
 NCG = re.compile(r'OPEN|ПК', re.I)          # відкриті групи — у рейтингу не рахуються взагалі
 SCHOOL = re.compile(r'Шкільн|ШКІЛЬН|ПЛІЧ-О-ПЛІЧ', re.I)   # шкільні змагання (групи там — класи, напр. Ч56 = 5–6 клас)
 def _solve(A, bb):
@@ -444,7 +444,7 @@ def _medals(a):
     return [x for x in _fa(a) if x['place'] and x['place'] <= 3 and x['group_finishers'] > x['place']]
 def _med(a):
     return sum((4 - x['place']) * math.log2(x['group_finishers']) * (2 if is_nat(x) else 1) for x in _medals(a))
-LVL_K = {3: 1.5, 2: 1.0, 1: 0.5}   # множник сили суперників у «Випереджав»: ЧУ/КУ, інші, шкільні
+LVL_K = {3: 1.5, 2: 1.0, 1: 0.5}   # множник сили суперників у «Випереджає»: ЧУ/КУ, інші, шкільні
 def _days(a): return len({(x['event'], x['day']) for x in _st(a)})
 def _lvl(x): return 3 if is_nat(x) else 1 if SCHOOL.search(x['event']) else 2
 def _comp(a):
@@ -512,12 +512,12 @@ def rating_html(key, title, who_txt, cands):
     def pop_html(i, a):
         tot = sum(MVP_W[k] for k in MVP_W if pc[k][a] is not None)
         lv, ln = _legs(a)
-        txt = dict(beaten_w=f'у середньому випереджав {raw[a]["beaten_w"]:.0f}% суперників',
+        txt = dict(beaten_w=f'у середньому випереджає {raw[a]["beaten_w"]:.0f}% суперників',
                    pace_adj=f'{len(best_pk(a))} найкращих дистанцій: {pace(r_pace_best(a))} хв/км · {100 / r_ref(a):.0f}% від рівня призерів ЧУ',
                    comp=f'{_natd(a)} з {NAT_DAYS} днів ЧУ/КУ · повний бал від {NAT_FULL}',
-                   medal=f'медалі {md(a)} (з/с/б) · {_med(a):.0f} медальних очок · повний бал від {MED_FULL}',
+                   medal=f'1-ше/2-ге/3-тє місця: {md(a)} · {_med(a):.0f} очок · повний бал від {MED_FULL}',
                    close='немає даних' if raw[a]['close'] is None else f'переможець у середньому витрачав {raw[a]["close"]:.0f}% вашого часу (+{_close(a):.0f}%)',
-                   legs=f'мало перегонів зі сплітами ({ln} з {MIN_LEGS} потрібних)' if lv is None else f'на перегонах випереджав {lv:.0f}% суперників · {ln} перегонів',
+                   legs=f'мало перегонів зі сплітами ({ln} з {MIN_LEGS} потрібних)' if lv is None else f'на перегонах випереджає {lv:.0f}% суперників · {ln} перегонів',
                    act=f'{_days(a)} з {CLUB_DAYS} днів змагань клубу ({100 * _days(a) / CLUB_DAYS:.0f}%) · повний бал від {ACT_DAYS}')
         bars = ''
         for k in MVP_W:
@@ -541,15 +541,15 @@ def rating_html(key, title, who_txt, cands):
         f'<p class="sub"><b>Хто в рейтингу:</b> {who_txt.lower()}, які мають щонайменше {MIN_FIN} фінішів за рік ({len(cands)} спортсменів). '
         'Відкриті групи (OPEN, ПК) не враховуються.</p>'
         '<ol class="howto">'
-        f'<li><b>Обганяв суперників — {W_("beaten_w")}.</b> Яку частку суперників у групі спортсмен у середньому випереджає. '
+        f'<li><b>Обгін суперників — {W_("beaten_w")}.</b> Яку частку суперників у групі вдається випередити в середньому. '
         'Перемога над суперниками на ЧУ/КУ важить більше, на шкільних змаганнях — менше.</li>'
         f'<li><b>Швидкість — {W_("pace_adj")}.</b> Темп на {BEST_N} найкращих дистанціях порівняно з першою трійкою Чемпіонатів України 2025–2026 у тій самій групі (без гірських етапів; у ветеранів старша група завжди повільніша за молодшу). '
         '100% — бігає на рівні призерів ЧУ.</li>'
         f'<li><b>Відставання від переможця — {W_("close")}.</b> Яку частку вашого часу в середньому витрачав переможець групи: 100% — перемога, 50% — удвічі повільніше.</li>'
-        f'<li><b>Активність — {W_("act")}.</b> У скількох днях змагань клубу брав участь. Повний бал — від {ACT_DAYS} з {CLUB_DAYS} днів ({ACT_SHARE * 100:.0f}%).</li>'
-        f'<li><b>Рівень змагань — {W_("comp")}.</b> У скількох днях Чемпіонатів і Кубків України виступав. Повний бал — від {NAT_FULL} з {NAT_DAYS} днів ({NAT_SHARE * 100:.0f}%).</li>'
-        f'<li><b>Медалі — {W_("medal")}.</b> Золото — 3 очки, срібло — 2, бронза — 1; у великій групі більше, на ЧУ/КУ — удвічі. Повний бал — від {MED_FULL} очок.</li>'
-        f'<li><b>Перегони — {W_("legs")}.</b> Яку частку суперників спортсмен у середньому випереджає на окремих відрізках між контрольними пунктами.</li></ol>'
+        f'<li><b>Активність — {W_("act")}.</b> У скількох днях змагань клубу був старт. Повний бал — від {ACT_DAYS} з {CLUB_DAYS} днів ({ACT_SHARE * 100:.0f}%).</li>'
+        f'<li><b>Рівень змагань — {W_("comp")}.</b> У скількох днях Чемпіонатів і Кубків України був старт. Повний бал — від {NAT_FULL} з {NAT_DAYS} днів ({NAT_SHARE * 100:.0f}%).</li>'
+        f'<li><b>Призові місця — {W_("medal")}.</b> 1-ше місце — 3 очки, 2-ге — 2, 3-тє — 1; у великій групі більше, на ЧУ/КУ — удвічі. Повний бал — від {MED_FULL} очок.</li>'
+        f'<li><b>Перегони — {W_("legs")}.</b> Яку частку суперників вдається випередити в середньому на окремих відрізках між контрольними пунктами.</li></ol>'
         '<p class="sub"><b>Як рахується бал.</b> Кожен пункт має власну шкалу від 0 до 100 і не залежить від інших спортсменів — тому бал однаковий у будь-якому рейтингу. '
         'За пункт можна набрати стільки балів, скільки його вага (за обгін суперників — до 25). Бали додаються — виходить загальний бал зі 100. '
         'Якщо для пункту немає даних, його вага переходить до інших.</p>'
@@ -570,8 +570,8 @@ cand_u20 = [a for a in pool_u20 if len(_fa(a)) >= MIN_FIN]
 no_year = sum(1 for a in M if not M[a]['year'] and len(_fa(a)) >= MIN_FIN)
 def mvp_html():
     note = f'<p class="sub">Без року народження в протоколах — {no_year} спортсменів з ≥{MIN_FIN} фінішами: без віку їх не можна віднести до вікового рейтингу, тому вони в рейтинг не потрапили.</p>' if no_year else ''
-    return (rating_html('mvp-all', 'Найкращий спортсмен', 'Усі спортсмени клубу', cand_all)
-            + rating_html('mvp-u20', 'Найкращий спортсмен до 20 років', 'Спортсмени клубу віком до 20 років', cand_u20) + note)
+    return (rating_html('mvp-all', 'Загальний рейтинг', 'Усі спортсмени клубу', cand_all)
+            + rating_html('mvp-u20', 'Рейтинг до 20 років', 'Спортсмени клубу віком до 20 років', cand_u20) + note)
 
 # ---------- HTML ----------
 LOGO = 'data/out/logo_hero.webp'
@@ -763,13 +763,13 @@ def cat_block(c):
     return (f'<details class="catsec" open><summary>{head}<span class="chev" aria-hidden="true"></span></summary><div class="two">'
             + medal_panel('Найбільше медалей', '1–3 місця за рік',[(a, M[a]['gold'], M[a]['silver'], M[a]['bronze']) for a in med])
             + medal_panel('Медалі в групах від 4 людей', 'Там, де медаль треба виборювати', [(a, M[a]['g4'], M[a]['s4'], M[a]['b4']) for a in med4])
-            + bar_panel('Випереджав суперників', 'Яку частку суперників обганяє в середньому · від 5 фінішів',
-                        [(a, round(M[a]['beaten']), M[a]['finishes']) for a in bt], lambda v: f'{v}%', ['Спортсмен', 'Випереджав', 'Фінішів'])
+            + bar_panel('Обгін суперників', 'Яку частку суперників обганяє в середньому · від 5 фінішів',
+                        [(a, round(M[a]['beaten']), M[a]['finishes']) for a in bt], lambda v: f'{v}%', ['Ім\'я', 'Випереджає', 'Фінішів'])
             + bar_panel('Найближче до переможця', 'Відставання від переможця в середньому · від 5 фінішів',
-                        [(a, round(M[a]['behind']), M[a]['finishes']) for a in bh], lambda v: f'+{v}%', ['Спортсмен', 'Повільніше', 'Фінішів'])
-            + bar_panel('Найактивніші', 'Кількість стартів за рік', [(a, M[a]['starts'], M[a]['events']) for a in act], str, ['Спортсмен', 'Стартів', 'Змагань'])
-            + bar_panel('Найбільше кілометрів', 'За рік, без залу', [(a, round(M[a]['km'], 1)) for a in km], lambda v: f'{num(v, 1)} км', ['Спортсмен', 'Км'])
-            + bar_panel('Виграні перегони', 'Перегони, пройдені найшвидше в групі', [(a, M[a]['legs_won'], M[a]['legs2']) for a in lw], str, ['Спортсмен', 'Виграно', 'Усього перегонів'])
+                        [(a, round(M[a]['behind']), M[a]['finishes']) for a in bh], lambda v: f'+{v}%', ['Ім\'я', 'Повільніше', 'Фінішів'])
+            + bar_panel('Найактивніші', 'Кількість стартів за рік', [(a, M[a]['starts'], M[a]['events']) for a in act], str, ['Ім\'я', 'Стартів', 'Змагань'])
+            + bar_panel('Найбільше кілометрів', 'За рік, без залу', [(a, round(M[a]['km'], 1)) for a in km], lambda v: f'{num(v, 1)} км', ['Ім\'я', 'Км'])
+            + bar_panel('Виграні перегони', 'Перегони, пройдені найшвидше в групі', [(a, M[a]['legs_won'], M[a]['legs2']) for a in lw], str, ['Ім\'я', 'Виграно', 'Усього перегонів'])
             + bar_panel('Найшвидший загальний темп', f'{PACE_BEST} найшвидших дистанцій, хв/км · від {PACE_MIN_FIN} фінішів', [(a, round(M[a]['pace5'], 2)) for a in pc], lambda v: f'{pace(v)} хв/км')
             + bar_panel('Найкращий темп на одній дистанції', 'Найшвидша дистанція року, хв/км', [(a, round(bp(a), 2)) for a in bpl], lambda v: f'{pace(v)} хв/км')
             + '</div></details>')
@@ -839,13 +839,13 @@ for a in sorted(M, key=lambda a: (-M[a]['starts'], a)):
                  + pctbar(m['legs_top3_share'])
                  + td(None if m['loss'] is None else round(m['loss'], 1), '—' if m['loss'] is None else f'{m["loss"]:.0f}%')
                  + '</tr>')
-ATH_HEAD = [('Спортсмен', 'Ім\'я та вік'), ('Стартів', 'Скільки разів стартував'), ('Змагань', 'Скільки різних змагань'),
+ATH_HEAD = [('Ім\'я', 'Ім\'я та вік'), ('Стартів', 'Кількість стартів'), ('Змагань', 'Скільки різних змагань'),
             ('Фініші', 'Зараховані результати'),
             ('Км', 'Кілометри за рік, без залу'), ('Годин', 'Час на дистанціях'), ('Темп', 'Середній темп за рік, хв/км. Менше — швидше'), ('Найдовша', 'Найдовша пройдена дистанція, км'),
             ('Медалі', '1–3 місця'), ('ЧУ/КУ', 'Медалі на Чемпіонатах і Кубках України'),
             ('Сер. група', 'Скільки в середньому людей у групі'),
-            ('Випереджав', 'Яку частку суперників обганяє в середньому'), ('До переможця', 'Відставання від переможця в середньому'),
-            ('Прогрес', 'Друга половина сезону проти першої: на скільки більше суперників обганяв'),
+            ('Випереджає', 'Яку частку суперників обганяє в середньому'), ('До переможця', 'Відставання від переможця в середньому'),
+            ('Прогрес', 'Друга половина сезону проти першої: на скільки більше суперників обігнано'),
             ('Перегонів', 'Скільки перегонів зі сплітами'), ('Виграно', 'Перегони, пройдені найшвидше в групі'),
             ('У трійці', 'Частка перегонів у трійці найшвидших (від 60 перегонів)'), ('Втрати', 'Час, втрачений на помилках. Менше — краще')]
 ath_head = ''.join(f'<th title="{e(t)}">{e(h)}</th>' for h, t in ATH_HEAD)
@@ -866,7 +866,7 @@ NAV = [('records', '🏆', 'Рекорди'), ('year', '📅', 'Рік'), ('char
        ('nat', '🎖️', 'ЧУ і КУ'), ('all', '📋', 'Таблиця'), ('help', '❓', 'Пояснення')]
 nav_html = ('<nav class="toc"><div class="tin">' + ''.join(f'<a href="#{i}" data-s="{i}"><span>{ic}</span>{e(t)}</a>' for i, ic, t in NAV)
             + '<span class="tsp"></span><button class="tb" id="exp" title="Розгорнути всі розділи">Розгорнути</button><button class="tb" id="col" title="Згорнути всі розділи">Згорнути</button></div></nav>')
-_adm = sec('mvp', '⭐', 'Спортсмен року', 'Два рейтинги: усі спортсмени і до 20 років · видно лише тренерам', mvp_html())
+_adm = sec('mvp', '⭐', 'Спортсмен(ка) року', 'Два рейтинги: усі спортсмени і до 20 років · видно лише тренерам', mvp_html())
 admin_b64 = base64.b64encode(_adm.encode('utf-8')).decode()
 sections_html = '\n'.join([
     sec('records', '🏆', 'Клубні рекорди року', 'Найяскравіші досягнення сезону', records_html),
@@ -890,15 +890,15 @@ sections_html = '\n'.join([
 <p class="sub">Для {catc.get('Вік невідомий', 0)} спортсменів у протоколах немає року народження — їх тут немає.</p>'''),
     sec('nat', '🎖️', 'Чемпіонати й Кубки України', f'''Змагання найвищого рівня: {nat_ath_n} наших спортсменів стартували {nat_starts} {plural(nat_starts, "раз", "рази", "разів")} і привезли {nat_n} {plural(nat_n, "медаль", "медалі", "медалей")} — у {nat_people} {plural(nat_people, "людини", "людей", "людей")}. Групи OPEN і супутні відкриті старти не враховуються.''', f'''<div class="two">{nat_ath}{nat_age}</div>
 <div class="two">{nat_evp}<div class="panel"><h4>Кожна медаль</h4><p class="sub">Дата, група і скільки людей фінішувало в групі</p>
-<details><summary>Показати список ({nat_n})</summary><div class="scroll"><table class="dt"><tr><th>Дата</th><th>Місце</th><th>Спортсмен</th><th>Група</th><th>Учасників</th><th>Змагання</th></tr>{nat_rows}</table></div></details></div></div>'''),
+<details><summary>Показати список ({nat_n})</summary><div class="scroll"><table class="dt"><tr><th>Дата</th><th>Місце</th><th>Ім'я</th><th>Група</th><th>Учасників</th><th>Змагання</th></tr>{nat_rows}</table></div></details></div></div>'''),
     sec('all', '📋', 'Усі спортсмени', 'Пошук, фільтр за віком, сортування', f'''<p class="lead">Натисніть на заголовок колонки — відсортується. Наведіть — побачите пояснення. «—» — даних немає.</p><div class="panel athp"><div class="tools"><input class="search" id="q" placeholder="Пошук за прізвищем…"><div class="fbs">{ath_filters}</div><span class="sub" id="cnt"></span></div>
 <div class="scroll tall"><table class="dt" id="ath"><thead>{ath_groups}<tr class="cols">{ath_head}</tr></thead><tbody>{ath_rows}</tbody></table></div></div>'''),
     sec('help', '❓', 'Що означають цифри', 'Коротко про кожен показник', '''<ul class="howto">
-<li><b>Випереджав</b> — яку частку суперників у групі спортсмен обганяє в середньому. 100% — завжди перший, 0% — завжди останній.</li>
-<li><b>До переможця</b> — на скільки повільніше за переможця. +20%: переможець пробіг за 30 хв, спортсмен — за 36.</li>
+<li><b>Випереджає</b> — яку частку суперників у групі вдається обігнати в середньому. 100% — завжди перший, 0% — завжди останній.</li>
+<li><b>До переможця</b> — на скільки повільніше за переможця. +20%: у переможця 30 хв, у вас — 36.</li>
 <li><b>Сер. група</b> — скільки в середньому людей у групі. Що більша група, то вагоміша медаль.</li>
 <li><b>Перегін</b> — відрізок між двома КП. Виграти перегін — пройти його найшвидше в групі.</li>
-<li><b>Втрати</b> — скільки часу спортсмен програв найшвидшим на перегонах. Менше — чистіше пройдена дистанція.</li>
+<li><b>Втрати</b> — скільки часу втрачено порівняно з найшвидшими на перегонах. Менше — чистіше пройдена дистанція.</li>
 <li><b>Темп</b> — хвилин на 1 км. Довжини в протоколах — по прямій, тож реально бігають швидше. Найчесніше порівнювати однолітків.</li>
 <li><b>Кілометри</b> — довжини дистанцій за протоколами, без залу.</li>
 <li>Враховано всі старти клубу з сайту events.orienteering.org.ua, однофамільців відсіяно.</li>
@@ -927,7 +927,7 @@ if(q!==null)history.replaceState(null,'',location.pathname+location.hash);
 if(!/(^|;\\s*)coach=1/.test(document.cookie))return;
 const t=document.getElementById('adm');const b=Uint8Array.from(atob(t.dataset.b64),c=>c.charCodeAt(0));
 const w=document.createElement('div');w.innerHTML=new TextDecoder().decode(b);const first=document.querySelector('details.sec');first.before(w.firstElementChild);
-const a=document.createElement('a');a.href='#mvp';a.dataset.s='mvp';a.innerHTML='<span>⭐</span>Спортсмен року';document.querySelector('.tin').prepend(a);
+const a=document.createElement('a');a.href='#mvp';a.dataset.s='mvp';a.innerHTML='<span>⭐</span>Спортсмен(ка) року';document.querySelector('.tin').prepend(a);
 const dl=document.createElement('dialog');dl.className='pop';dl.innerHTML='<button class="popx" aria-label="Закрити">×</button><div class="popc"></div>';document.querySelector('.viz-root').appendChild(dl);
 const op=r=>{{const tp=document.getElementById(r.dataset.p);if(!tp)return;dl.querySelector('.popc').replaceChildren(tp.content.cloneNode(true));if(!dl.open){{const y=scrollY;dl.dataset.y=y;document.documentElement.classList.add('lock');document.body.classList.add('lock');document.body.style.top=-y+'px';dl.showModal();dl.scrollTop=0}}}};
 dl.addEventListener('close',()=>{{const y=+dl.dataset.y||0;document.documentElement.classList.remove('lock');document.body.classList.remove('lock');document.body.style.top='';scrollTo(0,y)}});
