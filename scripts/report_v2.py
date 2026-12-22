@@ -477,7 +477,7 @@ def scores(a):
                 medal=min(100, 100 * _med(a) / MED_FULL),                # медальні очки, повний бал від MED_FULL
                 close=ws,                                                # частка часу переможця
                 legs=lv,                                                 # відсоток суперників на відрізках
-                act=100 * min(_days(a), ACT_DAYS) / ACT_DAYS)            # дні змагань, повний бал від 75% днів клубу
+                act=100 * min(_days(a), _actfull(a)) / _actfull(a))      # дні змагань, повний бал від 90% доступних днів
 def rating(cands):
     raw = {a: scores(a) for a in cands}
     pc = {k: {a: raw[a][k] for a in cands} for k in MVP_W}
@@ -518,7 +518,7 @@ def rating_html(key, title, who_txt, cands):
                    medal=f'1-ше/2-ге/3-тє місця: {md(a)} · {_med(a):.0f} очок · повний бал від {MED_FULL}',
                    close='немає даних' if raw[a]['close'] is None else f'переможець у середньому витрачав {raw[a]["close"]:.0f}% вашого часу (+{_close(a):.0f}%)',
                    legs=f'мало перегонів зі сплітами ({ln} з {MIN_LEGS} потрібних)' if lv is None else f'на перегонах випереджає {lv:.0f}% суперників · {ln} перегонів',
-                   act=f'{_days(a)} з {CLUB_DAYS} днів змагань клубу ({100 * _days(a) / CLUB_DAYS:.0f}%) · повний бал від {ACT_DAYS}')
+                   act=f'{_days(a)} з {_elig(a)} доступних днів змагань ({100 * _days(a) / _elig(a):.0f}%) · повний бал від {_actfull(a)}')
         bars = ''
         for k in MVP_W:
             v = pc[k][a]
@@ -546,7 +546,9 @@ def rating_html(key, title, who_txt, cands):
         f'<li><b>Швидкість — {W_("pace_adj")}.</b> Темп на {BEST_N} найкращих дистанціях порівняно з першою трійкою Чемпіонатів України 2025–2026 у тій самій групі (без гірських етапів; у ветеранів старша група завжди повільніша за молодшу). '
         '100% — бігає на рівні призерів ЧУ.</li>'
         f'<li><b>Відставання від переможця — {W_("close")}.</b> Яку частку вашого часу в середньому витрачав переможець групи: 100% — перемога, 50% — удвічі повільніше.</li>'
-        f'<li><b>Активність — {W_("act")}.</b> У скількох днях змагань клубу спортсмен(ка) стартував(ла). Повний бал — від {ACT_DAYS} з {CLUB_DAYS} днів ({ACT_SHARE * 100:.0f}%).</li>'
+        f'<li><b>Активність — {W_("act")}.</b> У скількох днях змагань клубу спортсмен(ка) стартував(ла). Рахуємо лише дні, у які спортсмен(ка) міг(ла) стартувати: '
+        f'{len(KIDS_DAYS)} {plural(len(KIDS_DAYS), "день", "дні", "днів")} шкільних змагань лише для класів доступні тільки школярам до {SCHOOL_AGE} років. '
+        f'Повний бал — від {ACT_SHARE * 100:.0f}% доступних днів: школярам від {math.ceil(ACT_SHARE * CLUB_DAYS)} з {CLUB_DAYS}, решті від {math.ceil(ACT_SHARE * (CLUB_DAYS - len(KIDS_DAYS)))} з {CLUB_DAYS - len(KIDS_DAYS)}.</li>'
         f'<li><b>Рівень змагань — {W_("comp")}.</b> У скількох днях Чемпіонатів і Кубків України спортсмен(ка) стартував(ла). Повний бал — від {NAT_FULL} з {NAT_DAYS} днів ({NAT_SHARE * 100:.0f}%).</li>'
         f'<li><b>Призові місця — {W_("medal")}.</b> 1-ше місце — 3 очки, 2-ге — 2, 3-тє — 1; у великій групі більше, на ЧУ/КУ — удвічі. Повний бал — від {MED_FULL} очок.</li>'
         f'<li><b>Перегони — {W_("legs")}.</b> Яку частку суперників спортсмен(ка) в середньому випереджає на окремих відрізках між контрольними пунктами.</li></ol>'
@@ -562,6 +564,15 @@ def rating_html(key, title, who_txt, cands):
     return f'<details class="catsec" open id="{key}"><summary><div class="cathead"><h3>{e(title)}</h3><div class="catstats"><span><b>{len(cands)}</b> кандидатів</span></div></div><span class="chev" aria-hidden="true"></span></summary>{body}</details>'
 
 CLUB_DAYS = len({(x['event'], x['day']) for a in by for x in _st(a)}); ACT_DAYS = math.ceil(ACT_SHARE * CLUB_DAYS)
+# дні лише для школярів: усі групи клубу — шкільні класи (Ч56, Ж78, Ч9 …); дорослим вони недоступні
+CLASS_G = re.compile(r'^[ЧЖ](56|78|9|1011)$')
+_dg = defaultdict(set)
+for _a in by:
+    for _x in _st(_a): _dg[(_x['event'], _x['day'])].add(_x['group'])
+KIDS_DAYS = {k for k, v in _dg.items() if all(CLASS_G.match(gr) for gr in v)}
+SCHOOL_AGE = 17     # до якого віку включно спортсмен(ка) може брати участь у шкільних змаганнях
+def _elig(a): return CLUB_DAYS if agey(a) <= SCHOOL_AGE else CLUB_DAYS - len(KIDS_DAYS)   # доступні дні
+def _actfull(a): return math.ceil(ACT_SHARE * _elig(a))
 NAT_DAYS = len({(x['event'], x['day']) for a in by for x in _st(a) if is_nat(x)}); NAT_FULL = math.ceil(NAT_SHARE * NAT_DAYS)
 pool_all = [a for a in M if M[a]['year'] and len(_pk(a)) >= 3]
 pool_u20 = [a for a in pool_all if agey(a) <= 20]
