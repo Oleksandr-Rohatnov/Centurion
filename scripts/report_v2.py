@@ -956,7 +956,9 @@ const op=r=>{{const tp=document.getElementById(r.dataset.p);if(!tp)return;dl.que
 dl.addEventListener('close',()=>{{const y=+dl.dataset.y||0;document.documentElement.classList.remove('lock');document.body.classList.remove('lock');document.body.style.top='';scrollTo(0,y)}});
 document.addEventListener('click',ev=>{{const r=ev.target.closest('.pr');if(r){{tip.style.display='none';op(r)}}}});
 document.addEventListener('keydown',ev=>{{const r=ev.target.closest&&ev.target.closest('.pr');if(r&&(ev.key==='Enter'||ev.key===' ')){{ev.preventDefault();op(r)}}}});
-dl.addEventListener('click',ev=>{{if(ev.target===dl||ev.target.closest('.popx'))dl.close()}})}}catch(err){{}}}})();
+const out=ev=>{{const r=dl.getBoundingClientRect();return ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom}};let downOut=false;
+dl.addEventListener('pointerdown',ev=>{{downOut=ev.target===dl&&out(ev)}});
+dl.addEventListener('click',ev=>{{if(ev.target.closest('.popx')){{dl.close();return}}if(ev.target===dl&&downOut&&out(ev)&&!String(getSelection()))dl.close();downOut=false}})}}catch(err){{}}}})();
 const tip=document.getElementById('tip');
 document.querySelectorAll('.hit').forEach(g=>{{g.addEventListener('mousemove',ev=>{{tip.textContent=g.dataset.tip;tip.style.display='block';
 let x=ev.clientX+14,y=ev.clientY-34;if(x+tip.offsetWidth>innerWidth-8)x=ev.clientX-tip.offsetWidth-14;tip.style.left=x+'px';tip.style.top=y+'px'}});
