@@ -678,7 +678,8 @@ details.catsec>summary .chev{color:var(--accent)} details.catsec:not([open]){pad
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 @media (max-width:600px){.tb{display:none} .st b{font-size:18px} .st small{font-size:13px} .sech{padding:14px 14px;gap:10px} .si{width:38px;height:38px;font-size:22px}}
 .pr{cursor:pointer} .lk .hn{color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px} .ic{color:var(--accent);font-weight:700} .pr:hover .hn,.pr:focus-visible .hn{text-decoration:underline solid} .pr:focus-visible{outline:2px solid var(--accent);outline-offset:1px} .lnk{color:var(--accent);text-decoration:underline dotted;text-underline-offset:3px}
-dialog.pop{border:1px solid var(--border);border-radius:16px;background:var(--surface-1);color:var(--text-primary);padding:20px 22px;width:min(560px,94vw);max-height:90vh;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+dialog.pop{border:1px solid var(--border);border-radius:16px;background:var(--surface-1);color:var(--text-primary);padding:20px 22px;width:min(560px,94vw);max-height:90vh;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+html.lock,html.lock body{overflow:hidden} body.lock{position:fixed;left:0;right:0;width:100%}
 dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10px;right:12px;border:0;background:none;color:var(--text-secondary);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px} .popx:hover{color:var(--text-primary)}
 .poph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:0 28px 8px 0} .popn{font-size:22px;font-weight:700;margin:2px 0}
 .pops{text-align:center;border:1px solid var(--border);border-radius:12px;padding:6px 12px;min-width:74px} .pops b{display:block;font-size:24px;color:var(--accent)} .pops small{color:var(--text-secondary);font-size:11px}
@@ -928,7 +929,8 @@ const t=document.getElementById('adm');const b=Uint8Array.from(atob(t.dataset.b6
 const w=document.createElement('div');w.innerHTML=new TextDecoder().decode(b);const first=document.querySelector('details.sec');first.before(w.firstElementChild);
 const a=document.createElement('a');a.href='#mvp';a.dataset.s='mvp';a.innerHTML='<span>⭐</span>Спортсмен року';document.querySelector('.tin').prepend(a);
 const dl=document.createElement('dialog');dl.className='pop';dl.innerHTML='<button class="popx" aria-label="Закрити">×</button><div class="popc"></div>';document.querySelector('.viz-root').appendChild(dl);
-const op=r=>{{const tp=document.getElementById(r.dataset.p);if(!tp)return;dl.querySelector('.popc').replaceChildren(tp.content.cloneNode(true));dl.showModal()}};
+const op=r=>{{const tp=document.getElementById(r.dataset.p);if(!tp)return;dl.querySelector('.popc').replaceChildren(tp.content.cloneNode(true));if(!dl.open){{const y=scrollY;dl.dataset.y=y;document.documentElement.classList.add('lock');document.body.classList.add('lock');document.body.style.top=-y+'px';dl.showModal();dl.scrollTop=0}}}};
+dl.addEventListener('close',()=>{{const y=+dl.dataset.y||0;document.documentElement.classList.remove('lock');document.body.classList.remove('lock');document.body.style.top='';scrollTo(0,y)}});
 document.addEventListener('click',ev=>{{const r=ev.target.closest('.pr');if(r){{tip.style.display='none';op(r)}}}});
 document.addEventListener('keydown',ev=>{{const r=ev.target.closest&&ev.target.closest('.pr');if(r&&(ev.key==='Enter'||ev.key===' ')){{ev.preventDefault();op(r)}}}});
 dl.addEventListener('click',ev=>{{if(ev.target===dl||ev.target.closest('.popx'))dl.close()}})}}catch(err){{}}}})();
