@@ -691,7 +691,8 @@ dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10p
 .pbf{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-secondary)} .pbl{white-space:nowrap;color:var(--c);font-weight:600}
 .lg{white-space:nowrap;font-weight:600} .lg::before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:var(--c)} .lg.g{--c:#2e9e5b} .lg.y{--c:#d9a300} .lg.r{--c:#d6453d}
 @media (max-width:520px){.pbf{flex-direction:column;gap:2px} .popn{font-size:19px}}
-.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px 0 14px;max-width:640px}
+.pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px auto 16px;max-width:600px}
+.pods+.lead{text-align:center}
 .pod{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;cursor:pointer;min-width:0;border-radius:14px;padding:0}
 .pmd{font-size:34px;line-height:1.1} .p1 .pmd{font-size:46px}
 .pnm{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere} .p1 .pnm{font-size:17px}
