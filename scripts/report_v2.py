@@ -535,7 +535,8 @@ def rating_html(key, title, who_txt, cands):
                      f'<span class="pbv">{score}</span></div>'
                      f'<div class="pbt" role="img" aria-label="{e(MVP_L[k])}: {"немає даних" if v is None else f"{v:.0f} зі 100"}"><i style="width:{100 - w_:.0f}%"></i>{"" if v is None else f'<b style="left:{w_:.0f}%"></b>'}</div>'
                      f'<div class="pbf"><span>{e(txt[k])}</span></div>'
-                     f'<div class="pbx"><span class="u">▲</span> {e(MVP_HINT[k][0])} <span class="d">▼</span> {e(MVP_HINT[k][1])}</div></div>')
+                     f'<div class="pbx"><i class="u" aria-label="більше балів">+</i><span>{e(MVP_HINT[k][0])}</span>'
+                     f'<i class="d" aria-label="менше балів">−</i><span>{e(MVP_HINT[k][1])}</span></div></div>')
         cat = 'Загальний рейтинг' if key == 'mvp-all' else 'Рейтинг до 20 років'
         place = f'{i} місце'
         return (f'<template id="p-{key}-{i}"><div class="poph"><div class="phl">'
@@ -708,12 +709,14 @@ dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10p
 .pring>div{width:84px;height:84px;border-radius:50%;background:var(--surface-1);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pring b{font-size:28px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums} .pring small{font-size:11.5px;color:var(--text-secondary);margin-top:3px}
 .pdiv{margin:16px 0 2px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);font-weight:600}
-.pb{--c:#2e9e5b;margin:14px 0} .pb.y{--c:#d9a300} .pb.r{--c:#d6453d} .pb.na{--c:var(--text-secondary)}
+.pb{--c:#2e9e5b;margin:18px 0} .pb.y{--c:#d9a300} .pb.r{--c:#d6453d} .pb.na{--c:var(--text-secondary)}
 .pbh{display:flex;align-items:baseline;gap:8px;font-size:14px} .pbh .mut{font-size:12px} .pbv{margin-left:auto;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums} .pbv small{color:var(--text-secondary);font-weight:400}
 @media (max-width:520px){.age{font-size:.9em} table.dt th{font-size:13px}}
 .pbt{position:relative;height:12px;border-radius:7px;background:linear-gradient(90deg,#d6453d 0%,#e07b2c 22%,#d9a300 45%,#9bb83a 68%,#2e9e5b 100%);margin:5px 0 4px} .pbt i{position:absolute;top:0;right:0;bottom:0;border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--surface-1) 78%,transparent)} .pbt b{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--text-primary);box-shadow:0 0 0 2px var(--surface-1)}
 .pb.na .pbt i{display:none} .pb.na .pbt{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--text-secondary) 22%,transparent) 6px 12px)}
-.pbf{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-secondary)} .pbx{font-size:12px;color:var(--text-secondary);opacity:.85;margin-top:2px;line-height:1.45} .pbx .u{color:#2e9e5b;font-size:10px} .pbx .d{color:#d6453d;font-size:10px;margin-left:6px} .pbl{white-space:nowrap;color:var(--c);font-weight:600}
+.pbf{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-secondary)} .pbx{display:grid;grid-template-columns:16px 1fr;align-items:start;gap:3px 7px;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--text-secondary)}
+.pbx i{font-style:normal;width:16px;height:16px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;line-height:1;margin-top:0}
+.pbx i.u{color:#2e9e5b;background:color-mix(in srgb,#2e9e5b 18%,transparent)} .pbx i.d{color:#e0574f;background:color-mix(in srgb,#d6453d 18%,transparent)} .pbl{white-space:nowrap;color:var(--c);font-weight:600}
 .lg{white-space:nowrap;font-weight:600} .lg::before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:var(--c)} .lg.g{--c:#2e9e5b} .lg.y{--c:#d9a300} .lg.r{--c:#d6453d}
 @media (max-width:520px){.pbf{flex-direction:column;gap:2px} .popn{font-size:23px} .pring{width:84px;height:84px} .pring>div{width:68px;height:68px} .pring b{font-size:22px} .pring small{font-size:10.5px} .poph{gap:12px}}
 .pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px auto 16px;max-width:600px}
