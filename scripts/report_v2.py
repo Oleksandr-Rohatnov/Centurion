@@ -393,6 +393,14 @@ ACT_SHARE = .85      # повний бал активності — від 85% �
 NAT_SHARE = .75      # повний бал «Рівня змагань» — від 75% днів ЧУ/КУ клубу
 MVP_L = dict(beaten_w='Перевага над суперниками', pace_adj='Швидкість', comp='Рівень змагань',
              medal='Призові місця', close='Відставання від переможця', legs='Перегони', act='Активність')
+MVP_HINT = dict(   # коротко: що підвищує (▲) і що знижує (▼) бал за пункт
+    beaten_w=('більше суперників позаду, особливо на ЧУ/КУ і у великих групах', 'фініш у кінці групи'),
+    pace_adj=('швидший темп відносно призерів ЧУ своєї групи', 'повільніший темп'),
+    close=('фініш ближче до переможця', 'великі відставання'),
+    act=('більше днів зі стартами', 'пропущені змагання'),
+    comp=('більше днів на ЧУ/КУ', 'лише місцеві змагання'),
+    medal=('вище місце, більша група, на ЧУ/КУ очки ×2', 'призове без суперників позаду не рахується'),
+    legs=('високі місця на відрізках між КП', 'помилки й повільні відрізки'))
 NCG = re.compile(r'OPEN|ПК', re.I)          # відкриті групи — у рейтингу не рахуються взагалі
 SCHOOL = re.compile(r'Шкільн|ШКІЛЬН|ПЛІЧ-О-ПЛІЧ', re.I)   # шкільні змагання (групи там — класи, напр. Ч56 = 5–6 клас)
 def _solve(A, bb):
@@ -526,7 +534,8 @@ def rating_html(key, title, who_txt, cands):
             bars += (f'<div class="pb {cls}"><div class="pbh"><b>{e(MVP_L[k])}</b>'
                      f'<span class="pbv">{score}</span></div>'
                      f'<div class="pbt" role="img" aria-label="{e(MVP_L[k])}: {"немає даних" if v is None else f"{v:.0f} зі 100"}"><i style="width:{100 - w_:.0f}%"></i>{"" if v is None else f'<b style="left:{w_:.0f}%"></b>'}</div>'
-                     f'<div class="pbf"><span>{e(txt[k])}</span></div></div>')
+                     f'<div class="pbf"><span>{e(txt[k])}</span></div>'
+                     f'<div class="pbx"><span class="u">▲</span> {e(MVP_HINT[k][0])} <span class="d">▼</span> {e(MVP_HINT[k][1])}</div></div>')
         cat = 'Загальний рейтинг' if key == 'mvp-all' else 'Рейтинг до 20 років'
         place = f'{i} місце'
         return (f'<template id="p-{key}-{i}"><div class="poph"><div class="phl">'
@@ -704,7 +713,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10p
 @media (max-width:520px){.age{font-size:.9em} table.dt th{font-size:13px}}
 .pbt{position:relative;height:12px;border-radius:7px;background:linear-gradient(90deg,#d6453d 0%,#e07b2c 22%,#d9a300 45%,#9bb83a 68%,#2e9e5b 100%);margin:5px 0 4px} .pbt i{position:absolute;top:0;right:0;bottom:0;border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--surface-1) 78%,transparent)} .pbt b{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--text-primary);box-shadow:0 0 0 2px var(--surface-1)}
 .pb.na .pbt i{display:none} .pb.na .pbt{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--text-secondary) 22%,transparent) 6px 12px)}
-.pbf{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-secondary)} .pbl{white-space:nowrap;color:var(--c);font-weight:600}
+.pbf{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-secondary)} .pbx{font-size:12px;color:var(--text-secondary);opacity:.85;margin-top:2px;line-height:1.45} .pbx .u{color:#2e9e5b;font-size:10px} .pbx .d{color:#d6453d;font-size:10px;margin-left:6px} .pbl{white-space:nowrap;color:var(--c);font-weight:600}
 .lg{white-space:nowrap;font-weight:600} .lg::before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;background:var(--c)} .lg.g{--c:#2e9e5b} .lg.y{--c:#d9a300} .lg.r{--c:#d6453d}
 @media (max-width:520px){.pbf{flex-direction:column;gap:2px} .popn{font-size:23px} .pring{width:84px;height:84px} .pring>div{width:68px;height:68px} .pring b{font-size:22px} .pring small{font-size:10.5px} .poph{gap:12px}}
 .pods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px auto 16px;max-width:600px}
