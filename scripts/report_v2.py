@@ -700,7 +700,7 @@ dialog.pop::backdrop{background:rgba(0,0,0,.45)} .popx{position:absolute;top:10p
 .pring b{font-size:28px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums} .pring small{font-size:11.5px;color:var(--text-secondary);margin-top:3px}
 .pdiv{margin:16px 0 2px;padding-top:12px;border-top:1px solid var(--border);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);font-weight:600}
 .pb{--c:#2e9e5b;margin:16px 0} .pb.y{--c:#d9a300} .pb.r{--c:#d6453d} .pb.na{--c:var(--text-secondary)}
-.pbh{display:flex;align-items:baseline;gap:8px;font-size:14px} .pbh .mut{font-size:12px} .pbv{margin-left:auto;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums} .pbv small{color:var(--text-secondary);font-weight:400}
+.pbh{display:flex;align-items:baseline;gap:8px;font-size:14px;line-height:1.2} .pbh .mut{font-size:12px} .pbv{margin-left:auto;font-size:35px;line-height:1;font-weight:700;color:var(--c);font-variant-numeric:tabular-nums} .pbv small{color:var(--text-secondary);font-weight:400;font-size:14px}
 @media (max-width:520px){.age{font-size:.9em} table.dt th{font-size:13px}}
 .pbt{position:relative;height:12px;border-radius:7px;background:linear-gradient(90deg,#d6453d 0%,#e07b2c 22%,#d9a300 45%,#9bb83a 68%,#2e9e5b 100%);margin:5px 0 4px} .pbt i{position:absolute;top:0;right:0;bottom:0;border-radius:0 7px 7px 0;background:color-mix(in srgb,var(--surface-1) 78%,transparent)} .pbt b{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--text-primary);box-shadow:0 0 0 2px var(--surface-1)}
 .pb.na .pbt i{display:none} .pb.na .pbt{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--text-secondary) 22%,transparent) 6px 12px)}
