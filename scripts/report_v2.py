@@ -877,13 +877,13 @@ def sec(id_, icon, title, lead, body, open_=False):
             f'<span class="st"><b>{e(title)}</b><small>{lead}</small></span><span class="chev" aria-hidden="true"></span></summary>'
             f'<div class="sb">{body}</div></details>')
 noms_html = ''.join(f'<h3 class="grp">{e(g)}</h3><div class="noms">' + ''.join(nom_card(n) for n in ns) + '</div>' for g, ns in GROUPS)
-NAV = [('records', '🏆', 'Рекорди'), ('year', '📅', 'Рік'), ('charts', '📊', 'Лідери'), ('noms', '🏅', 'Номінації'), ('age', '👶', 'За віком'),
+NAV = [('mvp', '⭐', 'Спортсмен(ка) року'), ('records', '🏆', 'Рекорди'), ('year', '📅', 'Рік'), ('charts', '📊', 'Лідери'), ('noms', '🏅', 'Номінації'), ('age', '👶', 'За віком'),
        ('nat', '🎖️', 'ЧУ і КУ'), ('all', '📋', 'Таблиця'), ('help', '❓', 'Пояснення')]
 nav_html = ('<nav class="toc"><div class="tin">' + ''.join(f'<a href="#{i}" data-s="{i}"><span>{ic}</span>{e(t)}</a>' for i, ic, t in NAV)
             + '<span class="tsp"></span><button class="tb" id="exp" title="Розгорнути всі розділи">Розгорнути</button><button class="tb" id="col" title="Згорнути всі розділи">Згорнути</button></div></nav>')
-_adm = sec('mvp', '⭐', 'Спортсмен(ка) року', 'Два рейтинги: усі спортсмени і до 20 років · видно лише тренерам', mvp_html())
-admin_b64 = base64.b64encode(_adm.encode('utf-8')).decode()
+mvp_sec = sec('mvp', '⭐', 'Спортсмен(ка) року', 'Два рейтинги: усі спортсмени і до 20 років', mvp_html())   # відкрито для всіх 26.12.2026
 sections_html = '\n'.join([
+    mvp_sec,
     sec('records', '🏆', 'Клубні рекорди року', 'Найяскравіші досягнення сезону', records_html),
     sec("year", "📅", "Як пройшов рік", "Змагання, спортсмени й медалі по місяцях", months_html),
     sec('charts', '📊', 'Лідери клубу', 'Топ-15 за медалями, кілометрами, темпом і перегонами', f'''<div class="two">
@@ -931,18 +931,10 @@ page = f'''<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name
  <div class="medal"><span class="dot" style="background:var(--bronze)"></span><b>{club['bronze']}</b> {plural(club['bronze'],'третє','треті','третіх')}</div>
 </div>
 {nav_html}
-<template id="adm" data-b64="{admin_b64}"></template>
 {sections_html}
 </main><div id="tip"></div></div>
 <script>
-(function(){{try{{const q=new URLSearchParams(location.search).get('coach');
-if(q==='1')document.cookie='coach=1; max-age=31536000; path=/; SameSite=Lax';
-if(q==='0')document.cookie='coach=; max-age=0; path=/';
-if(q!==null)history.replaceState(null,'',location.pathname+location.hash);
-if(!/(^|;\\s*)coach=1/.test(document.cookie))return;
-const t=document.getElementById('adm');const b=Uint8Array.from(atob(t.dataset.b64),c=>c.charCodeAt(0));
-const w=document.createElement('div');w.innerHTML=new TextDecoder().decode(b);const first=document.querySelector('details.sec');first.before(w.firstElementChild);
-const a=document.createElement('a');a.href='#mvp';a.dataset.s='mvp';a.innerHTML='<span>⭐</span>Спортсмен(ка) року';document.querySelector('.tin').prepend(a);
+(function(){{try{{if(new URLSearchParams(location.search).has('coach')){{document.cookie='coach=; max-age=0; path=/';history.replaceState(null,'',location.pathname+location.hash)}}
 const dl=document.createElement('dialog');dl.className='pop';dl.innerHTML='<button class="popx" aria-label="Закрити">×</button><div class="popc"></div>';document.querySelector('.viz-root').appendChild(dl);
 const op=r=>{{const tp=document.getElementById(r.dataset.p);if(!tp)return;dl.querySelector('.popc').replaceChildren(tp.content.cloneNode(true));if(!dl.open){{const y=scrollY;dl.dataset.y=y;document.documentElement.classList.add('lock');document.body.classList.add('lock');document.body.style.top=-y+'px';dl.showModal();dl.scrollTop=0}}}};
 dl.addEventListener('close',()=>{{const y=+dl.dataset.y||0;document.documentElement.classList.remove('lock');document.body.classList.remove('lock');document.body.style.top='';scrollTo(0,y)}});
