@@ -37,10 +37,12 @@ for r in res: G[(r['file'],r['group'])].append(r)
 for k,rows in G.items():
     fin=[r for r in rows if r['time'] and not r['status'] and secs(r['time'])<6*3600]
     win=min((secs(r['time']) for r in fin),default=None)
+    w1=[secs(r['time']) for r in fin if r.get('place')==1]
+    if w1: win=w1[0]      # час переможця = час 1-го місця (на змаганнях за вибором місце визначають бали, а не час)
     for r in rows:
         r['group_size']=len(rows); r['group_finishers']=len(fin); r['winner_sec']=win
         r['sec']=secs(r['time']) if r['time'] and not r['status'] and secs(r['time'])<6*3600 else None
-        r['behind_sec']=r['sec']-win if r['sec'] is not None and win is not None else None
+        r['behind_sec']=r['sec']-win if r['sec'] is not None and win is not None and r['sec']>=win else None   # швидше за переможця з меншими балами — порівняння за часом не рахуємо
 json.dump(res,open('data/all_rows.json','w',encoding='utf-8'),ensure_ascii=False)
 json.dump(relay,open('data/all_relay.json','w',encoding='utf-8'),ensure_ascii=False)
 json.dump(files,open('data/files.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)

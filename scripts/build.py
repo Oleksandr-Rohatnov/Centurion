@@ -79,7 +79,7 @@ for r in rows:
         time=r['time'] if r['sec'] is not None else '',sec=r['sec'],status=r['status'] or ('' if r['sec'] is not None else ('без результату' if not r['time'] else 'поза конкурсом/інше')),
         place=r['place'] if r['sec'] is not None else None,pos=r['n'],group_size=r['group_size'],group_finishers=r['group_finishers'],
         winner=fmt(r['winner_sec']),behind=fmt(r['behind_sec']) if r['behind_sec'] is not None else '',behind_sec=r['behind_sec'],
-        pct_of_winner=round(100*r['sec']/r['winner_sec'],1) if r['sec'] and r['winner_sec'] else None,
+        pct_of_winner=round(100*r['sec']/r['winner_sec'],1) if r['sec'] and r['winner_sec'] and r['behind_sec'] is not None else None,
         club_in_protocol='так' if r['centurion'] else 'ні (за ПІБ)',flag=flag,source_file=r['file'],source_label=r['label'],raw=r['raw'])
     if st['place'] and st['group_finishers']>1: st['place_rel']=round((st['place']-1)/(st['group_finishers']-1),3)
     else: st['place_rel']=0.0 if st['place']==1 else None
