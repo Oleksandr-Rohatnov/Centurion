@@ -40,6 +40,7 @@ for r in rows+relay:
 # clubs/towns that clearly mean another person when the protocol does not say Центуріон
 OTHER_CLUBS=['О-Компас','Вертикаль','Хорол','Кременчук','В.Рублівка','Кіровоградська']
 dropped=[]
+MANUAL_KEEP={('9001','Кузнєцов Олександр')}   # наш, хоча в протоколі «Ліцей Кременчук» (підтвердив користувач 26.12.2026)
 MANUAL_DROP={('4105','Сердюк Ксенія'):'номер 110 поза блоком номерів клубу (260–315), поруч зі спортсменами Вертикалі; у клубі інша дата народження'}
 def age_pick(yrs,group):
     m=re.search(r'(\d+)',group or ''); n=int(m.group(1)) if m else 99
@@ -63,7 +64,7 @@ for r in rows:
         if r['dob'] and roster_dob[nm] and r['dob'] not in roster_dob[nm]:
             drop('інша дата народження (у клубі: '+', '.join(sorted(roster_dob[nm]))+')'); continue
         if (r['event'],nm) in MANUAL_DROP: drop(MANUAL_DROP[(r['event'],nm)]); continue
-        oc=[c for c in OTHER_CLUBS if re.search(r'(?<!\w)'+re.escape(c),r['raw'])]
+        oc=[] if (r['event'],nm) in MANUAL_KEEP else [c for c in OTHER_CLUBS if re.search(r'(?<!\w)'+re.escape(c),r['raw'])]
         if oc: drop('в протоколі інший клуб/місто: '+oc[0]); continue
         if re.search(r'б/р ю',r['raw']) and re.search(r'(\d+)',r['group'] or '') and int(re.search(r'(\d+)',r['group']).group(1))>=35 and yrs and max(yrs)<2000:
             drop('юнацький розряд у ветеранській групі'); continue

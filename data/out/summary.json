@@ -1,15 +1,15 @@
 {
  "club": {
   "athletes": 78,
-  "starts": 723,
-  "finishes": 654,
+  "starts": 724,
+  "finishes": 655,
   "events": 21,
   "race_days": 39,
-  "wins": 130,
+  "wins": 131,
   "silver": 90,
   "bronze": 78,
   "km": 1512.3,
-  "time": "465:00:40",
+  "time": "465:47:01",
   "mp": 68,
   "legs": 8645,
   "relay_teams": 13,
@@ -1129,7 +1129,7 @@
   ],
   [
    "2026-12",
-   40
+   41
   ]
  ]
 }
